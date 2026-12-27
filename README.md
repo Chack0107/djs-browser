@@ -8,6 +8,16 @@ instalado: trae su propio motor, una interfaz oscura de cristal esmerilado
 propia, ajustes agresivos de RAM y CPU, bloqueo estricto de rastreadores y DRM
 Widevine listo para Netflix, Spotify Web, Disney+ y Prime Video.
 
+## Capturas de pantalla
+
+### Nueva pestaña (vidrio esmerilado y fondos locales)
+
+![Lumen — Nueva pestaña](docs/screenshots/newtab.png)
+
+### Navegación web (interfaz oscura minimalista + uBlock Origin)
+
+![Lumen — Navegación web](docs/screenshots/browsing.png)
+
 ## Instalación
 
 ### Desde el repositorio o el tarball (usuario actual, sin root)
