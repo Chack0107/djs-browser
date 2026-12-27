@@ -1,0 +1,615 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Lumen Browser — userChrome.css
+   Medianoche + violeta. Barra de pestañas superior, barra de navegación
+   única con URL en píldora y riel lateral fino (sidebar revamp, 52px).
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --lumen-frame: #0E1019;
+  --lumen-toolbar: #121521;
+  --lumen-field: #181C2B;
+  --lumen-field-hover: #1C2133;
+  --lumen-pill: #292344;
+  --lumen-pill-strong: #4C3D8F;
+  --lumen-accent: #A78BFA;
+  --lumen-accent-2: #8B7BFF;
+  --lumen-line: rgba(255, 255, 255, 0.07);
+  --lumen-line-soft: rgba(255, 255, 255, 0.06);
+  --lumen-text: #ECEFF7;
+  --lumen-muted: #8E96B0;
+  --lumen-hover: rgba(255, 255, 255, 0.05);
+  --lumen-press: rgba(255, 255, 255, 0.09);
+  --lumen-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C4B5FD'/%3E%3Cstop offset='1' stop-color='%238B7BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 1.5c.75 5.7 3.75 8.7 9.5 10.5-5.75 1.8-8.75 4.8-9.5 10.5-.75-5.7-3.75-8.7-9.5-10.5 5.75-1.8 8.75-4.8 9.5-10.5z'/%3E%3C/svg%3E");
+
+  /* Marco y barras */
+  --lwt-accent-color: var(--lumen-frame) !important;
+  --lwt-accent-color-inactive: var(--lumen-frame) !important;
+  --lwt-text-color: var(--lumen-text) !important;
+  --toolbox-bgcolor: var(--lumen-frame) !important;
+  --toolbox-bgcolor-inactive: var(--lumen-frame) !important;
+  --toolbox-textcolor: var(--lumen-text) !important;
+  --toolbox-textcolor-inactive: var(--lumen-muted) !important;
+  --toolbar-bgcolor: var(--lumen-toolbar) !important;
+  --toolbar-color: var(--lumen-text) !important;
+  --toolbarbutton-icon-fill: #C9CEDD !important;
+  --toolbarbutton-hover-background: var(--lumen-hover) !important;
+  --toolbarbutton-active-background: var(--lumen-press) !important;
+  --toolbarbutton-border-radius: 9px !important;
+  --chrome-content-separator-color: var(--lumen-line) !important;
+  --toolbarseparator-color: var(--lumen-line) !important;
+
+  /* Pestañas */
+  --tab-selected-bgcolor: rgba(76, 61, 143, 0.45) !important;
+  --tab-selected-textcolor: var(--lumen-text) !important;
+  --tab-hover-background-color: var(--lumen-hover) !important;
+  --tab-border-radius: 10px !important;
+  --tab-selected-outline-color: rgba(167, 139, 250, 0.35) !important;
+  --tab-loading-fill: var(--lumen-accent-2) !important;
+  --tab-attention-icon-color: var(--lumen-accent) !important;
+
+  /* Campo de URL */
+  --toolbar-field-background-color: var(--lumen-field) !important;
+  --toolbar-field-focus-background-color: var(--lumen-field) !important;
+  --toolbar-field-background-color-focus: var(--lumen-field) !important;
+  --toolbar-field-color: var(--lumen-text) !important;
+  --toolbar-field-focus-color: var(--lumen-text) !important;
+  --toolbar-field-border-color: rgba(255, 255, 255, 0.10) !important;
+  --toolbar-field-focus-border-color: var(--lumen-accent-2) !important;
+  --toolbar-field-border-color-focus: var(--lumen-accent-2) !important;
+  --urlbar-box-background-color: transparent !important;
+  --urlbar-box-hover-bgcolor: var(--lumen-hover) !important;
+  --urlbar-box-background-color-hover: var(--lumen-hover) !important;
+  --urlbarView-highlight-background: var(--lumen-pill-strong) !important;
+  --urlbarView-highlight-color: var(--lumen-text) !important;
+  --urlbarView-hover-background: var(--lumen-hover) !important;
+  --urlbarview-background-color-selected: var(--lumen-pill-strong) !important;
+  --urlbarView-separator-color: var(--lumen-line) !important;
+  --urlbarView-action-color: var(--lumen-accent) !important;
+
+  /* Paneles, menús y popups */
+  --arrowpanel-background: #141826 !important;
+  --arrowpanel-color: var(--lumen-text) !important;
+  --arrowpanel-border-color: var(--lumen-line) !important;
+  --arrowpanel-border-radius: 12px !important;
+  --arrowpanel-dimmed: var(--lumen-hover) !important;
+  --arrowpanel-dimmed-further: var(--lumen-press) !important;
+  --panel-separator-color: var(--lumen-line) !important;
+  --panel-item-hover-bgcolor: var(--lumen-hover) !important;
+  --panel-item-active-bgcolor: var(--lumen-press) !important;
+  --menu-background-color: #141826 !important;
+  --menu-color: var(--lumen-text) !important;
+  --menu-border-color: var(--lumen-line) !important;
+  --menuitem-hover-background-color: rgba(139, 123, 255, 0.16) !important;
+  --menuitem-disabled-hover-background-color: transparent !important;
+  --menu-disabled-color: #5C6380 !important;
+  --button-primary-bgcolor: var(--lumen-pill-strong) !important;
+  --button-primary-hover-bgcolor: #5A49A6 !important;
+  --button-primary-active-bgcolor: #6655B8 !important;
+  --button-primary-color: var(--lumen-text) !important;
+  --color-accent-primary: var(--lumen-accent-2) !important;
+  --color-accent-primary-hover: var(--lumen-accent) !important;
+  --focus-outline-color: var(--lumen-accent-2) !important;
+  --link-color: var(--lumen-accent) !important;
+
+  /* Barra lateral */
+  --sidebar-background-color: var(--lumen-frame) !important;
+  --sidebar-text-color: var(--lumen-text) !important;
+  --sidebar-border-color: var(--lumen-line) !important;
+  --sidebar-box-background: var(--lumen-frame) !important;
+  --sidebar-box-color: var(--lumen-text) !important;
+  --sidebar-box-border-color: var(--lumen-line) !important;
+  --sidebar-launcher-button-size: 36px !important;
+
+  accent-color: var(--lumen-accent-2) !important;
+  background-color: var(--lumen-frame) !important;
+  color: var(--lumen-text) !important;
+}
+
+/* ─────────────────────────── Caja de herramientas ─────────────────────── */
+#navigator-toolbox {
+  background: var(--lumen-frame) !important;
+  border-bottom: 1px solid var(--lumen-line-soft) !important;
+}
+
+#navigator-toolbox,
+#titlebar,
+#TabsToolbar,
+#toolbar-menubar {
+  background-color: var(--lumen-frame) !important;
+  background-image: none !important;
+  color: var(--lumen-text) !important;
+}
+
+/* ─────────────────────────── Ocultar clutter de Firefox ───────────────── */
+#firefox-view-button,
+#alltabs-button,
+#save-to-pocket-button,
+#pocket-button,
+#fxa-toolbar-menu-button,
+#import-button,
+#reader-mode-button,
+#picture-in-picture-button,
+#translations-button,
+#urlbar-zoom-button,
+#pageActionSeparator,
+#TabsToolbar .titlebar-spacer[type="pre-tabs"],
+#TabsToolbar .titlebar-spacer[type="post-tabs"],
+#nav-bar toolbarspring,
+#nav-bar .customizableui-special-spring,
+#tabs-newtab-button-separator,
+#smartwindow-group-tabs-button,
+#ai-window-toggle,
+#vertical-spacer,
+#private-browsing-indicator-with-label,
+.private-browsing-indicator-label,
+#urlbar-searchmode-switcher-label {
+  display: none !important;
+}
+
+/* ─────────────────────────── Marca Lumen ──────────────────────────────── */
+#TabsToolbar-customization-target::before {
+  content: "Lumen";
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: center;
+  height: 28px;
+  margin-inline: 14px 10px;
+  padding-inline-start: 22px;
+  background: var(--lumen-star) left center / 15px 15px no-repeat;
+  color: var(--lumen-text);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  filter: drop-shadow(0 0 6px rgba(139, 123, 255, 0.35));
+  pointer-events: none;
+}
+
+/* ─────────────────────────── Pestañas ─────────────────────────────────── */
+#TabsToolbar {
+  padding-block: 6px 0 !important;
+  min-height: 40px !important;
+}
+
+#tabbrowser-tabs {
+  border-inline-start: none !important;
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
+.tabbrowser-tab {
+  color: var(--lumen-muted) !important;
+  padding-inline: 2px !important;
+  min-height: 34px !important;
+}
+
+.tabbrowser-tab .tab-background {
+  border-radius: 10px !important;
+  margin-block: 3px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease;
+}
+
+.tabbrowser-tab:not([selected], [multiselected]):hover .tab-background {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: var(--lumen-line) !important;
+}
+
+.tabbrowser-tab:not([selected]):hover {
+  color: #C3C8D9 !important;
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) {
+  color: var(--lumen-text) !important;
+}
+
+.tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
+  background: rgba(76, 61, 143, 0.45) !important;
+  border: 1px solid rgba(167, 139, 250, 0.35) !important;
+  box-shadow:
+    0 0 0 1px rgba(139, 123, 255, 0.06),
+    0 4px 16px -4px rgba(139, 123, 255, 0.35) !important;
+}
+
+.tab-label {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  font-weight: 600 !important;
+}
+
+.tab-close-button {
+  border-radius: 6px !important;
+  opacity: 0.55;
+}
+
+.tab-close-button:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.tab-throbber,
+.tab-icon-pending {
+  fill: var(--lumen-accent-2) !important;
+}
+
+.tab-content[selected] .tab-icon-stack::after {
+  display: none !important;
+}
+
+/* Botón "+" de nueva pestaña */
+#tabs-newtab-button,
+#new-tab-button {
+  margin-inline-start: 4px !important;
+}
+
+#tabs-newtab-button > .toolbarbutton-icon,
+#new-tab-button > .toolbarbutton-icon {
+  border-radius: 9px !important;
+  fill: var(--lumen-muted) !important;
+}
+
+#tabs-newtab-button:hover > .toolbarbutton-icon,
+#new-tab-button:hover > .toolbarbutton-icon {
+  background-color: rgba(139, 123, 255, 0.16) !important;
+  fill: var(--lumen-text) !important;
+}
+
+/* Controles de ventana minimalistas */
+.titlebar-buttonbox-container {
+  align-items: center !important;
+  padding-inline: 6px 10px !important;
+}
+
+.titlebar-buttonbox {
+  gap: 4px;
+}
+
+.titlebar-button {
+  border-radius: 8px !important;
+  opacity: 0.72;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.titlebar-button:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.titlebar-close:hover {
+  background-color: rgba(239, 68, 68, 0.75) !important;
+}
+
+/* ─────────────────────────── Barra de navegación ──────────────────────── */
+#nav-bar {
+  background: var(--lumen-toolbar) !important;
+  border-top: 1px solid var(--lumen-line-soft) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding-block: 4px !important;
+  padding-inline: 6px !important;
+  min-height: 44px !important;
+}
+
+#nav-bar .toolbarbutton-1 {
+  --toolbarbutton-inner-padding: 7px !important;
+  margin-inline: 1px !important;
+}
+
+#nav-bar .toolbarbutton-1:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack),
+#nav-bar .toolbarbutton-1:not([disabled]):hover > .toolbarbutton-text {
+  background-color: var(--lumen-hover) !important;
+}
+
+#nav-bar .toolbarbutton-1[disabled] {
+  opacity: 0.35 !important;
+}
+
+/* Barra lateral y menú a la derecha */
+#sidebar-button {
+  order: 98 !important;
+}
+
+#unified-extensions-button {
+  order: 97 !important;
+}
+
+#PanelUI-menu-button {
+  margin-inline-end: 2px !important;
+}
+
+/* URL bar: píldora ancha */
+#urlbar-container {
+  flex: 1 1 auto !important;
+  max-width: none !important;
+  margin-inline: 10px !important;
+  --urlbar-container-height: 36px !important;
+}
+
+#urlbar {
+  --urlbar-background-border-radius: 18px !important;
+  --urlbarview-border-radius: 16px !important;
+  --urlbar-border-radius: 18px !important;
+  color: var(--lumen-text) !important;
+  font-size: 13px !important;
+}
+
+#urlbar-background,
+#urlbar > .urlbar-background {
+  background-color: #181C2B !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: none !important;
+  transition: border-color 140ms ease, box-shadow 160ms ease;
+}
+
+#urlbar:not([popover-open], [open]) > :is(#urlbar-background, .urlbar-background),
+#urlbar:not([popover-open], [open]) > .urlbar-input-container {
+  border-radius: 999px !important;
+}
+
+#urlbar:not([focused]):hover > :is(#urlbar-background, .urlbar-background) {
+  background-color: var(--lumen-field-hover) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+#urlbar[focused] > :is(#urlbar-background, .urlbar-background) {
+  border-color: #8B7BFF !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.20) !important;
+}
+
+#urlbar:is([popover-open], [open]) > :is(#urlbar-background, .urlbar-background) {
+  background-color: #141826 !important;
+  box-shadow:
+    0 0 0 1px rgba(139, 123, 255, 0.45),
+    0 18px 48px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+#urlbar :is(.urlbar-input, #urlbar-input)::placeholder {
+  color: var(--lumen-muted) !important;
+  opacity: 1 !important;
+}
+
+#urlbar ::selection {
+  background-color: rgba(139, 123, 255, 0.45) !important;
+  color: var(--lumen-text) !important;
+}
+
+/* Icono de búsqueda a la izquierda dentro de la píldora */
+#urlbar-searchmode-switcher,
+.searchmode-switcher {
+  border-radius: 999px !important;
+  background-color: transparent !important;
+}
+
+#urlbar-searchmode-switcher:hover {
+  background-color: var(--lumen-hover) !important;
+}
+
+/* Escudo de protección y estrella */
+#tracking-protection-icon-container,
+#identity-box > *,
+#trust-icon-container {
+  border-radius: 999px !important;
+}
+
+#tracking-protection-icon {
+  fill: var(--lumen-accent) !important;
+}
+
+#star-button-box {
+  border-radius: 999px !important;
+}
+
+#star-button[starred] {
+  fill: var(--lumen-accent) !important;
+}
+
+/* Resultados de la barra de direcciones */
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row:is([selected], [aria-selected="true"]) {
+  background-color: rgba(76, 61, 143, 0.55) !important;
+  color: var(--lumen-text) !important;
+}
+
+.urlbarView-row-inner {
+  border-radius: 10px !important;
+}
+
+.urlbarView-url,
+.urlbarView-action {
+  color: var(--lumen-accent) !important;
+}
+
+/* ─────────────────────────── Barra de marcadores ──────────────────────── */
+#PersonalToolbar {
+  background: var(--lumen-toolbar) !important;
+  border-top: 1px solid var(--lumen-line-soft) !important;
+  padding-block: 2px !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item {
+  border-radius: 8px !important;
+  color: var(--lumen-muted) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:hover {
+  background-color: var(--lumen-hover) !important;
+  color: var(--lumen-text) !important;
+}
+
+/* ─────────────────────────── Riel lateral fino (52px) ─────────────────── */
+#sidebar-main {
+  background-color: var(--lumen-frame) !important;
+  border-inline-end: 1px solid var(--lumen-line) !important;
+  border-inline-start: none !important;
+  min-width: 52px !important;
+  box-shadow: none !important;
+}
+
+#sidebar-main:not([expanded]) {
+  width: 52px !important;
+  max-width: 52px !important;
+}
+
+sidebar-main {
+  background-color: var(--lumen-frame) !important;
+  color: var(--lumen-text) !important;
+  --sidebar-launcher-button-padding-inline: 8px;
+  --button-size-icon: 36px !important;
+  --button-min-height: 36px !important;
+  --button-border-radius: 11px !important;
+  --button-icon-fill: #AEB4C8 !important;
+  --toolbarbutton-icon-fill: #AEB4C8 !important;
+  --button-background-color-ghost: transparent !important;
+  --button-text-color-ghost: #AEB4C8 !important;
+  --button-background-color-ghost-hover: rgba(255, 255, 255, 0.06) !important;
+  --button-text-color-ghost-hover: var(--lumen-text) !important;
+  --button-background-color-ghost-active: rgba(139, 123, 255, 0.22) !important;
+  --button-text-color-ghost-active: var(--lumen-text) !important;
+  --button-background-color-ghost-selected: #4C3D8F !important;
+  --button-border-color-ghost-selected: rgba(167, 139, 250, 0.55) !important;
+  --button-text-color-ghost-selected: #FFFFFF !important;
+  --button-background-color-selected: #4C3D8F !important;
+  --button-border-color-selected: rgba(167, 139, 250, 0.55) !important;
+  --button-text-color-selected: #FFFFFF !important;
+  --button-background-color-hover: rgba(255, 255, 255, 0.06) !important;
+  --button-background-color-active: rgba(139, 123, 255, 0.22) !important;
+  --sidebar-divider-image: none;
+}
+
+sidebar-main::part(overflow-button) {
+  border-top: 1px solid var(--lumen-line);
+}
+
+#sidebar-box {
+  background-color: var(--lumen-toolbar) !important;
+  border-inline-end: 1px solid var(--lumen-line) !important;
+  color: var(--lumen-text) !important;
+}
+
+#sidebar-box > #sidebar-header,
+.sidebar-panel {
+  background-color: var(--lumen-toolbar) !important;
+}
+
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  border: none !important;
+  background-color: transparent !important;
+  width: 2px !important;
+}
+
+#sidebar-splitter:hover,
+#sidebar-launcher-splitter:hover {
+  background-color: rgba(139, 123, 255, 0.4) !important;
+}
+
+/* Contenido: borde fino y esquina suave junto al riel */
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels {
+  background-color: var(--lumen-frame) !important;
+}
+
+/* ─────────────────────────── Menús contextuales y popups ──────────────── */
+menupopup,
+panel {
+  --panel-background: #141826 !important;
+  --panel-color: var(--lumen-text) !important;
+  --panel-border-color: var(--lumen-line) !important;
+  --panel-border-radius: 12px !important;
+  --panel-padding: 5px !important;
+  --panel-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65) !important;
+}
+
+menupopup menuitem,
+menupopup menu {
+  border-radius: 8px !important;
+  padding-block: 5px !important;
+  color: var(--lumen-text) !important;
+}
+
+menupopup :is(menuitem, menu):where([_moz-menuactive]:not([disabled="true"])) {
+  background-color: rgba(139, 123, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+menupopup menuseparator {
+  border-top-color: var(--lumen-line) !important;
+  margin-inline: 8px !important;
+}
+
+.panel-subview-body toolbarbutton:hover,
+.subviewbutton:hover {
+  background-color: rgba(139, 123, 255, 0.14) !important;
+}
+
+#tabbrowser-tab-tooltip,
+tooltip {
+  appearance: none !important;
+  background-color: #1A1E2E !important;
+  color: var(--lumen-text) !important;
+  border: 1px solid var(--lumen-line) !important;
+  border-radius: 8px !important;
+  padding: 5px 9px !important;
+}
+
+/* ─────────────────────────── Barra de búsqueda en página ──────────────── */
+findbar,
+.findbar-container {
+  background-color: var(--lumen-toolbar) !important;
+  border-top: 1px solid var(--lumen-line) !important;
+  color: var(--lumen-text) !important;
+}
+
+findbar .findbar-textbox,
+findbar input[type="search"] {
+  appearance: none !important;
+  background-color: var(--lumen-field) !important;
+  color: var(--lumen-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 999px !important;
+  padding-inline: 12px !important;
+  outline: none !important;
+}
+
+findbar .findbar-textbox:focus,
+findbar input[type="search"]:focus {
+  border-color: #8B7BFF !important;
+  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.2) !important;
+}
+
+findbar .findbar-textbox[status="notfound"] {
+  border-color: rgba(248, 113, 113, 0.7) !important;
+}
+
+findbar checkbox,
+findbar description,
+findbar label {
+  color: var(--lumen-muted) !important;
+}
+
+findbar toolbarbutton {
+  border-radius: 8px !important;
+}
+
+/* ─────────────────────────── Notificaciones ───────────────────────────── */
+notification-message,
+.notificationbox-stack notification-message {
+  --message-bar-background-color: #1A1E2E !important;
+  --message-bar-text-color: var(--lumen-text) !important;
+  border-radius: 10px !important;
+}
+
+/* ─────────────────────────── Scrollbars del chrome ────────────────────── */
+:root,
+scrollbox,
+arrowscrollbox {
+  scrollbar-color: rgba(167, 139, 250, 0.28) transparent;
+  scrollbar-width: thin;
+}

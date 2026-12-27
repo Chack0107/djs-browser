@@ -1,0 +1,181 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Lumen Browser — userContent.css
+   Páginas about:, scrollbars finas y oscuras, y la nueva pestaña local.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─────────── Scrollbars finas, oscuras y translúcidas (todas las páginas) ─────────── */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.32) rgba(14, 16, 25, 0.35);
+}
+
+/* ─────────── Páginas internas (about:) ─────────── */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"),
+  url-prefix("about:addons"), url-prefix("about:config"),
+  url-prefix("about:support"), url-prefix("about:profiles"),
+  url-prefix("about:downloads"), url-prefix("about:logins"),
+  url-prefix("about:protections"), url-prefix("about:privatebrowsing"),
+  url-prefix("about:home"), url-prefix("about:newtab"),
+  url-prefix("about:neterror"), url-prefix("about:certerror"),
+  url-prefix("about:blocked"), url-prefix("about:tabcrashed"),
+  url-prefix("about:sessionrestore"), url-prefix("about:processes"),
+  url-prefix("about:memory"), url-prefix("about:performance"),
+  url-prefix("about:policies"), url-prefix("about:robots"),
+  url-prefix("about:sync"), url-prefix("about:welcome"),
+  url-prefix("about:debugging"), url-prefix("about:certificate"),
+  url-prefix("about:loginsimportreport"), url-prefix("about:unloads"),
+  url-prefix("about:firefoxview"), url-prefix("about:telemetry"),
+  url-prefix("about:license"), url-prefix("about:rights") {
+  :root {
+    color-scheme: dark !important;
+    --lumen-bg: #0E1019;
+    --lumen-surface: #121521;
+    --lumen-field: #181C2B;
+    --lumen-line: rgba(255, 255, 255, 0.07);
+    --lumen-text: #ECEFF7;
+    --lumen-muted: #8E96B0;
+    --lumen-accent: #A78BFA;
+    --lumen-accent-2: #8B7BFF;
+
+    /* Tokens de diseño modernos */
+    --background-color-canvas: var(--lumen-bg) !important;
+    --background-color-box: var(--lumen-surface) !important;
+    --background-color-box-info: var(--lumen-field) !important;
+    --text-color: var(--lumen-text) !important;
+    --text-color-deemphasized: var(--lumen-muted) !important;
+    --border-color: var(--lumen-line) !important;
+    --border-color-card: var(--lumen-line) !important;
+    --border-color-interactive: rgba(255, 255, 255, 0.14) !important;
+    --color-accent-primary: var(--lumen-accent-2) !important;
+    --color-accent-primary-hover: var(--lumen-accent) !important;
+    --color-accent-primary-active: #C4B5FD !important;
+    --button-background-color: rgba(255, 255, 255, 0.06) !important;
+    --button-background-color-hover: rgba(255, 255, 255, 0.10) !important;
+    --button-background-color-active: rgba(255, 255, 255, 0.14) !important;
+    --button-background-color-primary: #4C3D8F !important;
+    --button-background-color-primary-hover: #5A49A6 !important;
+    --button-background-color-primary-active: #6655B8 !important;
+    --button-text-color-primary: #FFFFFF !important;
+    --button-border-radius: 9px !important;
+    --focus-outline-color: var(--lumen-accent-2) !important;
+    --link-color: var(--lumen-accent) !important;
+    --link-color-hover: #C4B5FD !important;
+    --card-border-radius: 14px;
+
+    /* Tokens heredados in-content */
+    --in-content-page-background: var(--lumen-bg) !important;
+    --in-content-page-color: var(--lumen-text) !important;
+    --in-content-text-color: var(--lumen-text) !important;
+    --in-content-deemphasized-text: var(--lumen-muted) !important;
+    --in-content-box-background: var(--lumen-surface) !important;
+    --in-content-box-background-odd: #141826 !important;
+    --in-content-box-border-color: var(--lumen-line) !important;
+    --in-content-box-info-background: var(--lumen-field) !important;
+    --in-content-border-color: var(--lumen-line) !important;
+    --in-content-item-hover: rgba(139, 123, 255, 0.12) !important;
+    --in-content-item-selected: #4C3D8F !important;
+    --in-content-item-selected-text: #FFFFFF !important;
+    --in-content-primary-button-background: #4C3D8F !important;
+    --in-content-primary-button-background-hover: #5A49A6 !important;
+    --in-content-primary-button-background-active: #6655B8 !important;
+    --in-content-primary-button-text-color: #FFFFFF !important;
+    --in-content-button-background: rgba(255, 255, 255, 0.06) !important;
+    --in-content-button-background-hover: rgba(255, 255, 255, 0.10) !important;
+    --in-content-button-background-active: rgba(255, 255, 255, 0.14) !important;
+    --in-content-link-color: var(--lumen-accent) !important;
+    --in-content-link-color-hover: #C4B5FD !important;
+    --in-content-accent-color: var(--lumen-accent-2) !important;
+    --in-content-focus-outline-color: var(--lumen-accent-2) !important;
+    --in-content-table-background: var(--lumen-surface) !important;
+    --in-content-table-header-background: #4C3D8F !important;
+    --in-content-table-header-color: #FFFFFF !important;
+
+    accent-color: var(--lumen-accent-2) !important;
+  }
+
+  html, body {
+    background-color: var(--lumen-bg) !important;
+    color: var(--lumen-text) !important;
+  }
+
+  ::selection {
+    background-color: rgba(139, 123, 255, 0.45) !important;
+    color: #FFFFFF !important;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select,
+  search-textbox,
+  moz-input-search {
+    background-color: var(--lumen-field) !important;
+    color: var(--lumen-text) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+    border-radius: 9px !important;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--lumen-accent-2) !important;
+    outline-offset: -1px !important;
+  }
+
+  /* Navegación lateral de about:preferences / about:addons */
+  .category,
+  .category[selected],
+  #categories > .category {
+    border-radius: 10px !important;
+  }
+
+  #categories > .category[selected],
+  .category[selected] {
+    background-color: rgba(76, 61, 143, 0.45) !important;
+    color: #FFFFFF !important;
+  }
+
+  .card,
+  moz-card,
+  .addon.card,
+  .info-box-container {
+    background-color: var(--lumen-surface) !important;
+    border: 1px solid var(--lumen-line) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+
+  /* Tablas de about:config / about:support */
+  table tr:nth-child(odd) > td {
+    background-color: transparent;
+  }
+
+  dialog,
+  .dialogBox {
+    background-color: #141826 !important;
+    color: var(--lumen-text) !important;
+    border: 1px solid var(--lumen-line) !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* ─────────── Página de error de red: algo más sobrio ─────────── */
+@-moz-document url-prefix("about:neterror"), url-prefix("about:certerror") {
+  .container,
+  .title {
+    color: var(--lumen-text) !important;
+  }
+  .title {
+    background-image: none !important;
+  }
+}
+
+/* ─────────── Lector: tema medianoche ─────────── */
+@-moz-document url-prefix("about:reader") {
+  :root,
+  body.dark {
+    --main-background: #0E1019 !important;
+    --main-foreground: #ECEFF7 !important;
+    --link-foreground: #A78BFA !important;
+    --link-visited-foreground: #C4B5FD !important;
+  }
+}

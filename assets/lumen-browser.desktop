@@ -1,0 +1,25 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lumen
+GenericName=Navegador web
+GenericName[en]=Web Browser
+Comment=Navegación más rápida, privada y tuya.
+Comment[en]=Fast, private, lightweight web browser
+Exec=lumen-browser %u
+Icon=lumen-browser
+Terminal=false
+StartupNotify=true
+StartupWMClass=lumen-browser
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+Keywords=web;browser;internet;navegador;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=Nueva ventana
+Exec=lumen-browser --new-window
+
+[Desktop Action new-private-window]
+Name=Nueva ventana privada
+Exec=lumen-browser --private-window
