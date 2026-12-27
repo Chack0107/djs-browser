@@ -104,3 +104,7 @@ user_pref("privacy.trackingprotection.enabled", true);
 user_pref("privacy.trackingprotection.socialtracking.enabled", true);
 user_pref("privacy.trackingprotection.cryptomining.enabled", true);
 user_pref("privacy.trackingprotection.fingerprinting.enabled", true);
+
+// Eliminate idle prelaunched Web Content processes to cut idle RAM dramatically
+user_pref("dom.ipc.processPrelaunch.enabled", false);
+user_pref("dom.ipc.processPrelaunch.fission.number", 0);
