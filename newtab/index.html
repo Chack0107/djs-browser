@@ -83,7 +83,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: safe center;
     padding: 0 24px 7vh;
     animation: rise 700ms var(--ease) both;
   }
@@ -409,7 +409,7 @@
     user-select: none;
   }
   .clock time { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-  .clock span { font-size: 13px; color: var(--muted); }
+  .ck-compacto > span { font-size: 13px; color: var(--muted); }
 
   /* ─────────── Modal ─────────── */
   dialog {
@@ -460,7 +460,7 @@
   @media (max-height: 640px) {
     .tagline { margin-bottom: 22px; } .tiles { margin-top: 22px; }
   }
-  @media (max-width: 620px) { .scene .txt { display: none; } .clock span { display: none; } }
+  @media (max-width: 620px) { .scene .txt { display: none; } .ck-compacto > span { display: none; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   /* ─────────── Identidad DJS ─────────── */
   :focus-visible { outline: 3px solid var(--lampara); outline-offset: 2px; }
@@ -741,6 +741,96 @@
   .w .turn { left: 50%; top: calc(-26px / var(--s, 1)); border-radius: 50%; cursor: grab; }
   .w .turn::after { content: ""; position: absolute; left: 50%; top: 100%; height: calc(15px / var(--s, 1)); border-left: calc(1px / var(--s, 1)) solid #F4F9FC; pointer-events: none; }
   .w.low .turn { top: calc(100% + 26px / var(--s, 1)); } .w.low .turn::after { top: auto; bottom: 100%; }
+  /* ─────────── Apariencia ajustable ─────────── */
+  :root { --glass: rgb(from var(--obsidiana) r g b / var(--card-a, .72)); --glass-line: rgb(from var(--papel) r g b / var(--line-a, .10)); }
+  .glass, .tile, .ask button, .search, .protect, .scene, .clock, dialog, .w.glass, .info { border-radius: var(--radius, 10px); }
+  .ask button { backdrop-filter: var(--blur); }
+  .tiles .tile, .w > .tile { border-radius: var(--tile-r, 10px); }
+  .tiles:not(.orbit) .tile, .w > .tile { zoom: var(--tile, 1); }
+  body.nolabels .tile .label { display: none; }
+  .vignette { opacity: var(--dim-a, 1); }
+  /* con más de 1, el exceso se pinta con una segunda capa */
+  .vignette::after { content: ""; position: absolute; inset: 0; background: #080A14; opacity: calc((var(--dim-a, 1) - 1) * .9); }
+  .bg { filter: var(--bg-filter, none); inset: calc(-2% - var(--bg-out, 0px)); }
+  .nocard, .glass.nocard, .nocard > .tile, .nocard > button, .w.glass:has(> .nocard), .info:has(> .clock.nocard):has(> .weather.off) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .nocard { text-shadow: 0 1px 8px rgb(from var(--noche) r g b / .8); }
+
+  /* ─────────── Reloj ─────────── */
+  .clock time small { font-size: .55em; font-weight: 600; }
+  .clock.big { position: relative; right: auto; bottom: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; max-width: 100vw; text-align: center; border-radius: 0; user-select: none; }
+  main > .clock.big { margin-bottom: 22px; }
+  .info:has(> .clock.big) { display: flex; }
+  .ck-svg { display: block; height: auto; overflow: visible; }
+  .clock.big .ck-date { font-family: "Hanken Grotesk", sans-serif; line-height: 1.25; letter-spacing: .02em; text-shadow: 0 1px 8px rgb(from var(--noche) r g b / .55); color: var(--papel); }
+  .ck-futuro .ck-date { font-family: "Anybody", sans-serif; letter-spacing: .06em; text-shadow: none; }
+  .ck-glass { position: relative; }
+  .ck-glass > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ck-lens { mask-size: 100% 100%; mask-repeat: no-repeat; }
+  body.live .ck-lens { background-color: rgb(from var(--papel) r g b / .35); }
+  .ck-stack { display: flex; flex-direction: column; align-items: center; line-height: .84; font-variant-numeric: tabular-nums; }
+  .ck-stack span { display: block; padding: 0 .04em; }
+  .ck-words { display: flex; flex-direction: column; line-height: 1.06; }
+  .ck-words small { font-size: .5em; font-weight: 500; opacity: .75; }
+  .ck-words b { font-size: 1.5em; line-height: 1.02; }
+  .ck-words span { font-weight: 300; }
+  body.bigclock .brand img { width: 120px; } body.bigclock .brand h1 { font-size: 14px; } body.bigclock .brand { gap: 12px; }
+  @media (max-height: 640px) { main > .clock.big { zoom: .72; margin-bottom: 12px; } }
+
+  /* ─────────── Calendario y temporizador ─────────── */
+  .cal-head h2 { flex: 1; } .cal-head .round { font-size: 18px; line-height: 1; border-radius: 6px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .cal b { font-size: 11px; color: var(--dim); padding: 2px 0; } .cal span { padding: 4px 0; border-radius: 6px; }
+  .cal .today { background: var(--lampara); color: var(--sobre-lampara); font-weight: 700; }
+  .timer { display: block; text-align: center; font-family: "Anybody", sans-serif; font-stretch: 118%; font-weight: 800; font-size: 38px; font-variant-numeric: tabular-nums; }
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .chips button { height: 30px; border: 0; border-radius: 6px; background: rgb(from var(--papel) r g b / .07); font-size: 13px; font-weight: 600; }
+  .chips button[aria-pressed="true"] { background: var(--secondary-hover); }
+  .w.sw > .card .timer { width: 100%; }
+  #w-range { font-variant-numeric: tabular-nums; }
+
+  /* ─────────── Panel ─────────── */
+  .panel { width: 384px; }
+  .tabs { grid-template-columns: repeat(5, 1fr); padding: 0 8px; }
+  .tabs button { font-size: 13.5px; }
+  #opts { grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+  .wrow { border: 1px solid var(--glass-line-soft); border-radius: 8px; }
+  .wrow:has([aria-checked="true"].opt[data-k]) { background: var(--obsidiana); }
+  .whead { display: flex; align-items: center; }
+  #opts .whead .opt { flex: 1; min-width: 0; border: 0; background: none; gap: 10px; min-height: 44px; }
+  #opts .whead .opt > svg { flex: none; width: 17px; height: 17px; }
+  .gear { flex: none; width: 40px; height: 40px; display: grid; place-items: center; margin-right: 2px; border: 0; border-radius: 6px; background: none; color: var(--muted); }
+  .gear svg { width: 16px; height: 16px; }
+  .gear:hover, .gear[aria-expanded="true"] { background: var(--secondary); color: var(--papel); }
+  .drawer { padding: 2px 12px 12px; border-top: 1px solid var(--glass-line-soft); }
+  .drawer[hidden] { display: none; }
+  .drawer .btn.wide { margin-top: 10px; }
+  .drawer .quiet { margin-top: 6px; }
+  #opts .drawer .opt { border: 0; padding: 0; background: none; }
+  #city-form[hidden], .line[data-for][hidden] { display: block; }
+  .drawer .line[data-for][hidden] { display: grid; }
+  .ctl { display: grid; }
+  .ctl > [hidden] { display: none !important; }
+  .opt.sw-row { min-height: 40px; font-size: 14px; }
+  .range { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 700; }
+  .range span { display: flex; justify-content: space-between; gap: 8px; }
+  .range output { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .range input { width: 100%; margin: 4px 0 0; accent-color: var(--lampara); }
+  .faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  .face { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border: 2px solid var(--glass-line-soft); border-radius: 8px; background: none; font-size: 12.5px; font-weight: 700; }
+  .face:hover { border-color: var(--muted); }
+  .face[aria-checked="true"] { border-color: var(--lampara); }
+  .face-view { width: 100%; height: 88px; display: grid; place-items: center; overflow: hidden; border-radius: 4px; pointer-events: none; background: linear-gradient(160deg, #16245a, #080A14 60%, #3a1d52); }
+  .face-view .clock.big { zoom: .34; width: max-content; margin: 0; color: #F4F9FC; --papel: #F4F9FC; }
+  .face-view .ck-compacto { zoom: 1; flex-direction: row; align-items: baseline; }
+  .face-view .ck-apilado { zoom: .26; } .face-view .ck-analogico { zoom: .3; } .face-view .ck-cristal { zoom: .3; }
+  .face-view .ck-svg, .face-view .ck-glass { max-width: 460px; }
+  /* Si las tarjetas no caben a la derecha, siguen a la izquierda en vez de encimarse. */
+  .col { left: 22px; width: auto; flex-flow: column wrap-reverse; align-content: space-between; align-items: flex-start; }
+  .col .card { width: 300px; }
+  @media (min-width: 1081px) { body.twocol main { padding-left: 344px; padding-right: 344px; } }
+  #opts .whead .opt > span:not(.switch) { flex: 1; }
+  .col > .card { zoom: var(--cz, 1); }
+  body.twocol .tiles:not(.orbit) .tile { zoom: calc(var(--tile, 1) * .82); }
 </style>
 </head>
 <body>
@@ -774,6 +864,16 @@
     <section class="card glass" data-w="notas">
       <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/><path d="M8.5 8.5h7M8.5 12h4"/></svg><h2>Notas</h2></header>
       <textarea id="notes" rows="5" maxlength="4000" placeholder="Escribe algo para después" aria-label="Notas"></textarea>
+    </section>
+    <section class="card glass" data-w="calendario">
+      <header class="cal-head"><h2 id="cal-title"></h2><button type="button" class="round" id="cal-prev" aria-label="Mes anterior">‹</button><button type="button" class="round" id="cal-next" aria-label="Mes siguiente">›</button></header>
+      <div class="cal" id="cal"></div>
+    </section>
+    <section class="card glass" data-w="temporizador">
+      <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2.5h6"/></svg><h2>Temporizador</h2></header>
+      <output class="timer" id="timer" role="timer">25:00</output>
+      <div class="chips" id="timer-min" role="group" aria-label="Minutos"></div>
+      <div class="duo"><button type="button" class="btn primary" id="timer-go">Empezar</button><button type="button" class="btn" id="timer-reset">Reiniciar</button></div>
     </section>
   </aside>
 
@@ -816,9 +916,9 @@
 
   <div class="info glass" id="info">
     <button type="button" class="weather" data-w="clima" id="weather" title="Cambiar de ciudad">
-      <span class="wi" id="w-icon"></span><span><strong id="w-temp">Clima</strong><small id="w-city">Elige tu ciudad</small></span>
+      <span class="wi" id="w-icon"></span><span><strong id="w-temp">Clima</strong><small id="w-city">Elige tu ciudad</small><small id="w-range" hidden></small></span>
     </button>
-    <div class="clock" data-w="reloj"><time id="time">--:--</time><span id="date"></span></div>
+    <div class="clock" data-w="reloj" id="clock" role="timer"></div>
   </div>
 
   <!-- Escritorio libre -->
@@ -837,10 +937,11 @@
   <aside class="panel" id="panel" aria-labelledby="panel-t" inert>
     <header><h2 id="panel-t">Personalizar</h2><button type="button" class="round" id="panel-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <div class="tabs" role="tablist" aria-label="Qué personalizar" id="tabs">
-      <button type="button" role="tab" data-tab="widgets">Widgets</button><button type="button" role="tab" data-tab="accesos">Accesos</button><button type="button" role="tab" data-tab="fondo">Fondo</button><button type="button" role="tab" data-tab="colores">Colores</button>
+      <button type="button" role="tab" data-tab="widgets">Widgets</button><button type="button" role="tab" data-tab="reloj">Reloj</button><button type="button" role="tab" data-tab="accesos">Accesos</button><button type="button" role="tab" data-tab="fondo">Fondo</button><button type="button" role="tab" data-tab="colores">Estilo</button>
     </div>
     <div class="scroll">
       <section data-page="widgets" role="tabpanel" aria-label="Widgets">
+        <p class="fine">Toca el engranaje para ajustar cada uno.</p>
         <div id="opts"></div>
         <label class="line" data-for="frase">Frase<input id="o-phrase" maxlength="60"></label>
         <label class="line" data-for="ia">IA<select id="o-ai"></select></label>
@@ -848,11 +949,19 @@
           <div class="cities" id="cities"></div>
           <p class="fine" id="city-msg" role="status">El clima viene de Open-Meteo: solo recibe la ciudad que elijas.</p></form>
       </section>
+      <section data-page="reloj" role="tabpanel" aria-label="Reloj" hidden>
+        <button type="button" class="opt" id="o-clock" role="switch"><span>Mostrar reloj</span><span class="switch"></span></button>
+        <div class="faces" id="faces" role="radiogroup" aria-label="Estilo del reloj"></div>
+        <p class="fine" id="clock-msg" role="status"></p>
+        <div class="ctl" id="clock-ctl"></div>
+        <button type="button" class="quiet" id="clock-reset">Restablecer este estilo</button>
+      </section>
       <section data-page="accesos" role="tabpanel" aria-label="Accesos" hidden>
         <div class="seg three" role="radiogroup" aria-label="Forma de los accesos" id="mode">
           <button type="button" role="radio" data-v="fila">En fila</button><button type="button" role="radio" data-v="orbita">En órbita</button><button type="button" role="radio" data-v="sueltos">Sueltos</button>
         </div>
         <p class="fine" id="mode-msg"></p>
+        <div class="ctl" id="tile-ctl"></div>
         <div class="duo"><button type="button" class="btn" id="o-tile">Añadir acceso</button></div>
       </section>
       <section data-page="fondo" role="tabpanel" aria-label="Fondo" hidden>
@@ -861,8 +970,13 @@
         <p class="fine" id="bg-msg" role="status">Fotos, GIF o videos. Se guardan solo en este perfil.</p>
         <p class="err" id="bg-err" role="alert"></p>
         <button type="button" class="opt" id="o-anim" role="switch"><span>Animar fondos</span><span class="switch"></span></button>
+        <h3>Ajustes del fondo</h3>
+        <div class="ctl" id="bg-ctl"></div>
       </section>
-      <section data-page="colores" role="tabpanel" aria-label="Colores" hidden>
+      <section data-page="colores" role="tabpanel" aria-label="Estilo" hidden>
+        <h3>Tarjetas y letra</h3>
+        <div class="ctl" id="look-ctl"></div>
+        <h3>Colores</h3>
         <div class="seg three" role="radiogroup" aria-label="Paleta" id="pal-mode">
           <button type="button" role="radio" data-v="djs">DJS</button><button type="button" role="radio" data-v="auto">Automática</button><button type="button" role="radio" data-v="mia">Mía</button>
         </div>
@@ -1051,18 +1165,195 @@
   $("next").addEventListener("click", () => showScene(scene + 1));
   showScene(scene, true);
 
-  /* ─────────── Reloj ─────────── */
-  const DAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-  const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  const pad = (n) => String(n).padStart(2, "0");
-  function tick() {
-    const d = new Date();
-    $("time").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    $("time").dateTime = d.toISOString();
-    $("date").textContent = `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  /* ─────────── Letras propias: trazos que se pueden estirar a cualquier proporción ─────────── */
+  const n2 = (v) => Math.round(v * 100) / 100;
+  // Cada letra es un camino en una caja de 1×1: x se multiplica por el ancho e y por el alto.
+  const GLYPHS = {
+    A: "M0 1L.5 0L1 1", B: "M0 0H.6C1.05 0 1.05 .48 .6 .48H0M.6 .48C1.12 .48 1.12 1 .6 1H0M0 .18V1", C: "M1 .12C.72 -.06 0 -.08 0 .5C0 1.08 .72 1.06 1 .88",
+    D: "M0 .24V1H.5C1.17 1 1.17 0 .5 0H0", E: "M0 0H1M0 .5H.86M0 1H1", F: "M0 0H1M0 .5H.86M0 .5V1", G: "M1 .12C.72 -.06 0 -.08 0 .5C0 1.08 .72 1.06 1 .88V.56H.56",
+    H: "M0 0V1M1 0V1M0 .5H1", I: "M.5 0V1", J: "M1 0V.68C1 1.11 0 1.11 0 .68", K: "M0 0V1M1 0L0 .58M.36 .38L1 1", L: "M0 0V1H1",
+    M: "M0 1V0L.5 .64L1 0V1", N: "M0 1V0L1 1V0", O: "M.5 0C1.16 0 1.16 1 .5 1C-.16 1 -.16 0 .5 0Z", P: "M0 1V0H.6C1.13 0 1.13 .56 .6 .56H0",
+    Q: "M.5 0C1.16 0 1.16 1 .5 1C-.16 1 -.16 0 .5 0ZM.62 .66L1 1", R: "M0 1V0H.6C1.13 0 1.13 .56 .6 .56H0M.56 .56L1 1",
+    S: "M1 .13C.72 -.06 0 -.04 0 .26C0 .56 1 .44 1 .74C1 1.04 .28 1.06 0 .87", T: "M0 0H1M.5 0V1", U: "M0 0V.68C0 1.11 1 1.11 1 .68V0", V: "M0 0L.5 1L1 0",
+    W: "M0 0L.25 1L.5 .28L.75 1L1 0", X: "M0 0L1 1M1 0L0 1", Y: "M0 0L.5 .5L1 0M.5 .7V1", Z: "M0 0H1L0 1H1",
+    0: "M0 .3C0 -.1 1 -.1 1 .3V.7C1 1.1 0 1.1 0 .7Z", 1: "M.18 .15L.66 0V1", 2: "M0 .24C0 -.08 1 -.08 1 .25C1 .48 0 .72 0 1H1",
+    3: "M0 .12C.2 -.06 1 -.06 1 .24C1 .42 .7 .48 .34 .48C.7 .48 1 .55 1 .75C1 1.06 .2 1.06 0 .87", 4: "M.76 1V0L0 .69H1",
+    5: "M.95 0H.09L.02 .47C.3 .33 1 .36 1 .69C1 1.04 .24 1.08 0 .87", 6: "M.88 0C.35 .12 0 .38 0 .68C0 1.11 1 1.11 1 .68C1 .37 .26 .34 .02 .6",
+    7: "M0 0H1L.3 1", 8: "M.5 .47C-.03 .47 -.03 0 .5 0C1.03 0 1.03 .47 .5 .47C-.14 .47 -.14 1 .5 1C1.14 1 1.14 .47 .5 .47Z",
+    9: "M.12 1C.65 .88 1 .62 1 .32C1 -.11 0 -.11 0 .32C0 .63 .74 .66 .98 .4",
+    ":": "M.5 .31v.001M.5 .69v.001", "-": "M0 .5H1", ".": "M.5 1v.001", "/": "M0 1L1 0", "'": "M.5 0V.2", "!": "M.5 0V.66M.5 1v.001", "?": "M0 .24C0 -.08 1 -.08 1 .25C1 .5 .5 .46 .5 .68M.5 1v.001", " ": "",
+  };
+  const NARROW = { I: 0.16, ":": 0.22, ".": 0.16, "'": 0.16, "!": 0.16, " ": 0.45, "-": 0.55, 1: 0.66, M: 1.16, W: 1.3 };
+  const MARKS = { "́": "M.42 -.11L.68 -.25", "̃": "M.2 -.13C.4 -.3 .6 -.02 .8 -.17", "̈": "M.3 -.17v.001M.7 -.17v.001" };
+  const curve = (d, x0, w, h) => d.replace(/([MLHVCZv])([^MLHVCZv]*)/g, (_, c, rest) => {
+    const v = (rest.match(/-?(\d*\.)?\d+/g) || []).map(Number);
+    if (c === "v") return "v" + v[0];
+    if (c === "H") return "H" + v.map((x) => n2(x0 + x * w)).join(" ");
+    if (c === "V") return "V" + v.map((y) => n2(y * h)).join(" ");
+    return c + v.map((n, i) => (i % 2 ? n2(n * h) : n2(x0 + n * w))).join(" ");
+  });
+  // Devuelve el camino de un texto y el tamaño que ocupa.
+  function lettering(text, w, h, gap) {
+    let x = 0, d = "", marks = false;
+    for (const ch of text.toUpperCase()) {
+      const [base, ...extra] = ch.normalize("NFD");
+      if (GLYPHS[base] === undefined) continue;
+      const cw = w * (NARROW[base] ?? 1);
+      d += curve(GLYPHS[base], x, cw, h);
+      for (const m of extra) if (MARKS[m]) { d += curve(MARKS[m], x, cw, h); marks = true; }
+      x += cw + gap;
+    }
+    return { d, w: Math.max(1, x - gap), h, top: marks ? h * 0.3 : 0 };
   }
-  tick();
-  setInterval(tick, 1000);
+  const box = (l, sw) => { const p = sw / 2 + 1; return { x: -p, y: -p - l.top, w: l.w + p * 2, h: l.h + l.top + p * 2 }; };
+
+  /* ─────────── Reloj ─────────── */
+  const CLOCKS = { compacto: "Compacto", futuro: "Futurista", cristal: "Cristal", apilado: "Apilado", digital: "Digital", palabras: "En palabras", analogico: "Agujas" };
+  const FONTS = { anybody: ['"Anybody", sans-serif', "Ancha"], hanken: ['"Hanken Grotesk", sans-serif', "Redonda"], serif: ['"Noto Serif", "DejaVu Serif", serif', "Clásica"], mono: ['"JetBrains Mono", "DejaVu Sans Mono", monospace', "Máquina"], sistema: ["system-ui, sans-serif", "Sistema"] };
+  const BASE = { size: 100, color: "texto", c1: "#FFC93D", c2: "#7C9CFF", op: 100, glow: 0, h24: true, secs: false, date: true, datefmt: "corto", lang: "es" };
+  const PRESET = {
+    compacto: { font: "anybody" },
+    futuro: { glow: 16, datefmt: "largo", word: "dia", text: "", time: true, deco: "guiones", tall: 100, wide: 100, weight: 100, gap: 100 },
+    cristal: { datefmt: "corto", tall: 175, wide: 100, weight: 100, gap: 100, blur: 9, tint: 24 },
+    apilado: { font: "anybody", bold: 800, cond: 100, outline: true, datefmt: "largo" },
+    digital: { glow: 10, color: "acento", ghost: true, weight: 100, slant: true },
+    palabras: { font: "anybody", bold: 800, cond: 100, upper: false, align: "center" },
+    analogico: { nums: true, secs: true, weight: 100, face: 30 },
+  };
+  const clockOpts = (style) => ({ ...BASE, ...PRESET[style], ...cfg.clk.o[style] });
+  const DATES = {
+    largo: { day: "numeric", month: "long", year: "numeric" },
+    corto: { weekday: "short", day: "numeric", month: "short" },
+    completo: { weekday: "long", day: "numeric", month: "long" },
+    numero: { day: "2-digit", month: "2-digit", year: "numeric" },
+  };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+  function parts(d, o) {
+    const loc = o.lang === "en" ? "en-GB" : "es-CR", H = d.getHours();
+    let date = new Intl.DateTimeFormat(loc, DATES[o.datefmt] || DATES.corto).format(d).replace(/\./g, "");
+    if (o.datefmt === "largo") date = date.replace(/ de /g, " ");
+    return {
+      H, M: d.getMinutes(), S: d.getSeconds(), loc, date: date[0].toUpperCase() + date.slice(1),
+      hh: o.h24 ? pad(H) : String(H % 12 || 12), mm: pad(d.getMinutes()), ss: pad(d.getSeconds()),
+      suffix: o.h24 ? "" : H < 12 ? "a. m." : "p. m.",
+    };
+  }
+  const timeText = (p, o) => `${p.hh}:${p.mm}${o.secs ? ":" + p.ss : ""}`;
+  const INK = { texto: "var(--papel)", acento: "var(--lampara)" };
+  const ink = (o) => INK[o.color] || o.c1;
+  const fill = (o) => (o.color === "degradado" ? `linear-gradient(135deg, ${o.c1}, ${o.c2})` : "");
+  let gradients = 0;
+  // Un <svg> que mide lo que se le pide, sin salirse nunca de la ventana.
+  const sized = (v, k) => `width:min(${n2(v.w * k)}px, 90vw, ${n2((46 * v.w) / v.h)}vh);aspect-ratio:${n2(v.w)}/${n2(v.h)}`;
+  function paintSVG(o, v, k, body) {
+    let color = ink(o), defs = "";
+    if (o.color === "degradado") {
+      const id = "g" + ++gradients;
+      defs = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n2(v.x)}" y1="${n2(v.y)}" x2="${n2(v.x + v.w)}" y2="${n2(v.y + v.h)}"><stop offset="0" stop-color="${o.c1}"/><stop offset="1" stop-color="${o.c2}"/></linearGradient></defs>`;
+      color = `url(#${id})`;
+    }
+    return `<svg class="ck-svg" style="${sized(v, k)}" viewBox="${n2(v.x)} ${n2(v.y)} ${n2(v.w)} ${n2(v.h)}" fill="none" aria-hidden="true">${defs}${body(color)}</svg>`;
+  }
+
+  const WORDS = {
+    es: ["cero", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"],
+    en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"],
+  };
+  function say(n, lang) {
+    if (lang === "es") return n < 30 ? WORDS.es[n] : ["treinta", "cuarenta", "cincuenta"][Math.floor(n / 10) - 3] + (n % 10 ? " y " + ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"][n % 10] : "");
+    return n <= 20 ? WORDS.en[n] : ["twenty", "thirty", "forty", "fifty"][Math.floor(n / 10) - 2] + (n % 10 ? "-" + WORDS.en[n % 10] : "");
+  }
+  const SEG = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+  const SEGMENTS = { a: "8,0 52,0 44,10 16,10", b: "54,3 60,9 60,47 55,51 50,45 50,11", c: "55,53 60,57 60,95 54,101 50,93 50,59", d: "16,94 44,94 52,104 8,104", e: "5,53 10,59 10,93 6,101 0,95 0,57", f: "6,3 10,11 10,45 5,51 0,47 0,9", g: "11,47 49,47 54,52 49,57 11,57 6,52" };
+
+  const dateLine = (o, p, size, weight = 700) => (o.date ? `<div class="ck-date" style="font-size:${n2((size * o.size) / 100)}px;font-weight:${weight};color:${o.color === "degradado" ? o.c1 : ink(o)}">${esc(p.date)}</div>` : "");
+  const FACES = {
+    compacto(o, p) {
+      const k = o.size / 100;
+      return `<time class="ck-text" style="font-family:${esc(FONTS[o.font]?.[0] || "")};font-size:${n2(22 * k)}px">${timeText(p, o)}${p.suffix ? `<small> ${p.suffix}</small>` : ""}</time>` + (o.date ? `<span style="font-size:${n2(13 * k)}px">${esc(p.date)}</span>` : "");
+    },
+    futuro(o, p, d) {
+      const word = { dia: new Intl.DateTimeFormat(p.loc, { weekday: "long" }).format(d), mes: new Intl.DateTimeFormat(p.loc, { month: "long" }).format(d), hora: `${p.hh}:${p.mm}`, texto: o.text || "DJS" }[o.word] || "DJS";
+      const h = 100 * (o.tall / 100), sw = 11 * (o.weight / 100), l = lettering(word.slice(0, 14), 86 * (o.wide / 100), h, 52 * (o.gap / 100) + sw), v = box(l, sw);
+      const t = timeText(p, o) + (p.suffix ? " " + p.suffix : ""), deco = { guiones: `-${t}-`, puntos: `· ${t} ·`, nada: t }[o.deco] || t, k = o.size / 100;
+      return paintSVG(o, v, 0.62 * k, (c) => `<path d="${l.d}" stroke="${c}" stroke-width="${n2(sw)}" stroke-linejoin="bevel" stroke-linecap="square"/>`)
+        + dateLine({ ...o, datefmt: o.datefmt }, { date: p.date.toUpperCase() }, 24)
+        + (o.time ? `<div class="ck-date" style="font-size:${n2(22 * k)}px;font-weight:700;color:${o.color === "degradado" ? o.c2 : ink(o)}">${esc(deco)}</div>` : "");
+    },
+    cristal(o, p) {
+      const h = 100 * (o.tall / 100), sw = 17 * (o.weight / 100), l = lettering(timeText(p, o), 40 * (o.wide / 100), h, 8 * (o.gap / 100) + sw), v = box(l, sw), k = 1.25 * (o.size / 100);
+      const view = `${n2(v.x)} ${n2(v.y)} ${n2(v.w)} ${n2(v.h)}`, stroke = (color, width) => `<path d="${l.d}" fill="none" stroke="${color}" stroke-width="${n2(width)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const mask = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" preserveAspectRatio="none">${stroke("#000", sw)}</svg>`);
+      const tint = o.color === "degradado" ? [o.c1, o.c2] : [ink(o), ink(o)], mix = (c, a) => `color-mix(in srgb, ${c} ${a}%, transparent)`, id = "r" + ++gradients;
+      // Debajo, el fondo desenfocado y recortado con la forma de los números; encima, el canto que brilla.
+      return dateLine(o, p, 19) + `<div class="ck-glass" style="${sized(v, k)}">`
+        + `<div class="ck-lens" style="mask-image:url(&quot;${mask}&quot;);backdrop-filter:blur(${o.blur}px) saturate(1.7) brightness(1.18);background:linear-gradient(165deg, ${mix(tint[0], Math.min(100, o.tint * 2.1))}, ${mix(tint[1], o.tint)} 45%, ${mix(tint[1], Math.min(100, o.tint * 1.6))})"></div>`
+        + `<svg viewBox="${view}" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${n2(v.x)}" y="${n2(v.y)}" width="${n2(v.w)}" height="${n2(v.h)}">${stroke("#fff", sw)}${stroke("#000", sw - 2.2)}</mask>`
+        + `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${n2(v.w * 0.35)}" y2="${n2(v.h)}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".65" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs>`
+        + `<rect x="${n2(v.x)}" y="${n2(v.y)}" width="${n2(v.w)}" height="${n2(v.h)}" fill="url(#${id}g)" mask="url(#${id})"/></svg></div>`;
+    },
+    apilado(o, p) {
+      const k = o.size / 100, c = ink(o), g = fill(o);
+      const solid = g ? `background:${g};-webkit-background-clip:text;background-clip:text;color:transparent` : `color:${c}`;
+      const hollow = o.outline ? `color:transparent;-webkit-text-stroke:${n2(2 * k)}px ${o.color === "degradado" ? o.c2 : c}` : solid;
+      return `<div class="ck-stack" style="font-family:${esc(FONTS[o.font]?.[0] || "")};font-size:min(${n2(150 * k)}px, 22vh, 34vw);font-weight:${o.bold};font-stretch:${o.cond}%"><span style="${solid}">${pad(p.hh)}</span><span style="${hollow}">${p.mm}</span></div>`
+        + (o.secs ? `<div class="ck-date" style="font-size:${n2(20 * k)}px">${p.ss}</div>` : "") + dateLine(o, p, 18);
+    },
+    digital(o, p) {
+      const text = timeText(p, { ...o }).padStart(o.secs ? 8 : 5, " ");
+      let x = 0, body = [];
+      for (const ch of text) {
+        if (ch === ":") { body.push([x, null]); x += 26; continue; }
+        body.push([x, ch === " " ? "" : SEG[+ch]]); x += 74;
+      }
+      const skew = o.slant ? -6 : 0, v = { x: -14, y: -4, w: x + 14, h: 112 }, th = o.weight / 100;
+      return paintSVG(o, v, 0.85 * (o.size / 100), (c) => `<g transform="skewX(${skew})">` + body.map(([at, on]) => on === null
+        ? `<g fill="${c}"><rect x="${at + 2}" y="30" width="11" height="11"/><rect x="${at + 2}" y="66" width="11" height="11"/></g>`
+        : Object.entries(SEGMENTS).map(([id, pts]) => {
+          const lit = on.includes(id);
+          return lit || o.ghost ? `<polygon transform="translate(${at} 0)" points="${pts}" fill="${c}" stroke="${c}" stroke-width="${n2((th - 1) * 5)}" opacity="${lit ? 1 : 0.09}"/>` : "";
+        }).join("")).join("") + "</g>") + (p.suffix ? `<div class="ck-date" style="font-size:${n2(16 * o.size / 100)}px">${p.suffix}</div>` : "") + dateLine(o, p, 18);
+    },
+    palabras(o, p) {
+      const k = o.size / 100, h = p.H % 12 || 12, es = o.lang !== "en";
+      const lines = es
+        ? [h === 1 ? "es la" : "son las", say(h, "es"), p.M === 0 ? "en punto" : p.M === 30 ? "y media" : p.M === 15 ? "y cuarto" : "y " + say(p.M, "es")]
+        : ["it's", say(h, "en"), p.M === 0 ? "o'clock" : (p.M < 10 ? "oh " : "") + say(p.M, "en")];
+      const g = fill(o), solid = g ? `background:${g};-webkit-background-clip:text;background-clip:text;color:transparent` : `color:${ink(o)}`;
+      const cased = (t) => (o.upper ? t.toUpperCase() : t);
+      return `<div class="ck-words" style="font-family:${esc(FONTS[o.font]?.[0] || "")};font-stretch:${o.cond}%;text-align:${o.align};font-size:min(${n2(52 * k)}px, 8vh, 9vw)"><small>${esc(cased(lines[0]))}</small><b style="font-weight:${o.bold};${solid}">${esc(cased(lines[1]))}</b><span>${esc(cased(lines[2]))}</span></div>` + dateLine(o, p, 16);
+    },
+    analogico(o, p) {
+      const k = o.size / 100, w = o.weight / 100, v = { x: -100, y: -100, w: 200, h: 200 };
+      const hand = (deg, len, width, color) => `<path d="M0 ${n2(len * 0.14)}V${-len}" transform="rotate(${n2(deg)})" stroke="${color}" stroke-width="${n2(width * w)}" stroke-linecap="round"/>`;
+      return paintSVG(o, v, 1.25 * k, (c) => `<circle r="96" fill="var(--obsidiana)" fill-opacity="${o.face / 100}" stroke="${c}" stroke-opacity=".35" stroke-width="1.5"/>`
+        + Array.from({ length: 60 }, (_, i) => `<path d="M0 -90v${i % 5 ? 3 : 8}" transform="rotate(${i * 6})" stroke="${c}" stroke-opacity="${i % 5 ? 0.3 : 0.85}" stroke-width="${i % 5 ? 1 : 2.4}"/>`).join("")
+        + (o.nums ? [12, 3, 6, 9].map((n) => { const a = (n * Math.PI) / 6; return `<text x="${n2(Math.sin(a) * 68)}" y="${n2(-Math.cos(a) * 68 + 6)}" text-anchor="middle" fill="${c}" font-size="17" font-weight="800" font-family="Anybody, sans-serif">${n}</text>`; }).join("") : "")
+        + hand((p.H % 12) * 30 + p.M / 2, 48, 6.5, c) + hand(p.M * 6 + p.S / 10, 74, 4.5, c) + (o.secs ? hand(p.S * 6, 80, 1.6, "var(--lampara)") : "") + `<circle r="4.5" fill="var(--lampara)"/>`) + dateLine(o, p, 16);
+    },
+  };
+  function faceInto(el, style, o) {
+    const d = new Date(), html = (FACES[style] || FACES.compacto)(o, parts(d, o), d);
+    el.innerHTML = html;
+  }
+  let lastTick = "";
+  function tick(force) {
+    if (!ready) return;
+    const style = cfg.clk.style, o = clockOpts(style), d = new Date(), el = $("clock");
+    // Solo se redibuja cuando cambia lo que se ve.
+    const stamp = `${style}${d.getHours()}:${d.getMinutes()}${o.secs ? ":" + d.getSeconds() : ""}`;
+    if (!force && stamp === lastTick) return;
+    lastTick = stamp;
+    faceInto(el, style, o);
+    el.setAttribute("aria-label", `${d.getHours()}:${pad(d.getMinutes())}`);
+    el.className = `clock ck-${style}` + (style === "compacto" ? "" : " big") + (el.classList.contains("off") ? " off" : "") + (el.classList.contains("nocard") ? " nocard" : "");
+    el.style.color = style === "compacto" && o.color !== "texto" ? (o.color === "degradado" ? o.c1 : ink(o)) : "";
+    el.style.opacity = o.op / 100;
+    // El resplandor no va sobre el cristal: taparía el desenfoque.
+    el.style.filter = o.glow && style !== "cristal" ? `drop-shadow(0 0 ${o.glow}px color-mix(in srgb, ${o.color === "degradado" ? o.c1 : ink(o)} 70%, transparent))` : "";
+  }
+  setInterval(tick, 500);
 
   /* ─────────── Protección (conteo real del motor, ver config/actores) ─────────── */
   addEventListener("DJSInicio:Datos", (ev) => {
@@ -1162,10 +1453,14 @@
   /* ─────────── Configuración guardada ─────────── */
   const PHRASE = "¿A dónde vamos hoy?";
   const PHONE = document.documentElement.classList.contains("movil"); // la misma página va dentro de la app de Android
-  const fresh = () => ({ w: { logo: true, frase: true, buscador: true, ia: true, accesos: true, proteccion: true, flujos: false, notas: false, clima: false, reloj: true, fondo: true, ...(PHONE && { ia: false, proteccion: false, fondo: false }) }, mode: "fila", ai: "claude", phrase: "", city: null, free: false, pos: {}, guides: true, pal: "djs", mine: null, where: "todo", anim: !matchMedia("(prefers-reduced-motion: reduce)").matches });
+  const LOOK = { card: 72, blur: 14, radius: 10, border: 10, font: "hanken", tile: 100, tileRadius: 10, labels: true, dim: 100, bgBlur: 0, bright: 100, sat: 100 };
+  const fresh = () => ({ clk: { style: "compacto", o: {} }, look: { ...LOOK }, wo: {}, w: { calendario: false, temporizador: false, logo: true, frase: true, buscador: true, ia: true, accesos: true, proteccion: true, flujos: false, notas: false, clima: false, reloj: true, fondo: true, ...(PHONE && { ia: false, proteccion: false, fondo: false }) }, mode: "fila", ai: "claude", phrase: "", city: null, free: false, pos: {}, guides: true, pal: "djs", mine: null, where: "todo", anim: !matchMedia("(prefers-reduced-motion: reduce)").matches });
   const saved = store.get("inicio", null) || {};
   let cfg = { ...fresh(), ...saved, w: { ...fresh().w, ...saved.w } };
   if (!["claude", "chatgpt", "perplexity"].includes(cfg.ai)) cfg.ai = "claude";
+  cfg.clk = { style: "compacto", ...cfg.clk, o: { ...cfg.clk?.o } };
+  cfg.look = { ...LOOK, ...cfg.look };
+  cfg.wo = { ...cfg.wo };
   if (!cfg.pos || typeof cfg.pos !== "object") cfg.pos = {};
   if (cfg.city && !(Number.isFinite(cfg.city.lat) && Number.isFinite(cfg.city.lon))) cfg.city = null;
 
@@ -1392,7 +1687,9 @@
   function paintWeather(w) {
     const [icon, text] = w ? sky(w.code, w.day) : [CLOUD, ""];
     $("w-icon").innerHTML = svg(icon, 1.6);
-    $("w-temp").textContent = w ? `${Math.round(w.temp)} °C` : cfg.city ? "Sin conexión" : "Clima";
+    $("w-temp").textContent = w ? `${degrees(w.temp)} °${cfg.unit || "C"}` : cfg.city ? "Sin conexión" : "Clima";
+    $("w-range").hidden = !(w && Number.isFinite(w.max) && Number.isFinite(w.min));
+    if (!$("w-range").hidden) $("w-range").textContent = `↑ ${degrees(w.max)}°  ↓ ${degrees(w.min)}°`;
     $("w-city").textContent = cfg.city ? cfg.city.name : "Elige tu ciudad";
     $("weather").title = w ? `${text} en ${cfg.city.name}. Cambiar de ciudad` : "Elegir ciudad";
   }
@@ -1409,13 +1706,13 @@
     if (!c || (fits && Date.now() - saved.at < 18e5)) return;
     if (!fits) $("w-temp").textContent = "…";
     try {
-      const { current } = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day`);
-      const w = { lat: c.lat, lon: c.lon, at: Date.now(), temp: current.temperature_2m, code: current.weather_code, day: !!current.is_day };
+      const { current, daily } = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+      const w = { lat: c.lat, lon: c.lon, at: Date.now(), temp: current.temperature_2m, code: current.weather_code, day: !!current.is_day, max: daily?.temperature_2m_max?.[0], min: daily?.temperature_2m_min?.[0] };
       store.set("weather", w);
       if (cfg.city === c) paintWeather(w);
     } catch { if (!fits && cfg.city === c) paintWeather(null); }
   }
-  $("weather").addEventListener("click", () => { showTab("widgets"); openPanel(true); $("o-city").focus(); });
+  $("weather").addEventListener("click", () => { showTab("widgets"); openPanel(true); openDrawer("clima"); $("o-city").focus(); });
   $("city-form").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const name = $("o-city").value.trim(), msg = $("city-msg");
@@ -1441,15 +1738,15 @@
   });
 
   /* ─────────── Panel de personalización ─────────── */
-  const WIDGETS = [["logo", "Logo"], ["frase", "Frase"], ["buscador", "Buscador"], ["ia", "Botones de IA"], ["accesos", "Accesos directos"], ["proteccion", "Protección"], ["flujos", "Flujos"], ["notas", "Notas"], ["clima", "Clima"], ["reloj", "Reloj"], ["fondo", "Selector de fondo"]];
+  const WIDGETS = [["logo", "Logo"], ["frase", "Frase"], ["buscador", "Buscador"], ["ia", "Botones de IA"], ["accesos", "Accesos directos"], ["proteccion", "Protección"], ["flujos", "Flujos"], ["notas", "Notas"], ["calendario", "Calendario"], ["temporizador", "Temporizador"], ["clima", "Clima"], ["reloj", "Reloj"], ["fondo", "Selector de fondo"]];
   // `temp`: posiciones copiadas del diseño automático que aún nadie ha tocado; no se guardan.
   let temp = false, moving = false;
   const save = () => store.set("inicio", { ...cfg, free: cfg.free && !temp });
   function apply() {
     save();
     for (const [k] of WIDGETS) document.querySelectorAll(`[data-w="${k}"]`).forEach((e) => e.classList.toggle("off", !cfg.w[k]));
-    document.body.classList.toggle("crowded", cfg.w.flujos || cfg.w.notas);
-    $("phrase").textContent = cfg.phrase || PHRASE;
+    document.body.classList.toggle("crowded", cfg.w.flujos || cfg.w.notas || cfg.w.calendario || cfg.w.temporizador);
+    paintPhrase();
     document.querySelectorAll("#opts .opt").forEach((b) => b.setAttribute("aria-checked", String(cfg.w[b.dataset.k])));
     document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === cfg.mode)));
     $("o-ai").value = cfg.ai;
@@ -1460,19 +1757,326 @@
     $("o-anim").setAttribute("aria-checked", String(cfg.anim));
     document.querySelectorAll(".o-guides").forEach((b) => b.setAttribute("aria-checked", String(cfg.guides)));
     document.body.classList.toggle("guides", cfg.guides);
+    paintLook();
+    placeClock();
+    tick(true);
+    paintControls();
     playState();
     renderTiles();
     arrange();
     loadWeather();
+    fitColumn();
   }
-  $("opts").append(...WIDGETS.map(([k, label]) => {
-    const b = make("button", "opt");
-    b.dataset.k = k;
+  // Achica las tarjetas lo justo para que quepan en dos columnas, sin tapar el centro.
+  let columnZoom = 1;
+  function fitColumn() {
+    const col = $("col"), cards = () => [...col.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width);
+    document.body.classList.remove("twocol");
+    if (cfg.free) return;
+    for (columnZoom of [1, 0.9, 0.8, 0.72, 0.64]) {
+      col.style.setProperty("--cz", columnZoom);
+      const c = col.getBoundingClientRect();
+      if (cards().every((r) => r.right > c.right - 12 || r.left < c.left + 12)) break;
+    }
+    document.body.classList.toggle("twocol", cards().some((r) => r.left < innerWidth / 3));
+  }
+  addEventListener("resize", () => { if (ready) fitColumn(); });
+  /* ─────────── Controles reutilizables del panel ─────────── */
+  const painters = [];
+  const paintControls = () => painters.forEach((p) => p());
+  const switchBtn = (label, get, set) => {
+    const b = make("button", "opt sw-row");
     b.setAttribute("role", "switch");
     b.append(make("span", "", label), make("span", "switch"));
-    b.addEventListener("click", () => { cfg.w[k] = !cfg.w[k]; change(); });
+    b.paint = () => b.setAttribute("aria-checked", String(!!get()));
+    b.addEventListener("click", () => { set(!get()); b.paint(); });
+    b.paint();
     return b;
+  };
+  const slider = (label, min, max, get, set, unit = "%", step = 1) => {
+    const row = make("label", "range"), head = make("span"), out = make("output"), input = make("input");
+    Object.assign(input, { type: "range", min, max, step });
+    head.append(label, out);
+    row.append(head, input);
+    row.paint = () => { input.value = get(); out.textContent = `${get()}${unit}`; };
+    input.addEventListener("input", () => { set(+input.value); out.textContent = `${input.value}${unit}`; });
+    row.paint();
+    return row;
+  };
+  const picker = (label, items, get, set) => {
+    const row = make("label", "line"), sel = make("select");
+    sel.append(...items.map(([v, t]) => new Option(t, v)));
+    row.append(make("span", "", label), sel);
+    row.paint = () => { sel.value = get(); };
+    sel.addEventListener("change", () => set(sel.value));
+    row.paint();
+    return row;
+  };
+  const colorBox = (label, get, set) => {
+    const row = make("label", "line"), input = make("input");
+    input.type = "color";
+    row.append(make("span", "", label), input);
+    row.paint = () => { input.value = get().toLowerCase(); };
+    input.addEventListener("input", () => set(input.value));
+    row.paint();
+    return row;
+  };
+  const textBox = (label, max, hint, get, set) => {
+    const row = make("label", "line"), input = make("input");
+    input.maxLength = max; input.placeholder = hint;
+    row.append(make("span", "", label), input);
+    row.paint = () => { if (document.activeElement !== input) input.value = get(); };
+    input.addEventListener("input", () => set(input.value));
+    row.paint();
+    return row;
+  };
+  const mount = (el, ...rows) => { el.append(...rows); rows.forEach((r) => r.paint && painters.push(r.paint)); return rows; };
+
+  /* ─────────── Apariencia general ─────────── */
+  function paintPhrase() {
+    const h = new Date().getHours(), hi = h < 6 ? "Buenas noches" : h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches";
+    $("phrase").textContent = (cfg.phrase || PHRASE).replace(/\{saludo\}/gi, hi);
+  }
+  function paintLook() {
+    const l = cfg.look, root = document.documentElement.style;
+    const vars = {
+      "--card-a": l.card / 100, "--blur": `blur(${l.blur}px)`, "--radius": l.radius + "px", "--line-a": l.border / 100, "--tile": l.tile / 100, "--tile-r": l.tileRadius + "px",
+      "--dim-a": l.dim / 100, "--bg-filter": l.bgBlur || l.bright !== 100 || l.sat !== 100 ? `blur(${l.bgBlur}px) brightness(${l.bright / 100}) saturate(${l.sat / 100})` : "none", "--bg-out": `${l.bgBlur * 2}px`,
+    };
+    for (const [k, v] of Object.entries(vars)) root.setProperty(k, v);
+    document.body.style.fontFamily = l.font === "hanken" ? "" : FONTS[l.font]?.[0] || "";
+    document.body.classList.toggle("nolabels", !l.labels);
+    for (const [k] of WIDGETS) {
+      const o = cfg.wo[k] || {}, el = boxes[k]?.el || document.querySelector(`[data-w="${k}"]`);
+      if (!el) continue;
+      el.classList.toggle("nocard", o.card === false);
+      el.style.zoom = o.size && o.size !== 100 ? o.size / 100 : "";
+      if (k !== "reloj") el.style.opacity = o.op !== undefined && o.op < 100 ? o.op / 100 : "";
+      if (o.color) el.style.setProperty("--papel", o.color); else el.style.removeProperty("--papel");
+      if (k !== "reloj") el.style.color = o.color || "";
+    }
+  }
+  const setLook = (k) => (v) => { cfg.look[k] = v; save(); paintLook(); if (k === "tile" || k === "labels") { renderTiles(); arrange(); } };
+  const look = (k) => () => cfg.look[k];
+
+  mount($("look-ctl"),
+    slider("Opacidad de las tarjetas", 0, 100, look("card"), setLook("card")),
+    slider("Desenfoque del vidrio", 0, 40, look("blur"), setLook("blur"), " px"),
+    slider("Esquinas redondeadas", 0, 32, look("radius"), setLook("radius"), " px"),
+    slider("Borde", 0, 60, look("border"), setLook("border")),
+    picker("Letra", Object.entries(FONTS).map(([k, f]) => [k, f[1]]), look("font"), setLook("font")));
+  mount($("tile-ctl"),
+    slider("Tamaño", 60, 160, look("tile"), setLook("tile")),
+    slider("Forma (cuadrado a círculo)", 0, 50, look("tileRadius"), setLook("tileRadius"), " px"),
+    switchBtn("Mostrar nombres", look("labels"), setLook("labels")));
+  mount($("bg-ctl"),
+    slider("Sombreado", 0, 150, look("dim"), setLook("dim")),
+    slider("Desenfoque", 0, 30, look("bgBlur"), setLook("bgBlur"), " px"),
+    slider("Brillo", 30, 150, look("bright"), setLook("bright")),
+    slider("Saturación", 0, 200, look("sat"), setLook("sat")));
+
+  /* ─────────── Reloj: estilos y ajustes ─────────── */
+  const bigClock = () => cfg.clk.style !== "compacto";
+  // Los relojes grandes van al centro; el compacto, en la esquina.
+  const clockHome = { small: document.createComment("reloj"), big: document.createComment("reloj-grande") };
+  $("clock").before(clockHome.small);
+  document.querySelector("main").prepend(clockHome.big);
+  function placeClock() {
+    const b = boxes.reloj;
+    homes.reloj = bigClock() ? clockHome.big : clockHome.small;
+    b.box.classList.toggle("glass", !bigClock());
+    if (b.el.parentNode !== b.box) homes.reloj.after(b.el);
+    document.body.classList.toggle("bigclock", bigClock() && cfg.w.reloj);
+  }
+  function setClock(k, v) {
+    const s = cfg.clk.style;
+    cfg.clk.o[s] = { ...cfg.clk.o[s], [k]: v };
+    save(); tick(true); showControls();
+  }
+  const GLASSY = ["futuro", "cristal"];
+  const CONTROLS = [
+    ["size", "Tamaño", "range", 40, 220],
+    ["tall", "Alto de los números", "range", 60, 260, "%", GLASSY],
+    ["wide", "Ancho", "range", 50, 180, "%", GLASSY],
+    ["weight", "Grosor", "range", 40, 180, "%", ["futuro", "cristal", "digital", "analogico"]],
+    ["gap", "Separación", "range", 0, 220, "%", GLASSY],
+    ["blur", "Desenfoque del cristal", "range", 0, 30, " px", ["cristal"]],
+    ["tint", "Tinte del cristal", "range", 0, 100, "%", ["cristal"]],
+    ["face", "Fondo de la esfera", "range", 0, 100, "%", ["analogico"]],
+    ["bold", "Grosor de la letra", "range", 100, 900, "", ["apilado", "palabras"]],
+    ["cond", "Ancho de la letra", "range", 50, 150, "%", ["apilado", "palabras"]],
+    ["font", "Letra", "pick", Object.entries(FONTS).map(([k, f]) => [k, f[1]]), ["compacto", "apilado", "palabras"]],
+    ["word", "Palabra grande", "pick", [["dia", "El día"], ["mes", "El mes"], ["hora", "La hora"], ["texto", "Mi texto"]], ["futuro"]],
+    ["text", "Mi texto", "text", null, ["futuro"]],
+    ["deco", "Adorno", "pick", [["guiones", "-12:59-"], ["puntos", "· 12:59 ·"], ["nada", "12:59"]], ["futuro"]],
+    ["align", "Alinear", "pick", [["left", "Izquierda"], ["center", "Centro"], ["right", "Derecha"]], ["palabras"]],
+    ["color", "Color", "pick", [["texto", "Como el texto"], ["acento", "Acento"], ["propio", "Uno mío"], ["degradado", "Degradado"]]],
+    ["c1", "Color 1", "color"], ["c2", "Color 2", "color"],
+    ["glow", "Resplandor", "range", 0, 50, " px", ["compacto", "futuro", "apilado", "digital", "palabras", "analogico"]],
+    ["op", "Opacidad", "range", 10, 100],
+    ["lang", "Idioma", "pick", [["es", "Español"], ["en", "English"]]],
+    ["date", "Mostrar fecha", "switch"],
+    ["datefmt", "Fecha", "pick", [["corto", "Mar, 1 abr"], ["largo", "29 mayo 2023"], ["completo", "Lunes, 29 de mayo"], ["numero", "29/05/2023"]]],
+    ["time", "Mostrar hora", "switch", null, ["futuro"]],
+    ["h24", "Formato de 24 horas", "switch", null, ["compacto", "futuro", "cristal", "apilado", "digital"]],
+    ["secs", "Segundos", "switch", null, ["compacto", "futuro", "cristal", "apilado", "digital", "analogico"]],
+    ["outline", "Minutos huecos", "switch", null, ["apilado"]],
+    ["ghost", "Segmentos apagados", "switch", null, ["digital"]],
+    ["slant", "Inclinado", "switch", null, ["digital"]],
+    ["upper", "Mayúsculas", "switch", null, ["palabras"]],
+    ["nums", "Números", "switch", null, ["analogico"]],
+  ];
+  const clockRows = CONTROLS.map((c) => {
+    const [k, label, type] = c, o = () => clockOpts(cfg.clk.style), get = () => o()[k], set = (v) => setClock(k, v);
+    let row, only;
+    if (type === "range") { row = slider(label, c[3], c[4], get, set, c[5] ?? "%"); only = c[6]; }
+    else {
+      only = c[4];
+      row = type === "pick" ? picker(label, c[3], get, set) : type === "color" ? colorBox(label, get, set) : type === "text" ? textBox(label, 14, "Ej. DJS", get, set) : switchBtn(label, get, set);
+    }
+    return { k, row, only };
+  });
+  $("clock-ctl").append(...clockRows.map((r) => r.row));
+  function showControls() {
+    const s = cfg.clk.style, o = clockOpts(s);
+    for (const { k, row, only } of clockRows) {
+      let off = only && !only.includes(s);
+      if (k === "c1") off = !["propio", "degradado"].includes(o.color);
+      if (k === "c2") off = o.color !== "degradado";
+      if (k === "text") off ||= o.word !== "texto";
+      row.hidden = off;
+    }
+  }
+  const paintClockPanel = () => {
+    clockRows.forEach((r) => r.row.paint());
+    showControls();
+    $("o-clock").setAttribute("aria-checked", String(cfg.w.reloj));
+    document.querySelectorAll("#faces button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === cfg.clk.style)));
+  };
+  painters.push(paintClockPanel);
+  // Cada botón es el reloj de verdad en pequeño, con tus ajustes.
+  function paintFaces() {
+    $("faces").replaceChildren(...Object.entries(CLOCKS).map(([k, label]) => {
+      const b = make("button", "face"), view = make("span", "face-view"), mini = make("span", `clock ck-${k} big`);
+      b.dataset.v = k;
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(k === cfg.clk.style));
+      faceInto(mini, k, { ...clockOpts(k), size: 100, secs: false });
+      view.append(mini);
+      b.append(view, make("span", "", label));
+      b.addEventListener("click", () => chooseClock(k));
+      return b;
+    }));
+  }
+  function chooseClock(style) {
+    const was = bigClock(), msg = $("clock-msg");
+    msg.textContent = "";
+    remember();
+    cfg.w.reloj = true;
+    cfg.clk.style = style;
+    // La primera vez que pasa al centro, el logo y la frase le dejan el sitio.
+    if (!was && bigClock() && (!cfg.free || temp) && (cfg.w.logo || cfg.w.frase)) {
+      cfg.w.logo = cfg.w.frase = false;
+      msg.textContent = "Oculté el logo y la frase para hacerle sitio; vuélvelos a activar en Widgets.";
+    }
+    delete cfg.pos.reloj;
+    change();
+    if (moving) capture();
+  }
+  $("o-clock").addEventListener("click", () => { cfg.w.reloj = !cfg.w.reloj; change(); });
+  $("clock-reset").addEventListener("click", () => { delete cfg.clk.o[cfg.clk.style]; save(); tick(true); paintClockPanel(); paintFaces(); });
+
+  /* ─────────── Lista de widgets: interruptor y ajustes propios ─────────── */
+  const ICON = {
+    logo: '<path d="M12 3c1 5 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2.5-6 .5 2 1.5 2.5 2.5 2.5-.5-3 0-5.500 1-7.500z"/>', frase: '<path d="M5 7h14M5 12h14M5 17h9"/>',
+    buscador: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>', ia: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16v4M17 18h4"/>',
+    accesos: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    proteccion: '<path d="M12 3l7.5 3v5.6c0 4.5-3.1 8.3-7.5 9.4-4.4-1.1-7.5-4.9-7.5-9.4V6z"/>', flujos: '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>', notas: '<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>',
+    calendario: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', temporizador: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2.5h6"/>',
+    clima: '<path d="M7 19h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.100 12.100 3.500 3.500 0 0 0 7 19z"/>', reloj: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.5V12l3 2"/>', fondo: '<path d="M3 19l6-8 4 5 3-3.5L21 19z"/><circle cx="16.5" cy="6.5" r="2"/>',
+  };
+  const drawers = {};
+  const CARDS = ["buscador", "ia", "accesos", "proteccion", "flujos", "notas", "calendario", "temporizador", "clima", "reloj", "fondo"];
+  const wopt = (k, p, other) => () => cfg.wo[k]?.[p] ?? other;
+  const setW = (k, p) => (v) => { cfg.wo[k] = { ...cfg.wo[k], [p]: v }; save(); paintLook(); if (cfg.free) shown().forEach(place); };
+  function openDrawer(k, on = true) {
+    for (const [other, d] of Object.entries(drawers)) {
+      const show = on && other === k;
+      d.body.hidden = !show;
+      d.gear.setAttribute("aria-expanded", String(show));
+    }
+  }
+  $("opts").append(...WIDGETS.map(([k, label]) => {
+    const row = make("div", "wrow"), head = make("div", "whead"), b = make("button", "opt"), gear = make("button", "gear"), body = make("div", "drawer");
+    b.dataset.k = k;
+    b.setAttribute("role", "switch");
+    b.innerHTML = svg(ICON[k]);
+    b.append(make("span", "", label), make("span", "switch"));
+    b.addEventListener("click", () => { cfg.w[k] = !cfg.w[k]; change(); });
+    gear.innerHTML = svg('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/>');
+    gear.setAttribute("aria-label", `Ajustes de ${label}`);
+    gear.setAttribute("aria-expanded", "false");
+    gear.addEventListener("click", () => openDrawer(k, body.hidden));
+    body.hidden = true;
+    drawers[k] = { body, gear };
+    head.append(b, gear);
+    row.append(head, body);
+    // El reloj ya guarda su tamaño y opacidad en cada estilo.
+    if (k === "reloj") {
+      const go = make("button", "btn wide", "Estilos y ajustes del reloj");
+      go.addEventListener("click", () => showTab("reloj"));
+      mount(body, go);
+    } else mount(body, slider("Tamaño", 60, 180, wopt(k, "size", 100), setW(k, "size")), slider("Opacidad", 15, 100, wopt(k, "op", 100), setW(k, "op")),
+      colorBox("Texto", () => cfg.wo[k]?.color || "#F4F9FC", setW(k, "color")));
+    if (CARDS.includes(k)) mount(body, switchBtn("Con tarjeta de fondo", wopt(k, "card", true), setW(k, "card")));
+    const reset = make("button", "quiet", "Restablecer");
+    reset.addEventListener("click", () => { delete cfg.wo[k]; save(); paintLook(); paintControls(); if (cfg.free) shown().forEach(place); });
+    body.append(reset);
+    return row;
   }));
+  // Los ajustes que ya existían se mudan al cajón de su widget.
+  drawers.frase.body.prepend(document.querySelector('.line[data-for="frase"]'), make("p", "fine", "Escribe {saludo} y cambia según la hora."));
+  drawers.ia.body.prepend(document.querySelector('.line[data-for="ia"]'));
+  drawers.clima.body.prepend($("city-form"));
+  mount(drawers.clima.body, picker("Unidad", [["C", "Celsius"], ["F", "Fahrenheit"]], () => cfg.unit || "C", (v) => { cfg.unit = v; save(); loadWeather(); }));
+  const degrees = (c) => Math.round(cfg.unit === "F" ? c * 1.8 + 32 : c);
+
+  /* ─────────── Calendario ─────────── */
+  let month = 0;
+  function paintCalendar() {
+    const today = new Date(), first = new Date(today.getFullYear(), today.getMonth() + month, 1), offset = (first.getDay() + 6) % 7;
+    const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), title = new Intl.DateTimeFormat("es-CR", { month: "long", year: "numeric" }).format(first);
+    $("cal-title").textContent = title[0].toUpperCase() + title.slice(1);
+    $("cal").replaceChildren(..."LMXJVSD".split("").map((d) => make("b", "", d)), ...Array.from({ length: offset }, () => make("span")),
+      ...Array.from({ length: days }, (_, i) => make("span", !month && i + 1 === today.getDate() ? "today" : "", String(i + 1))));
+  }
+  $("cal-prev").addEventListener("click", () => { month--; paintCalendar(); });
+  $("cal-next").addEventListener("click", () => { month++; paintCalendar(); });
+  paintCalendar();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { month = 0; paintCalendar(); paintPhrase(); } });
+
+  /* ─────────── Temporizador ─────────── */
+  // Se guarda la hora a la que termina, así sigue aunque abras otra pestaña.
+  let clockwork = { min: 25, end: 0, left: 0, ...store.get("timer", {}) };
+  const remaining = () => (clockwork.end ? Math.max(0, clockwork.end - Date.now()) : clockwork.left || clockwork.min * 60000);
+  function paintTimer() {
+    const ms = remaining(), s = Math.ceil(ms / 1000), done = clockwork.end && !ms;
+    $("timer").textContent = done ? "¡Listo!" : `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    $("timer-go").textContent = done ? "Otra vez" : clockwork.end ? "Pausar" : clockwork.left ? "Seguir" : "Empezar";
+    $("timer-min").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.textContent === clockwork.min)));
+  }
+  const setTimer = (next) => { clockwork = { ...clockwork, ...next }; store.set("timer", clockwork); paintTimer(); };
+  $("timer-min").append(...[5, 15, 25, 50].map((m) => { const b = make("button", "", String(m)); b.addEventListener("click", () => setTimer({ min: m, end: 0, left: 0 })); return b; }));
+  $("timer-go").addEventListener("click", () => {
+    if (clockwork.end && remaining()) return setTimer({ left: remaining(), end: 0 });
+    const ms = clockwork.end ? clockwork.min * 60000 : remaining();
+    setTimer({ end: Date.now() + ms, left: 0 });
+  });
+  $("timer-reset").addEventListener("click", () => setTimer({ end: 0, left: 0 }));
+  addEventListener("storage", (ev) => { if (ev.key === "djs.timer") { clockwork = { ...clockwork, ...store.get("timer", {}) }; paintTimer(); } });
+  paintTimer();
+  setInterval(() => { if (clockwork.end) paintTimer(); }, 500);
+
   $("mode").addEventListener("click", (ev) => {
     const v = ev.target.dataset.v;
     if (!v || v === cfg.mode) return;
@@ -1499,7 +2103,7 @@
   $("o-ai").addEventListener("change", (ev) => { cfg.ai = ev.target.value; apply(); });
   $("o-phrase").placeholder = PHRASE;
   $("o-phrase").value = cfg.phrase;
-  $("o-phrase").addEventListener("input", (ev) => { cfg.phrase = ev.target.value.trim(); $("phrase").textContent = cfg.phrase || PHRASE; save(); });
+  $("o-phrase").addEventListener("input", (ev) => { cfg.phrase = ev.target.value.trim(); paintPhrase(); save(); });
   $("o-city").value = cfg.city ? cfg.city.name : "";
   $("o-reset").addEventListener("click", () => { remember(); temp = false; cfg = { ...fresh(), city: cfg.city }; $("o-phrase").value = ""; apply(); showScene(0); if (moving) capture(); });
 
@@ -1849,7 +2453,7 @@
   const unpin = (p, w, W) => clamp(p.a === "s" ? p.d : p.a === "e" ? W - p.d - w : W / 2 + p.d - w / 2, W - w);
   const good = (p) => p && [p.x, p.y].every((q) => q && Number.isFinite(q.d));
   // Forma de cada widget: w/h (tamaño en el que se acomoda), s (escala), kx/ky (inclinación) y a (giro en grados).
-  const rigid = (k) => k === "logo" || k === "frase" || (k === "accesos" && cfg.mode === "orbita");
+  const rigid = (k) => (k === "reloj" && bigClock()) || k === "logo" || k === "frase" || (k === "accesos" && cfg.mode === "orbita");
   const lim = (v, a, b, other) => (Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : other);
   function shape(k) {
     const p = cfg.pos[k] || {}, r = rigid(k);
@@ -1956,7 +2560,7 @@
     }).filter(([, r]) => r.width);
     cfg.free = temp = true;
     cfg.pos = {};
-    for (const [k, r] of seen) cfg.pos[k] = { x: pin(r.left, r.width, innerWidth), y: pin(r.top, r.height, innerHeight), z: 1 };
+    for (const [k, r] of seen) cfg.pos[k] = { x: pin(r.left, r.width, innerWidth), y: pin(r.top, r.height, innerHeight), z: 1, ...(columnZoom < 1 && boxes[k].el.classList.contains("card") && { s: columnZoom }) };
     renderTiles();
     arrange();
   }
@@ -2203,6 +2807,7 @@
   function showTab(id) {
     document.querySelectorAll("#tabs button").forEach((b) => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
     document.querySelectorAll("[data-page]").forEach((s) => { s.hidden = s.dataset.page !== id; });
+    if (id === "reloj" && ready) paintFaces();
   }
   $("tabs").addEventListener("click", (ev) => { if (ev.target.dataset.tab) showTab(ev.target.dataset.tab); });
   $("tabs").addEventListener("keydown", (ev) => {
@@ -2334,6 +2939,8 @@
   renderFlows();
   ready = true;
   apply();
+  // Terminada la entrada, se quitan las animaciones: con ellas el cristal no vería el fondo.
+  setTimeout(() => document.body.classList.add("settled"), 850);
   if (!PHONE && !store.get("bienvenida", false)) openWelcome();
 })();
 </script>

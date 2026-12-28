@@ -112,7 +112,10 @@ Todo se configura con el botón **Personalizar** y se guarda solo en el perfil.
 
 | Widget | Qué hace | Al empezar |
 |---|---|---|
-| Logo, frase y reloj | La frase se puede cambiar | Visibles |
+| Logo y frase | La frase se puede cambiar; `{saludo}` cambia con la hora | Visibles |
+| Reloj | Siete estilos: compacto, futurista, cristal, apilado, digital, en palabras y de agujas | Compacto |
+| Calendario | El mes actual | Oculto |
+| Temporizador | 5, 15, 25 o 50 minutos | Oculto |
 | Buscador | DuckDuckGo, Google, Brave o Kagi; también abre direcciones | Visible |
 | Preguntar a la IA | Resumir, traducir, explicar o generar código con Claude, ChatGPT o Perplexity | Visible |
 | Accesos directos | En fila, en órbita o sueltos | Visible |
@@ -122,6 +125,9 @@ Todo se configura con el botón **Personalizar** y se guarda solo en el perfil.
 | Notas | Un bloc rápido | Oculto |
 | Clima | Ciudad que elijas, con datos de Open-Meteo | Oculto |
 
+- **Reloj:** cada estilo guarda sus ajustes (tamaño, proporciones, color o degradado, resplandor, formato de hora y fecha, idioma).
+- **Ajustes por widget:** el engranaje cambia tamaño, opacidad, color del texto y si lleva tarjeta.
+- **Estilo:** transparencia, desenfoque, esquinas y borde de las tarjetas, letra, forma de los accesos y ajustes del fondo.
 - **Modo edición:** los widgets se mueven libremente. Lados para estirar, esquinas para agrandar, círculo para girar, `Ctrl` + lado para inclinar y doble clic para volver a la forma normal. Hay guías, deshacer y «Diseño original».
 - **Fondos:** «Noche DJS», «Planeta», «Mar de nubes», «Volcán» y «Noche estrellada», más tus fotos, GIF o videos. La animación se puede apagar.
 - **Colores:** paleta DJS, automática (sale del fondo) o propia, aplicada a todo el navegador o solo al inicio.
