@@ -43,10 +43,16 @@ Para hacer de DJS Browser el navegador predeterminado:
 xdg-settings set default-web-browser djs-browser.desktop
 ```
 
+### Paquete .rpm (Fedora)
+
+```sh
+sudo dnf install ./dist/djs-browser-0.2.0-1.x86_64.rpm
+```
+
 ### Paquete .deb (Debian / Ubuntu)
 
 ```bash
-sudo apt install ./dist/djs-browser_0.1.0_amd64.deb
+sudo apt install ./dist/djs-browser_0.2.0_amd64.deb
 ```
 
 Instala en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
@@ -161,7 +167,7 @@ config/                  Preferencias, políticas y AutoConfig
 newtab/                  Página de nueva pestaña y fondos incluidos
 assets/                  Icono y entrada .desktop
 install.sh               Instalador para el usuario
-scripts/package.sh       Genera el tarball y el .deb en dist/
+scripts/package.sh       Genera el tarball, el .deb y el .rpm en dist/
 tests/verify.sh          Suite de verificación
 runtime/gecko/           Runtime Gecko (no versionado)
 ```
@@ -170,7 +176,7 @@ runtime/gecko/           Runtime Gecko (no versionado)
 
 ```bash
 bash tests/verify.sh       # verificación completa
-bash scripts/package.sh    # genera dist/*.tar.gz y dist/*.deb
+bash scripts/package.sh    # genera .tar.gz, .deb y .rpm en dist/ (o solo uno: package.sh rpm)
 ```
 
 El directorio `runtime/gecko/` no se incluye en git; debe contener el runtime
