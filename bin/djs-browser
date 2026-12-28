@@ -44,6 +44,7 @@ use_profile() {
 SEED_ONLY=0
 PICKED=0
 ARGS=()
+ORIGINAL=("$@")
 while [ $# -gt 0 ]; do
   case "$1" in
     --perfil)
@@ -59,6 +60,16 @@ while [ $# -gt 0 ]; do
     *) ARGS+=("$1"); shift ;;
   esac
 done
+
+# ── Actualización automática: instala lo descargado y arranca ya con la versión nueva ──
+UPDATER="$DJS_ROOT/bin/djs-actualizar"
+if [ "$SEED_ONLY" -eq 0 ] && [ "$CUSTOM_DIR" -eq 0 ] && [ -f "$DJS_ROOT/origen" ] && [ -z "${DJS_ACTUALIZADO:-}" ]; then
+  if "$UPDATER" aplicar; then
+    DJS_ACTUALIZADO=1 exec "$DJS_ROOT/bin/djs-browser" ${ORIGINAL[@]+"${ORIGINAL[@]}"}
+  fi
+  "$UPDATER" buscar >/dev/null 2>&1 </dev/null &
+fi
+unset DJS_ACTUALIZADO
 
 # Escapa una ruta absoluta como URL file:// (espacios, %, #, ?, no-ASCII).
 file_url() {

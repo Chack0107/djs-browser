@@ -56,7 +56,12 @@ mkdir -p "$STAGE/runtime/gecko/distribution" "$STAGE/runtime/gecko/defaults/pref
 cp -f "$SRC/config/policies.json" "$STAGE/runtime/gecko/distribution/policies.json"
 cp -f "$SRC/config/autoconfig.js" "$STAGE/runtime/gecko/defaults/pref/autoconfig.js"
 cp -f "$SRC/config/djs.cfg"     "$STAGE/runtime/gecko/djs.cfg"
-chmod 755 "$STAGE/bin/djs-browser"
+chmod 755 "$STAGE/bin/djs-browser" "$STAGE/bin/djs-actualizar"
+# De dónde salió esta copia, para la actualización automática.
+if command -v git >/dev/null 2>&1 && git -C "$SRC" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+  printf '%s\n' "$SRC" > "$STAGE/origen"
+  git -C "$SRC" rev-parse HEAD > "$STAGE/commit"
+fi
 
 if [ -e "$APP_DIR" ]; then
   OLD="$APP_DIR.old.$$"

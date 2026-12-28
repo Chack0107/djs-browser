@@ -612,6 +612,14 @@
   .panel h3 { margin: 22px 0 8px; font-size: 14px; font-weight: 700; } .panel h3:first-child { margin-top: 4px; }
   .opt { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; border-bottom: 1px solid rgb(from var(--papel) r g b / 0.07); background: none; font-size: 15px; text-align: left; }
   .opt[hidden] { display: none; }
+  #welcome { width: min(540px, calc(100vw - 32px)); }
+  #welcome h3 { font-size: 22px; margin: 4px 0 12px; }
+  #welcome #wl-body { min-height: 250px; font-size: 14.5px; line-height: 1.55; }
+  #welcome h4 { margin: 14px 0 6px; font-size: 13px; color: var(--dim); }
+  #welcome ul { margin: 8px 0; padding-left: 18px; }
+  #welcome li { margin: 6px 0; }
+  #welcome .actions { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  #welcome .spacer { flex: 1; }
   .opt > span:first-child { flex: 1; }
   .opt .switch { flex: none; }
   .opt[aria-checked="true"] .switch { background: var(--lampara); border-color: var(--lampara); }
@@ -873,9 +881,16 @@
       <button type="button" class="opt o-guides" role="switch"><span>Guías al mover</span><span class="switch"></span></button>
       <button type="button" class="opt" id="o-a11y" role="switch" aria-checked="false" hidden><span>Accesibilidad (lectores de pantalla)</span><span class="switch"></span></button>
       <div class="duo"><button type="button" class="btn" id="o-move">Mover widgets</button><button type="button" class="btn" id="o-empty">Vaciar</button></div>
-      <div class="duo"><button type="button" class="quiet o-undo" id="o-undo" hidden>Deshacer</button><button type="button" class="quiet" id="o-reset">Diseño original</button></div>
+      <div class="duo"><button type="button" class="quiet o-undo" id="o-undo" hidden>Deshacer</button><button type="button" class="quiet" id="o-reset">Diseño original</button><button type="button" class="quiet" id="o-welcome">Ver bienvenida</button></div>
     </footer>
   </aside>
+
+  <dialog id="welcome" class="glass" aria-labelledby="wl-title">
+    <p class="fine" id="wl-step"></p>
+    <h3 id="wl-title"></h3>
+    <div id="wl-body"></div>
+    <div class="actions"><button type="button" class="quiet" id="wl-skip">Saltar</button><span class="spacer"></span><button type="button" class="btn" id="wl-back">Atrás</button><button type="button" class="btn primary" id="wl-next">Siguiente</button></div>
+  </dialog>
 
   <dialog id="flow-dlg" class="glass">
     <form method="dialog" id="flow-form">
@@ -1435,7 +1450,7 @@
     for (const [k] of WIDGETS) document.querySelectorAll(`[data-w="${k}"]`).forEach((e) => e.classList.toggle("off", !cfg.w[k]));
     document.body.classList.toggle("crowded", cfg.w.flujos || cfg.w.notas);
     $("phrase").textContent = cfg.phrase || PHRASE;
-    document.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-checked", String(cfg.w[b.dataset.k])));
+    document.querySelectorAll("#opts .opt").forEach((b) => b.setAttribute("aria-checked", String(cfg.w[b.dataset.k])));
     document.querySelectorAll("#mode button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === cfg.mode)));
     $("o-ai").value = cfg.ai;
     document.querySelectorAll("[data-for]").forEach((e) => { e.hidden = !cfg.w[e.dataset.for]; });
@@ -2230,9 +2245,96 @@
   let wide = innerWidth > 760;
   addEventListener("resize", () => { if (wide !== innerWidth > 760) { wide = !wide; renderTiles(); } });
 
+  /* ─────────── Bienvenida: solo la primera vez y solo en el escritorio ─────────── */
+  const welcome = $("welcome");
+  let step = 0;
+  const toggle = (label, isOn, flip) => {
+    const b = make("button", "opt");
+    b.setAttribute("role", "switch");
+    b.append(make("span", "", label), make("span", "switch"));
+    const paint = () => b.setAttribute("aria-checked", String(isOn()));
+    b.addEventListener("click", () => { flip(); paint(); });
+    paint();
+    return b;
+  };
+  const choice = (items, current, pick, cls = "seg") => {
+    const box = make("div", cls);
+    box.setAttribute("role", "radiogroup");
+    const paint = () => [...box.children].forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === current())));
+    box.append(...items.map(([v, label]) => {
+      const b = make("button", "", label);
+      b.dataset.v = v;
+      b.setAttribute("role", "radio");
+      b.addEventListener("click", () => { pick(v); paint(); });
+      return b;
+    }));
+    paint();
+    return box;
+  };
+  const list = (...items) => { const ul = make("ul"); ul.append(...items.map((t) => make("li", "", t))); return ul; };
+  // El mismo botón del panel: así se guarda y se coloca igual que al hacerlo a mano.
+  const widget = (k, label) => toggle(label, () => cfg.w[k], () => document.querySelector(`#opts .opt[data-k="${k}"]`).click());
+
+  const STEPS = [
+    ["Te damos la bienvenida a DJS Browser", () => [
+      make("p", "", "Un navegador ligero, privado y a tu gusto. En un minuto lo dejas como quieres."),
+      list("Bloquea rastreadores en modo estricto e instala uBlock Origin contra los anuncios.",
+        "Duerme las pestañas sin usar a los 15 minutos para gastar menos memoria.",
+        "No envía telemetría de Mozilla."),
+      make("p", "fine", "Todo lo que elijas se puede cambiar después."),
+    ]],
+    ["Tu buscador", () => [
+      make("h4", "", "Buscar con"),
+      choice(Object.entries(ENGINES).map(([k, e]) => [k, e.name]), () => engine, (v) => { engine = v; store.set("engine", v); renderEngine(); }),
+      make("h4", "", "Asistente para los botones de IA"),
+      choice(Object.entries(AIS).map(([k, a]) => [k, a.name]), () => cfg.ai, (v) => { cfg.ai = v; apply(); }, "seg three"),
+      make("p", "fine", "El texto solo se envía cuando buscas o pulsas un botón."),
+    ]],
+    ["Qué ver en tu inicio", () => [
+      widget("ia", "Botones de IA"), widget("accesos", "Accesos directos"), widget("proteccion", "Protección"),
+      widget("flujos", "Flujos (abrir varias páginas)"), widget("notas", "Notas"),
+      widget("clima", "Clima (Open-Meteo recibe tu ciudad)"), widget("reloj", "Reloj"),
+    ]],
+    ["Apariencia y funciones", () => [
+      make("h4", "", "Colores"),
+      choice([["djs", "DJS"], ["auto", "Según el fondo"]], () => cfg.pal, (v) => { cfg.pal = v; apply(); }),
+      toggle("Animar fondos", () => cfg.anim, () => $("o-anim").click()),
+      ...($("o-a11y").hidden ? [] : [
+        toggle("Accesibilidad (lectores de pantalla)", () => $("o-a11y").getAttribute("aria-checked") === "true", () => $("o-a11y").click()),
+        make("p", "fine", "Actívala si usas Orca u otra herramienta que lea la pantalla. Después reinicia el navegador."),
+      ]),
+    ]],
+    ["Cómo usarlo", () => [
+      list("Ctrl + K o / lleva al buscador de esta página.",
+        "El botón redondo de la barra abre los perfiles: cada uno guarda sus propias sesiones y contraseñas.",
+        "El lápiz de abajo a la izquierda abre Personalizar: fondos, colores y widgets que puedes mover.",
+        "Ctrl + T abre una pestaña, Ctrl + W la cierra y Ctrl + Shift + T la recupera.",
+        "Ctrl + Shift + P abre una ventana privada."),
+      make("p", "fine", "Puedes volver a ver esta guía desde Personalizar, en «Ver bienvenida»."),
+    ]],
+  ];
+
+  function showStep(n) {
+    step = n;
+    const [title, body] = STEPS[n];
+    $("wl-step").textContent = `Paso ${n + 1} de ${STEPS.length}`;
+    $("wl-title").textContent = title;
+    $("wl-body").replaceChildren(...body());
+    $("wl-back").hidden = n === 0;
+    $("wl-next").textContent = n === STEPS.length - 1 ? "Empezar" : "Siguiente";
+  }
+  function openWelcome() { showStep(0); welcome.showModal(); $("wl-next").focus(); }
+  $("wl-next").addEventListener("click", () => (step < STEPS.length - 1 ? showStep(step + 1) : welcome.close()));
+  $("wl-back").addEventListener("click", () => showStep(step - 1));
+  $("wl-skip").addEventListener("click", () => welcome.close());
+  welcome.addEventListener("close", () => store.set("bienvenida", true));
+  $("o-welcome").hidden = PHONE;
+  $("o-welcome").addEventListener("click", () => { finish(); openWelcome(); });
+
   renderFlows();
   ready = true;
   apply();
+  if (!PHONE && !store.get("bienvenida", false)) openWelcome();
 })();
 </script>
 </body>

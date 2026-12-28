@@ -21,6 +21,7 @@ Widevine listo para Netflix, Spotify Web, Disney+ y Prime Video.
 ## Contenido
 
 - [Instalación](#instalación)
+- [Actualizaciones automáticas](#actualizaciones-automáticas)
 - [La página de inicio](#la-página-de-inicio)
 - [Uso del lanzador y perfiles](#uso-del-lanzador-y-perfiles)
 - [Versión para Android](#versión-para-android)
@@ -91,7 +92,21 @@ Instalan en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
 bin/djs-browser
 ```
 
+## Actualizaciones automáticas
+
+Si instalaste con `./install.sh` desde un clon de git, cada vez que abres el navegador se consulta en segundo
+plano la rama `main`. Lo nuevo se instala **en el siguiente arranque**, con el navegador cerrado.
+
+- No borres la carpeta del clon: de ahí se actualiza.
+- Si el clon tiene cambios sin guardar o está en otra rama, no se toca.
+- Todo lo que llegue a `main` se ejecuta en tu equipo: cuida quién puede escribir en el repositorio.
+- El motor Gecko no se actualiza solo, y los paquetes `.deb` y `.rpm` tampoco se actualizan.
+- Para desactivarlo: `touch ~/.config/djs-browser/sin-actualizar`.
+
 ## La página de inicio
+
+La primera vez se abre una **bienvenida** de cinco pasos para elegir buscador, asistente, widgets, colores y
+accesibilidad, con un repaso de los atajos. Se puede saltar y volver a ver desde **Personalizar**.
 
 Todo se configura con el botón **Personalizar** y se guarda solo en el perfil.
 

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# DJS Browser — actualización automática desde la rama main del repositorio.
+#
+#   djs-actualizar aplicar   instala lo ya descargado (sin red; no hace nada con el navegador abierto)
+#   djs-actualizar buscar    descarga las novedades para el próximo arranque
+#
+# Solo para instalaciones hechas con install.sh desde un clon de git, que queda
+# anotado en «origen». Para desactivarla: touch ~/.config/djs-browser/sin-actualizar
+# Sale con 0 solo si «aplicar» instaló una versión nueva.
+set -uo pipefail
+
+ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/djs-browser"
+[ -f "$ROOT/origen" ] && [ -f "$ROOT/commit" ] || exit 1
+[ -e "$CONFIG_DIR/sin-actualizar" ] && exit 1
+SRC="$(cat "$ROOT/origen")"
+[ -d "$SRC/.git" ] && command -v git >/dev/null || exit 1
+
+mkdir -p "$CONFIG_DIR"
+exec 9>"$CONFIG_DIR/actualizar.lock"
+flock -n 9 || exit 1
+
+export GIT_TERMINAL_PROMPT=0
+# El repositorio es privado: si está gh, presta sus credenciales a git.
+GH="$(command -v gh || true)"
+[ -n "$GH" ] || { [ -x "$HOME/.local/bin/gh" ] && GH="$HOME/.local/bin/gh"; }
+git_src() {
+  if [ -n "$GH" ]; then git -C "$SRC" -c credential.helper= -c "credential.helper=!'$GH' auth git-credential" "$@"
+  else git -C "$SRC" "$@"; fi
+}
+
+case "${1:-}" in
+  buscar)
+    git_src fetch -q origin main 9>&-
+    ;;
+  aplicar)
+    pgrep -f "^$ROOT/runtime/gecko/firefox" >/dev/null && exit 1
+    # Con cambios propios o en otra rama no se toca nada: alguien está trabajando ahí.
+    [ "$(git_src symbolic-ref --short -q HEAD)" = main ] || exit 1
+    [ -z "$(git_src status --porcelain --untracked-files=no)" ] || exit 1
+    new="$(git_src rev-parse -q --verify origin/main)" || exit 1
+    old="$(cat "$ROOT/commit")"
+    [ "$new" != "$old" ] || exit 1
+    git_src merge-base --is-ancestor "$old" "$new" || exit 1
+    git_src merge -q --ff-only "$new" || exit 1
+    echo "Actualizando DJS Browser…"
+    command -v notify-send >/dev/null && notify-send -a "DJS Browser" "Actualizando DJS Browser…" 9>&- || true
+    python3 "$SRC/scripts/marca.py" "$SRC/runtime/gecko" >/dev/null &&
+      DJS_INSTALL_DIR="$ROOT" "$SRC/install.sh" >/dev/null
+    ;;
+  *) echo "Uso: djs-actualizar aplicar|buscar" >&2; exit 2 ;;
+esac
