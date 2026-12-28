@@ -1,8 +1,8 @@
-# Lumen
+# DJS Browser
 
 **Navegación más rápida, privada y tuya.**
 
-Lumen es un navegador web independiente y ultraligero para Linux, construido
+DJS Browser es un navegador web independiente y ultraligero para Linux, construido
 sobre un runtime Gecko 162 empaquetado. No necesita ningún otro navegador
 instalado: trae su propio motor, una interfaz oscura de cristal esmerilado
 propia, ajustes agresivos de RAM y CPU, bloqueo estricto de rastreadores y DRM
@@ -12,11 +12,11 @@ Widevine listo para Netflix, Spotify Web, Disney+ y Prime Video.
 
 ### Nueva pestaña (vidrio esmerilado y fondos locales)
 
-![Lumen — Nueva pestaña](docs/screenshots/newtab.png)
+![DJS Browser — Nueva pestaña](docs/screenshots/newtab.png)
 
 ### Navegación web (interfaz oscura minimalista + uBlock Origin)
 
-![Lumen — Navegación web](docs/screenshots/browsing.png)
+![DJS Browser — Navegación web](docs/screenshots/browsing.png)
 
 ## Instalación
 
@@ -30,47 +30,66 @@ Instala en:
 
 | Ruta | Contenido |
 |---|---|
-| `~/.local/share/lumen-browser/` | Aplicación + runtime Gecko |
-| `~/.local/bin/lumen-browser` | Enlace simbólico al lanzador |
-| `~/.local/share/icons/hicolor/scalable/apps/lumen-browser.svg` | Icono |
-| `~/.local/share/applications/lumen-browser.desktop` | Entrada del menú de aplicaciones |
+| `~/.local/share/djs-browser/` | Aplicación + runtime Gecko |
+| `~/.local/bin/djs-browser` | Enlace simbólico al lanzador |
+| `~/.local/share/icons/hicolor/scalable/apps/djs-browser.svg` | Icono |
+| `~/.local/share/applications/djs-browser.desktop` | Entrada del menú de aplicaciones |
 
 Para desinstalar: `./install.sh --uninstall` (tu perfil se conserva).
 
-Para hacer de Lumen el navegador predeterminado:
+Para hacer de DJS Browser el navegador predeterminado:
 
 ```bash
-xdg-settings set default-web-browser lumen-browser.desktop
+xdg-settings set default-web-browser djs-browser.desktop
 ```
 
 ### Paquete .deb (Debian / Ubuntu)
 
 ```bash
-sudo apt install ./dist/lumen-browser_0.1.0_amd64.deb
+sudo apt install ./dist/djs-browser_0.1.0_amd64.deb
 ```
 
-Instala en `/opt/lumen-browser` con el comando `/usr/bin/lumen-browser`.
+Instala en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
 
 ### Sin instalar
 
 ```bash
-bin/lumen-browser
+bin/djs-browser
 ```
 
 ## Uso del lanzador
 
 ```
-lumen-browser [--profile <dir>] [--seed-only] [opciones de Gecko] [URL...]
+djs-browser [--perfil <id> | --profile <dir>] [--seed-only] [opciones de Gecko] [URL...]
 ```
 
-- **Perfil:** por defecto `~/.config/lumen-browser/profile`. Se puede cambiar
-  con `--profile <dir>` o la variable `LUMEN_PROFILE_DIR`.
+- **Perfil:** por defecto `~/.config/djs-browser/profile`. Se puede cambiar
+  con `--profile <dir>` o la variable `DJS_PROFILE_DIR`.
+- **Varios perfiles:** el botón redondo de la barra abre el selector (`newtab/perfiles.html`) para
+  crear, abrir, editar y eliminar perfiles; ahí mismo se puede pedir que salga al abrir. Cada uno vive en `~/.config/djs-browser/perfiles/<id>` con
+  sus propias sesiones, historial, marcadores y contraseñas, y se abre también con
+  `djs-browser --perfil <id>`. El de siempre es `principal`.
 - En cada arranque el lanzador actualiza **solo** `chrome/userChrome.css`,
   `chrome/userContent.css` y `user.js` del perfil. Nunca toca tus datos
   (`places.sqlite`, `cookies.sqlite`, `logins.json`, etc.).
 - `--seed-only` prepara el perfil y sale sin abrir el navegador.
 - Wayland se activa automáticamente si `WAYLAND_DISPLAY` está definida; si no,
   se usa X11. El sandbox de contenido de Gecko permanece activo.
+
+## Versión para Android
+
+Está en `android/`: Java y vistas nativas sobre GeckoView 162, el mismo motor que en escritorio. Android 8 o superior.
+
+La página de inicio es la misma del escritorio: al compilar, la tarea `armarInicio` empaqueta `newtab/` como extensión interna y le suma `movil.css` y `movil.js` (`android/app/src/main/inicio/`). Un cambio en `newtab/index.html` llega a los dos; lo propio del teléfono va tras `PHONE`.
+
+```sh
+cd android
+export JAVA_HOME=<jdk 21>          # y sdk.dir en local.properties (plataforma android-37.2)
+./gradlew :app:assembleCelularRelease     # teléfono (arm64)
+./gradlew :app:assembleEmuladorRelease    # emulador (x86_64)
+```
+
+La firma se lee de `~/.config/djs-browser-android/firma.properties` (fuera de git). Sin esa llave no se puede actualizar una app ya instalada. En el emulador usa `-gpu host`: con gráficos por software Gecko se bloquea.
 
 ## Atajos de teclado
 
@@ -91,13 +110,16 @@ reabrir pestaña, `Ctrl+B` marcadores en el panel lateral, `Ctrl+H` historial,
 
 ## Optimización de RAM y CPU
 
-Las preferencias están en [`config/lumen-perf.js`](config/lumen-perf.js), que
+Las preferencias están en [`config/djs-perf.js`](config/djs-perf.js), que
 se copia como `user.js` en el perfil. Lo más relevante:
 
 - **Menos procesos:** `dom.ipc.processCount = 2` y aislamiento de sitios
   reducido (`fission.webContentIsolationStrategy = 1`).
-- **Suspensión de pestañas:** las pestañas inactivas durante 5 minutos pueden
-  descargarse cuando falta memoria (`browser.tabs.unloadOnLowMemory`).
+- **Suspensión de pestañas:** a los 15 minutos sin uso se duermen y se recargan al volver
+  (pref `djs.dormir.segundos`; `0` = nunca). No se duermen las fijadas, las que suenan, las que
+  tienen algo sin guardar ni los sitios con permiso para enviar notificaciones.
+- **Limpieza automática:** 45 segundos después de arrancar, y al dejar la ventana (como mucho
+  cada 10 minutos), se devuelve la memoria sobrante (pref `djs.limpiar.segundos`; `0` = nunca).
 - **Caché acotada:** 64 MB en memoria y 256 MB en disco; sin páginas en caché
   de retroceso (`max_total_viewers = 0`) e historial de sesión limitado a 15
   entradas por pestaña.
@@ -133,8 +155,8 @@ configuración.
 ## Estructura
 
 ```
-bin/lumen-browser        Lanzador
-chrome/                  userChrome.css y userContent.css (interfaz Lumen)
+bin/djs-browser        Lanzador
+chrome/                  userChrome.css y userContent.css (interfaz DJS Browser)
 config/                  Preferencias, políticas y AutoConfig
 newtab/                  Página de nueva pestaña y fondos incluidos
 assets/                  Icono y entrada .desktop
@@ -152,6 +174,7 @@ bash scripts/package.sh    # genera dist/*.tar.gz y dist/*.deb
 ```
 
 El directorio `runtime/gecko/` no se incluye en git; debe contener el runtime
-Gecko 162 extraído. El lanzador, `install.sh` y `scripts/package.sh` copian
-`config/policies.json`, `config/autoconfig.js` y `config/lumen.cfg` dentro del
+Gecko 162 extraído. Después de ponerlo, `python3 scripts/marca.py` le aplica el
+nombre, los logos y los textos de DJS (repítelo al actualizar el motor). El lanzador, `install.sh` y `scripts/package.sh` copian
+`config/policies.json`, `config/autoconfig.js` y `config/djs.cfg` dentro del
 runtime.

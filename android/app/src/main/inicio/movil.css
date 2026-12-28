@@ -1,0 +1,45 @@
+/* Inicio DJS en el teléfono: mismas piezas que en el PC, medidas para el dedo. */
+html, body { overscroll-behavior: none; -moz-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+input, textarea { -moz-user-select: text; user-select: text; }
+main { padding: 0 14px 40px; }
+.brand { gap: 16px; } .brand img { width: 168px; } .brand h1 { font-size: 17px; }
+.tagline { margin: 22px 0 16px; text-align: center; }
+.search { width: min(560px, calc(100vw - 32px)); height: 52px; padding: 0 6px 0 16px; }
+.tiles { gap: 8px; margin-top: 24px; max-width: 360px; }
+.tile { width: 84px; height: 86px; gap: 7px; } .tile .label { max-width: 76px; }
+.tile-actions { display: none; }
+.tile:hover { transform: none; }
+.ask { padding: 0 8px; }
+.left, .info { bottom: 14px; } .left { left: 14px; } .info { right: 14px; }
+.custom { width: 44px; height: 44px; border-radius: 10px; color: var(--papel); } .custom svg { width: 17px; height: 17px; }
+.tiles.orbit { width: calc(100vw - 20px); height: 330px; } .tiles.orbit .tile { width: 74px; height: 72px; margin: -36px 0 0 -37px; } .orb { width: 118px; height: 118px; } .orb svg { width: 52px; height: 52px; }
+#desk .card { width: min(300px, calc(100vw - 28px)); }
+
+/* Personalizar: hoja que sube desde abajo y deja ver el inicio */
+.panel { top: auto; right: 0; width: auto; max-width: none; height: min(66%, 580px); border-right: 0; border-top: 1px solid var(--glass-line); border-radius: 16px 16px 0 0; box-shadow: 0 -30px 60px -30px #000; transform: translateY(102%); }
+.panel.open { transform: none; }
+.dragging .panel { transform: translateY(102%); }
+.panel .scroll { padding: 14px 16px; overscroll-behavior: contain; }
+.panel .round { width: 44px; height: 44px; }
+.panel footer { padding: 8px 16px 10px; } .panel footer > .fine { display: none; }
+.tabs button { height: 46px; } #opts .opt { min-height: 46px; } .seg button { height: 42px; } .thumb { height: 92px; }
+.cell .del { width: 32px; height: 32px; }
+
+/* Los botones de edición los pone la app, en su propia barra */
+.editing .bar { display: none; }
+.panel footer .duo { margin-top: 6px; } #o-reset { margin-top: 0; }
+
+/* Tiradores: se ven del tamaño justo y se agarran con holgura, hacia afuera */
+.editing, .editing #desk, .editing main { touch-action: none; }
+.editing .panel .scroll { touch-action: pan-y; }
+.w .h { width: calc(15px / var(--s, 1)); height: calc(15px / var(--s, 1)); }
+.w .h::before { inset: calc(-12px / var(--s, 1)); translate: calc(var(--dx, 0) * 10px / var(--s, 1)) calc(var(--dy, 0) * 10px / var(--s, 1)); }
+.w .turn { top: calc(-34px / var(--s, 1)); } .w .turn::before { inset: calc(-15px / var(--s, 1)); }
+.w.low .turn { top: calc(100% + 34px / var(--s, 1)); }
+.w .turn::after { height: calc(20px / var(--s, 1)); }
+.editing .w .rm { width: 34px; height: 34px; top: calc(-34px / var(--s, 1) - 17px); right: auto; left: calc(50% + 26px / var(--s, 1)); transform-origin: left center; }
+.editing .w.low .rm { top: auto; bottom: calc(-34px / var(--s, 1) - 17px); }
+.editing .w:hover:not(:focus, :focus-within, .drag) .h, .editing .w:hover:not(:focus, :focus-within, .drag) .rm { display: none; }
+
+dialog { max-width: calc(100vw - 28px); margin-bottom: calc(var(--teclado, 0px) + 14px); }
+body { transition: transform 160ms var(--ease); }

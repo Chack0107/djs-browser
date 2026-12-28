@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="noche">#080A14</color>
+    <color name="obsidiana">#1A1E2E</color>
+    <color name="lampara">#FFC93D</color>
+    <color name="papel">#F4F9FC</color>
+    <style name="DJS" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/noche</item>
+        <item name="android:colorBackground">@color/noche</item>
+        <item name="android:colorAccent">@color/lampara</item>
+        <item name="android:textColorPrimary">@color/papel</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:alertDialogTheme">@style/DJS.Dialogo</item>
+    </style>
+    <style name="DJS.Boton" parent="@android:style/Widget.Material.Button.Borderless.Colored">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">64dp</item>
+    </style>
+    <style name="DJS.Dialogo" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:buttonBarButtonStyle">@style/DJS.Boton</item>
+        <item name="android:windowBackground">@drawable/dialogo</item>
+        <item name="android:colorAccent">@color/lampara</item>
+        <item name="android:textColorPrimary">@color/papel</item>
+    </style>
+</resources>

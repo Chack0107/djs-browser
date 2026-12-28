@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfiles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-20%200%20190%20190%27%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20fill-rule%3D%27evenodd%27%20d%3D%27M80%204C92%2048%20140%2072%20140%20122C140%20162%20112%20186%2075%20186C38%20186%2010%20160%2010%20122C10%2094%2026%2076%2036%2058C40%2074%2046%2082%2056%2084C52%2054%2060%2024%2080%204ZM78%20100C84%20124%20108%20130%20108%20154C108%20174%2094%20186%2075%20186C56%20186%2042%20174%2042%20156C42%20134%2066%20128%2078%20100Z%27/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("fonts/anybody-latin-ext-standard-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
+  @font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("fonts/anybody-latin-standard-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("fonts/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122; }
+  :root { --noche: #080A14; --obsidiana: #1A1E2E; --papel: #F4F9FC; --lampara: #FFC93D; --lampara-hover: #FFDA77; --sobre-lampara: #2B1C05; --secondary: #282C68; --secondary-hover: #3A3F85; --muted: #B4BCD0; --line: rgb(244 249 252 / 0.12); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 32px 32px; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(from var(--secondary) r g b / 0.34), transparent 75%) var(--noche); color: var(--papel); font: 400 15px/1.45 "Hanken Grotesk", system-ui, sans-serif; }
+  button, input { font: inherit; color: inherit; } button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--lampara); outline-offset: 2px; }
+  h1 { margin: 0; font-family: "Anybody", sans-serif; font-stretch: 118%; font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; text-align: center; text-wrap: balance; }
+  .sub { margin: 14px 0 44px; color: var(--muted); font-size: 16px; text-align: center; }
+  #grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1180px; }
+  .cell { position: relative; }
+  .card { width: 212px; height: 268px; padding: 34px 16px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, rgb(from var(--c) r g b / 0.16), transparent 58%) var(--obsidiana); transition: border-color 150ms ease, transform 150ms ease; }
+  .card:hover { border-color: rgb(from var(--c) r g b / 0.8); transform: translateY(-3px); }
+  .cell.here .card { border: 2px solid var(--lampara); }
+  .ava { width: 92px; height: 92px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); font-size: 38px; font-weight: 800; overflow: hidden; }
+  .ava svg { width: 42px; height: 42px; } .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .card strong { margin-top: 20px; max-width: 100%; font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card small { margin-top: 4px; font-size: 13.5px; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .state { margin-top: auto; font-size: 13px; font-weight: 600; color: var(--muted); } .here .state { color: var(--lampara); }
+  .edit { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--muted); opacity: 0; } .edit svg { width: 15px; height: 15px; }
+  .cell:hover .edit, .edit:focus-visible { opacity: 1; } .edit:hover { background: var(--secondary); color: var(--papel); }
+  @media (hover: none) { .edit { opacity: 1; } }
+  .new { width: 212px; height: 268px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1.5px dashed rgb(244 249 252 / 0.26); border-radius: 14px; background: none; font-weight: 700; } .new:hover { border-color: var(--lampara); }
+  .new svg { width: 28px; height: 28px; }
+  .ask { margin-top: 44px; min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 8px; border: 0; background: none; font-size: 14.5px; color: var(--muted); border-radius: 6px; } .ask:hover { color: var(--papel); }
+  .switch { position: relative; width: 38px; height: 22px; border-radius: 11px; background: rgb(244 249 252 / 0.18); transition: background-color 150ms ease; } .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--papel); transition: transform 150ms ease; }
+  [aria-checked="true"] .switch { background: var(--lampara); } [aria-checked="true"] .switch::after { transform: translateX(16px); background: var(--sobre-lampara); }
+  .err { min-height: 20px; margin: 10px 0 0; color: #FF9C9C; font-size: 14px; }
+  dialog { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--obsidiana); color: var(--papel); } dialog::backdrop { background: rgb(4 5 10 / 0.7); }
+  dialog h2 { margin: 0 0 18px; font-size: 20px; font-weight: 800; }
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; } .top .ava { width: 72px; height: 72px; font-size: 30px; } .top .ava svg { width: 34px; height: 34px; }
+  #crop { width: 168px; height: 168px; flex: none; border-radius: 50%; cursor: grab; touch-action: none; } #crop.drag { cursor: grabbing; }
+  .hint { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); } .zoom { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 700; } .zoom input { display: block; width: 100%; height: 24px; margin: 4px 0 0; accent-color: var(--lampara); }
+  .field { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 700; } .field input { display: block; width: 100%; height: 40px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--noche); font-weight: 400; } .field input:focus { outline: none; border-color: var(--lampara); }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; } .pick button { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: var(--noche); font-weight: 800; } .pick svg { width: 19px; height: 19px; } .pick button[aria-checked="true"] { outline: 2px solid var(--lampara); outline-offset: 2px; }
+  #icons { gap: 5px; } #colors button { border-radius: 50%; background: var(--c); }
+  .label { font-size: 14px; font-weight: 700; }
+  .btn { height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--secondary); font-size: 14.5px; font-weight: 700; } .btn:hover { background: var(--secondary-hover); } .btn.primary { background: var(--lampara); color: var(--sobre-lampara); } .btn.primary:hover { background: var(--lampara-hover); } .btn.quiet { background: none; color: var(--muted); padding: 0 8px; } .btn.quiet:hover { color: var(--papel); } .btn.danger { background: #A3262D; color: #fff; } .btn:disabled { opacity: 0.5; }
+  .row { display: flex; gap: 8px; margin-top: 8px; } .row .gap { flex: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+  <h1>Elige tu perfil</h1>
+  <p class="sub">Cada uno tiene sus propias cuentas, extensiones e historial.</p>
+  <main id="grid"></main>
+  <button type="button" class="ask" id="ask" role="switch" aria-checked="false"><span class="switch"></span>Preguntar al abrir DJS Browser</button>
+  <p class="err" id="err" role="alert"></p>
+
+  <dialog id="dlg" aria-labelledby="dlg-t"><form id="form">
+    <h2 id="dlg-t"></h2>
+    <div class="top"><div class="ava" id="prev"></div><canvas id="crop" width="336" height="336" tabindex="0" role="img" aria-label="Foto: arrástrala o usa las flechas para moverla, y más o menos para el zoom" hidden></canvas><div><div id="tune" hidden><p class="hint">Arrastra la foto para acomodarla.</p><label class="zoom">Zoom<input type="range" id="zoom" min="1" max="4" step="0.01"></label></div><button type="button" class="btn" id="photo">Subir foto</button><button type="button" class="btn quiet" id="nophoto">Quitar foto</button></div><input type="file" id="file" accept="image/*" hidden></div>
+    <label class="field">Nombre<input id="name" maxlength="32" autocomplete="off"></label>
+    <label class="field">Descripción (opcional)<input id="desc" maxlength="60" autocomplete="off" placeholder="Ej. Juegos y comunidad"></label>
+    <div id="look"><span class="label">Ícono</span><div class="pick" id="icons" role="radiogroup" aria-label="Ícono"></div></div>
+    <span class="label">Color</span><div class="pick" id="colors" role="radiogroup" aria-label="Color"></div>
+    <p class="err" id="ferr" role="alert"></p>
+    <div class="row"><button type="button" class="btn quiet" id="del">Eliminar</button><span class="gap"></span><button type="button" class="btn quiet" id="cancel">Cancelar</button><button class="btn primary" id="ok"></button></div>
+  </form></dialog>
+  <dialog id="sure" aria-labelledby="sure-t">
+    <h2 id="sure-t"></h2>
+    <p>Se borran su historial, marcadores, contraseñas y sesiones. No se puede deshacer.</p>
+    <p class="err" id="serr" role="alert"></p>
+    <div class="row"><span class="gap"></span><button type="button" class="btn" id="keep">Cancelar</button><button type="button" class="btn danger" id="kill">Eliminar</button></div>
+  </dialog>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (tag === "button") e.type = "button"; return e; };
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICONS = {
+    letra: ["Letra", ""],
+    casa: ["Casa", '<path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/>'],
+    trabajo: ["Trabajo", '<rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V5h6v3M3.5 13h17"/>'],
+    juego: ["Juegos", '<path d="M7.5 7h9a5 5 0 0 1 4.8 4l.7 4.2a2.6 2.6 0 0 1-4.7 1.8L15.8 15H8.2l-1.500 2A2.600 2.600 0 0 1 2 15.200L2.700 11a5 5 0 0 1 4.800-4z"/><path d="M8.500 9.500v3M7 11h3M15 10v.1M17 12v.1"/>'],
+    codigo: ["Código", '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/>'],
+    ciencia: ["Ciencia", '<path d="M9 3.500h6M10 3.500V10l-5.500 8.500a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 10V3.500M7.500 15h9"/>'],
+    libro: ["Libro", '<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>'],
+    musica: ["Música", '<path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'],
+    corazon: ["Corazón", '<path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z"/>'],
+  };
+  const COLOR_NAMES = { "#FFC93D": "Amarillo", "#3A3F85": "Índigo", "#2F9E62": "Verde", "#C9333A": "Rojo", "#F4F9FC": "Blanco", "#3E7CB1": "Azul" };
+  const ink = (c) => (c === "#FFC93D" || c === "#F4F9FC" ? "#2B1C05" : "#FFFFFF");
+
+  let n = 0;
+  const waiting = new Map();
+  addEventListener("DJSPerfiles:Respuesta", (ev) => { const { n, r } = JSON.parse(ev.detail); waiting.get(n)?.(r || { error: "No se pudo completar." }); waiting.delete(n); });
+  const ask = (accion, datos) => new Promise((ok) => {
+    const id = ++n;
+    waiting.set(id, ok);
+    dispatchEvent(new CustomEvent("DJSPerfiles:Pedir", { detail: JSON.stringify({ n: id, accion, datos }) }));
+    setTimeout(() => { if (waiting.delete(id)) ok({ error: "Los perfiles no están disponibles en esta ventana." }); }, 15000);
+  });
+
+  function avatar(box, p) {
+    box.style.setProperty("--c", p.color); box.style.setProperty("--ink", ink(p.color));
+    box.replaceChildren();
+    if (p.photo) { const i = make("img"); i.src = p.photo; i.alt = ""; box.append(i); }
+    else if (p.icon !== "letra" && ICONS[p.icon]) box.innerHTML = svg(ICONS[p.icon][1]);
+    else box.textContent = ([...p.name.trim()][0] || "?").toUpperCase();
+  }
+
+  let state = { perfiles: [], colores: [] };
+  const starting = location.hash === "#inicio";
+  async function load(focus) {
+    const r = await ask("lista");
+    if (r.error) { $("err").textContent = r.error; $("ask").hidden = true; return; }
+    state = r;
+    const c = r.paleta, root = document.documentElement.style;
+    for (const [v, k] of [["--noche", "frame"], ["--obsidiana", "field"], ["--papel", "text"], ["--lampara", "accent"], ["--lampara-hover", "accent-hover"], ["--sobre-lampara", "on-accent"], ["--secondary", "pill-strong"], ["--secondary-hover", "pill-hover"]]) if (c[k]) root.setProperty(v, c[k]);
+    $("ask").setAttribute("aria-checked", String(r.preguntar));
+    const add = make("button", "new");
+    add.id = "new";
+    add.innerHTML = svg('<path d="M12 5v14M5 12h14"/>');
+    add.append("Nuevo perfil");
+    add.addEventListener("click", () => edit(null));
+    $("grid").replaceChildren(...r.perfiles.map((p) => {
+      const cell = make("div", "cell" + (p.aqui ? " here" : "")), card = make("button", "card"), ava = make("span", "ava"), pen = make("button", "edit");
+      cell.dataset.id = p.id;
+      cell.style.setProperty("--c", p.color);
+      avatar(ava, p);
+      card.append(ava, make("strong", "", p.name), make("small", "", p.desc), make("span", "state", p.aqui ? "Estás aquí" : p.abierto ? "Abierto" : ""));
+      card.addEventListener("click", () => open(p));
+      pen.innerHTML = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');
+      pen.title = "Editar"; pen.setAttribute("aria-label", `Editar ${p.name}`);
+      pen.addEventListener("click", () => edit(p));
+      cell.append(card, pen);
+      return cell;
+    }), add);
+    $("grid").querySelector(focus ? `[data-id="${focus}"] .card` : ".here .card")?.focus({ focusVisible: !!focus });
+  }
+  async function open(p) {
+    $("err").textContent = "";
+    if (p.aqui) { location.href = "index.html"; return; }
+    const r = await ask("abrir", { id: p.id, inicio: starting });
+    $("err").textContent = r.error || "";
+    if (!r.error) setTimeout(() => load(p.id), 2500);
+  }
+  $("ask").addEventListener("click", async () => {
+    const on = $("ask").getAttribute("aria-checked") !== "true", r = await ask("preguntar", { valor: on });
+    if (r.error) $("err").textContent = r.error; else $("ask").setAttribute("aria-checked", String(on));
+  });
+  addEventListener("focus", () => { if (!document.querySelector("dialog[open]")) load(document.activeElement?.closest?.(".cell")?.dataset.id); });
+
+  /* ─────────── Crear y editar ─────────── */
+  let draft = null, crop = null;
+
+  /* Encuadre de la foto: x, y es el punto de la imagen que queda al centro; z, el zoom. */
+  const span = () => Math.min(crop.img.naturalWidth, crop.img.naturalHeight) / crop.z;
+  function frame(c) {
+    const s = span(), h = s / 2, { img } = crop, g = c.getContext("2d");
+    crop.x = Math.max(h, Math.min(img.naturalWidth - h, crop.x)); crop.y = Math.max(h, Math.min(img.naturalHeight - h, crop.y));
+    g.fillStyle = "#1A1E2E"; g.fillRect(0, 0, c.width, c.height); // detrás de los PNG transparentes
+    g.imageSmoothingQuality = "high";
+    g.drawImage(img, crop.x - h, crop.y - h, s, s, 0, 0, c.width, c.height);
+  }
+  function zoomTo(z) { crop.z = Math.max(1, Math.min(4, z)); $("zoom").value = crop.z; frame($("crop")); }
+  function cut() { const c = document.createElement("canvas"); c.width = c.height = 192; frame(c); return c.toDataURL("image/jpeg", 0.85); }
+  let grab = null;
+  $("crop").addEventListener("pointerdown", (ev) => { if (ev.button) return; grab = { x: ev.clientX, y: ev.clientY }; $("crop").setPointerCapture(ev.pointerId); $("crop").classList.add("drag"); });
+  $("crop").addEventListener("pointermove", (ev) => {
+    if (!grab || !crop) return;
+    const k = span() / $("crop").clientWidth;
+    crop.x -= (ev.clientX - grab.x) * k; crop.y -= (ev.clientY - grab.y) * k;
+    grab = { x: ev.clientX, y: ev.clientY };
+    frame($("crop"));
+  });
+  for (const t of ["pointerup", "pointercancel"]) $("crop").addEventListener(t, () => { grab = null; $("crop").classList.remove("drag"); });
+  $("crop").addEventListener("wheel", (ev) => { ev.preventDefault(); zoomTo(crop.z * (ev.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
+  $("crop").addEventListener("keydown", (ev) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key], z = { "+": 1.1, "-": 1 / 1.1 }[ev.key];
+    if (!d && !z) return;
+    ev.preventDefault();
+    if (z) return zoomTo(crop.z * z);
+    crop.x -= d[0] * span() * 0.03; crop.y -= d[1] * span() * 0.03;
+    frame($("crop"));
+  });
+  $("zoom").addEventListener("input", () => zoomTo(+$("zoom").value));
+  $("dlg").addEventListener("close", () => { crop = grab = null; });
+  const radios = (box, items, key) => box.replaceChildren(...items.map(([v, label, html]) => {
+    const b = make("button");
+    b.dataset.v = v; b.title = label; b.setAttribute("role", "radio"); b.setAttribute("aria-label", label);
+    if (key === "color") b.style.setProperty("--c", v); else if (html) b.innerHTML = svg(html); else b.textContent = "A";
+    b.addEventListener("click", () => { draft[key] = v; paint(); });
+    return b;
+  }));
+  function paint() {
+    avatar($("prev"), { ...draft, name: $("name").value });
+    $("prev").hidden = !!crop; $("crop").hidden = $("tune").hidden = !crop;
+    for (const [id, key] of [["icons", "icon"], ["colors", "color"]]) $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.v === draft[key])));
+    $("nophoto").hidden = !draft.photo; $("look").hidden = !!draft.photo;
+    $("photo").textContent = draft.photo ? "Cambiar foto" : "Subir foto";
+  }
+  function edit(p) {
+    crop = null;
+    const taken = state.perfiles.map((x) => x.color);
+    draft = p ? { ...p } : { id: null, icon: "letra", color: state.colores.find((c) => !taken.includes(c)) || state.colores[0], photo: "" };
+    radios($("icons"), Object.entries(ICONS).map(([k, [label, d]]) => [k, label, d]), "icon");
+    radios($("colors"), state.colores.map((c) => [c, COLOR_NAMES[c] || c]), "color");
+    $("dlg-t").textContent = p ? "Editar perfil" : "Nuevo perfil";
+    $("ok").textContent = p ? "Guardar" : "Crear perfil";
+    $("name").value = p ? p.name : ""; $("desc").value = p ? p.desc : ""; $("ferr").textContent = "";
+    $("del").hidden = !p || p.fijo || p.aqui;
+    paint();
+    $("dlg").showModal();
+    $("name").focus();
+  }
+  $("name").addEventListener("input", () => { $("ferr").textContent = ""; paint(); });
+  $("cancel").addEventListener("click", () => $("dlg").close());
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if ($("ok").disabled) return;
+    $("ok").disabled = true;
+    if (crop) draft.photo = cut();
+    const { id, icon, color, photo } = draft, r = await ask(id ? "editar" : "crear", { id, icon, color, photo, name: $("name").value, desc: $("desc").value });
+    $("ok").disabled = false;
+    if (r.error) { $("ferr").textContent = r.error; $("name").focus(); return; }
+    $("dlg").close();
+    load(id || r.id);
+  });
+  $("photo").addEventListener("click", () => $("file").click());
+  $("nophoto").addEventListener("click", () => { crop = null; draft.photo = ""; paint(); });
+  $("file").addEventListener("change", async (ev) => {
+    const f = ev.target.files[0];
+    ev.target.value = ""; $("ferr").textContent = "";
+    if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    try {
+      img.src = url;
+      await img.decode();
+      crop = { img, x: img.naturalWidth / 2, y: img.naturalHeight / 2, z: 1 };
+      draft.photo = cut();
+      paint(); zoomTo(1);
+      $("crop").focus({ focusVisible: false });
+    } catch { $("ferr").textContent = "No se pudo abrir esa imagen. Prueba con JPG o PNG."; }
+    finally { URL.revokeObjectURL(url); }
+  });
+
+  /* ─────────── Eliminar ─────────── */
+  $("del").addEventListener("click", () => { $("dlg").close(); $("sure-t").textContent = `¿Eliminar «${draft.name}»?`; $("serr").textContent = ""; $("sure").showModal(); $("keep").focus(); });
+  $("keep").addEventListener("click", () => $("sure").close());
+  $("kill").addEventListener("click", async () => {
+    $("kill").disabled = true;
+    const r = await ask("eliminar", { id: draft.id });
+    $("kill").disabled = false;
+    if (r.error) { $("serr").textContent = r.error; return; }
+    $("sure").close();
+    load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>

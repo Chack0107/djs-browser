@@ -1,16 +1,16 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Lumen
+Name=DJS Browser
 GenericName=Navegador web
 GenericName[en]=Web Browser
 Comment=Navegación más rápida, privada y tuya.
 Comment[en]=Fast, private, lightweight web browser
-Exec=lumen-browser %u
-Icon=lumen-browser
+Exec=djs-browser %u
+Icon=djs-browser
 Terminal=false
 StartupNotify=true
-StartupWMClass=lumen-browser
+StartupWMClass=djs-browser
 Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
 Keywords=web;browser;internet;navegador;
@@ -18,8 +18,8 @@ Actions=new-window;new-private-window;
 
 [Desktop Action new-window]
 Name=Nueva ventana
-Exec=lumen-browser --new-window
+Exec=djs-browser --new-window
 
 [Desktop Action new-private-window]
 Name=Nueva ventana privada
-Exec=lumen-browser --private-window
+Exec=djs-browser --private-window

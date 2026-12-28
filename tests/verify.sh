@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lumen Browser — suite de verificación.  Uso: bash tests/verify.sh
+# DJS Browser — suite de verificación.  Uso: bash tests/verify.sh
 set -uo pipefail
 
 ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -15,8 +15,8 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # ───────────────────────── 1. Preferencias ─────────────────────────
-section "1. config/lumen-perf.js — preferencias requeridas"
-PERF="config/lumen-perf.js"
+section "1. config/djs-perf.js — preferencias requeridas"
+PERF="config/djs-perf.js"
 # nombre|valor exacto (tal como aparece en user_pref(..., VALOR))
 REQUIRED_PREFS='
 toolkit.legacyUserProfileCustomizations.stylesheets|true
@@ -30,7 +30,7 @@ extensions.activeThemeID|"firefox-compact-dark@mozilla.org"
 browser.theme.content-theme|0
 browser.theme.toolbar-theme|0
 browser.startup.page|1
-browser.startup.homepage|"__LUMEN_NEWTAB_URL__"
+browser.startup.homepage|"__DJS_NEWTAB_URL__"
 browser.startup.firstrunSkipsHomepage|false
 browser.aboutwelcome.enabled|false
 trailhead.firstrun.didSeeAboutWelcome|true
@@ -150,26 +150,26 @@ fi
 
 # ───────────────────── 3. Config instalada en runtime ─────────────────────
 section "3. AutoConfig y políticas instaladas en runtime/gecko"
-check "config/autoconfig.js carga lumen.cfg" grep -q 'pref("general.config.filename", "lumen.cfg");' config/autoconfig.js
+check "config/autoconfig.js carga djs.cfg" grep -q 'pref("general.config.filename", "djs.cfg");' config/autoconfig.js
 check "config/autoconfig.js desactiva obscure_value" grep -q 'pref("general.config.obscure_value", 0);' config/autoconfig.js
-check "la primera línea de lumen.cfg es un comentario" bash -c 'head -n1 config/lumen.cfg | grep -q "^//"'
-check "lumen.cfg fija AboutNewTab.newTabURL" grep -q 'AboutNewTab.newTabURL' config/lumen.cfg
-check "lumen-perf.js expone lumen.newtab.url" grep -qxF 'user_pref("lumen.newtab.url", "__LUMEN_NEWTAB_URL__");' "$PERF"
+check "la primera línea de djs.cfg es un comentario" bash -c 'head -n1 config/djs.cfg | grep -q "^//"'
+check "djs.cfg fija AboutNewTab.newTabURL" grep -q 'AboutNewTab.newTabURL' config/djs.cfg
+check "djs-perf.js expone djs.newtab.url" grep -qxF 'user_pref("djs.newtab.url", "__DJS_NEWTAB_URL__");' "$PERF"
 if command -v node >/dev/null 2>&1; then
-  cp config/lumen.cfg "$TMP/lumen-cfg.js"
-  check "lumen.cfg es JavaScript sintácticamente válido" node --check "$TMP/lumen-cfg.js"
+  cp config/djs.cfg "$TMP/djs-cfg.js"
+  check "djs.cfg es JavaScript sintácticamente válido" node --check "$TMP/djs-cfg.js"
 fi
 for p in "config/policies.json:runtime/gecko/distribution/policies.json" \
          "config/autoconfig.js:runtime/gecko/defaults/pref/autoconfig.js" \
-         "config/lumen.cfg:runtime/gecko/lumen.cfg"; do
+         "config/djs.cfg:runtime/gecko/djs.cfg"; do
   check "${p#*:} instalado e idéntico a ${p%%:*}" cmp -s "${p%%:*}" "${p#*:}"
 done
 
 # ───────────────────────── 4. Archivos de UI y marca ─────────────────────────
 section "4. UI, fondos y marca"
-for f in chrome/userChrome.css chrome/userContent.css newtab/index.html \
+for f in chrome/userChrome.css chrome/userContent.css newtab/index.html newtab/perfiles.html \
          newtab/wallpapers/chirripo.jpg newtab/wallpapers/arenal.jpg newtab/wallpapers/cosmica.jpg \
-         assets/lumen-browser.svg assets/lumen-browser.desktop; do
+         assets/djs-browser.svg assets/djs-browser.desktop; do
   check "$f existe y no está vacío" test -s "$f"
 done
 for w in chirripo arenal cosmica; do
@@ -178,49 +178,51 @@ for w in chirripo arenal cosmica; do
 done
 check "newtab/index.html sin dependencias de red externas (src/href http)" \
   bash -c '! grep -Eiq "(src|href)=\"https?://|@import +url\\(\"?https?:|url\\(\"?https?://" newtab/index.html'
-check "userChrome.css usa la paleta Lumen (#0E1019 / #8B7BFF)" bash -c 'grep -qi "#0E1019" chrome/userChrome.css && grep -qi "#8B7BFF" chrome/userChrome.css'
+check "newtab/perfiles.html sin red (CSP default-src none)" grep -q "default-src .none." newtab/perfiles.html
+check "userChrome.css usa la paleta DJS (#080A14 / #FFC93D)" bash -c 'grep -qi "#080A14" chrome/userChrome.css && grep -qi "#FFC93D" chrome/userChrome.css'
+check "userContent.css viste la ventana privada" grep -q 'url-prefix("about:privatebrowsing") {' chrome/userContent.css
 check "userChrome.css estiliza el riel lateral (#sidebar-main)" grep -q 'sidebar-main' chrome/userChrome.css
 if command -v python3 >/dev/null 2>&1; then
-  check "lumen-browser.svg es XML válido" python3 -I -c 'import sys,xml.dom.minidom as m; m.parse(sys.argv[1])' assets/lumen-browser.svg
+  check "djs-browser.svg es XML válido" python3 -I -c 'import sys,xml.dom.minidom as m; m.parse(sys.argv[1])' assets/djs-browser.svg
 fi
-check "SVG usa el degradado #C4B5FD → #8B7BFF" bash -c 'grep -qi "#C4B5FD" assets/lumen-browser.svg && grep -qi "#8B7BFF" assets/lumen-browser.svg'
-check ".desktop: Name=Lumen" grep -qx 'Name=Lumen' assets/lumen-browser.desktop
-check ".desktop: StartupWMClass=lumen-browser" grep -qx 'StartupWMClass=lumen-browser' assets/lumen-browser.desktop
-check ".desktop: tipos MIME HTML/HTTP/HTTPS" bash -c 'm=$(grep "^MimeType=" assets/lumen-browser.desktop); for t in text/html x-scheme-handler/http x-scheme-handler/https; do case "$m" in *"$t;"*) ;; *) exit 1;; esac; done'
+check "SVG lleva el logo DJS incrustado" grep -q 'href="data:image/png;base64,' assets/djs-browser.svg
+check ".desktop: Name=DJS Browser" grep -qx 'Name=DJS Browser' assets/djs-browser.desktop
+check ".desktop: StartupWMClass=djs-browser" grep -qx 'StartupWMClass=djs-browser' assets/djs-browser.desktop
+check ".desktop: tipos MIME HTML/HTTP/HTTPS" bash -c 'm=$(grep "^MimeType=" assets/djs-browser.desktop); for t in text/html x-scheme-handler/http x-scheme-handler/https; do case "$m" in *"$t;"*) ;; *) exit 1;; esac; done'
 if command -v desktop-file-validate >/dev/null 2>&1; then
-  check ".desktop pasa desktop-file-validate" desktop-file-validate assets/lumen-browser.desktop
+  check ".desktop pasa desktop-file-validate" desktop-file-validate assets/djs-browser.desktop
 fi
 
 # ───────────────────────── 5. Lanzador ─────────────────────────
-section "5. bin/lumen-browser — siembra idempotente del perfil"
-check "bin/lumen-browser es ejecutable" test -x bin/lumen-browser
-check "bin/lumen-browser sin errores de sintaxis" bash -n bin/lumen-browser
+section "5. bin/djs-browser — siembra idempotente del perfil"
+check "bin/djs-browser es ejecutable" test -x bin/djs-browser
+check "bin/djs-browser sin errores de sintaxis" bash -n bin/djs-browser
 for s in install.sh scripts/package.sh; do
   check "$s sin errores de sintaxis" bash -n "$s"
 done
 
 PROF="$TMP/perfil con espacios"
 mkdir -p "$PROF"
-printf 'SQLite format 3\0lumen-dummy-places' > "$PROF/places.sqlite"
+printf 'SQLite format 3\0djs-dummy-places' > "$PROF/places.sqlite"
 printf 'cookies-dummy' > "$PROF/cookies.sqlite"
 printf '{"logins":[]}' > "$PROF/logins.json"
 sum_before="$(cat "$PROF/places.sqlite" "$PROF/cookies.sqlite" "$PROF/logins.json" | sha256sum)"
 mtime_before="$(stat -c %Y "$PROF/places.sqlite")"
 
-run_seed() { HOME="$TMP/home" bin/lumen-browser --seed-only --profile "$PROF"; }
+run_seed() { HOME="$TMP/home" bin/djs-browser --seed-only --profile "$PROF"; }
 if run_seed > "$TMP/seed1.log" 2>&1; then ok "primera siembra (--seed-only) termina sin error"; else bad "primera siembra falló: $(cat "$TMP/seed1.log")"; fi
 
 check "chrome/userChrome.css sembrado e idéntico" cmp -s chrome/userChrome.css "$PROF/chrome/userChrome.css"
 check "chrome/userContent.css sembrado e idéntico" cmp -s chrome/userContent.css "$PROF/chrome/userContent.css"
 check "user.js creado" test -s "$PROF/user.js"
-check "user.js sin marcadores __LUMEN_NEWTAB_URL__" bash -c '! grep -q "__LUMEN_NEWTAB_URL__" "$1"' _ "$PROF/user.js"
+check "user.js sin marcadores __DJS_NEWTAB_URL__" bash -c '! grep -q "__DJS_NEWTAB_URL__" "$1"' _ "$PROF/user.js"
 EXPECTED_URL="file://$ROOT/newtab/index.html"
 check "user.js: browser.startup.homepage → URL file:// de newtab" \
   grep -qF "user_pref(\"browser.startup.homepage\", \"$EXPECTED_URL\");" "$PROF/user.js"
-check "user.js: lumen.newtab.url → URL file:// de newtab" \
-  grep -qF "user_pref(\"lumen.newtab.url\", \"$EXPECTED_URL\");" "$PROF/user.js"
+check "user.js: djs.newtab.url → URL file:// de newtab" \
+  grep -qF "user_pref(\"djs.newtab.url\", \"$EXPECTED_URL\");" "$PROF/user.js"
 check "user.js conserva todas las demás preferencias" \
-  bash -c 'diff <(sed "s|__LUMEN_NEWTAB_URL__|X|g" "$1") <(sed "s|$2|X|g" "$3")' _ "$PERF" "$EXPECTED_URL" "$PROF/user.js"
+  bash -c 'diff <(sed "s|__DJS_NEWTAB_URL__|X|g" "$1") <(sed "s|$2|X|g" "$3")' _ "$PERF" "$EXPECTED_URL" "$PROF/user.js"
 
 # Idempotencia: segunda ejecución no cambia nada.
 snap() { find "$PROF" -type f -printf '%P %s %T@\n' | sort; }
@@ -237,19 +239,25 @@ check "user.js desactualizado se regenera" bash -c '! grep -q "// editado" "$1"'
 sum_after="$(cat "$PROF/places.sqlite" "$PROF/cookies.sqlite" "$PROF/logins.json" | sha256sum)"
 check "places.sqlite, cookies.sqlite y logins.json intactos (contenido)" test "$sum_before" = "$sum_after"
 check "places.sqlite intacto (mtime)" test "$mtime_before" = "$(stat -c %Y "$PROF/places.sqlite")"
-check "no quedan archivos temporales en el perfil" bash -c '! ls -A "$1" | grep -qE "lumen-tmp|^\.user\.js\."' _ "$PROF"
+check "no quedan archivos temporales en el perfil" bash -c '! ls -A "$1" | grep -qE "djs-tmp|^\.user\.js\."' _ "$PROF"
 
-# LUMEN_PROFILE_DIR y symlink (simula ~/.local/bin/lumen-browser).
+# DJS_PROFILE_DIR y symlink (simula ~/.local/bin/djs-browser).
 PROF2="$TMP/perfil-env"
-mkdir -p "$TMP/bin"; ln -s "$ROOT/bin/lumen-browser" "$TMP/bin/lumen-browser"
-check "LUMEN_PROFILE_DIR + invocación vía symlink resuelven la raíz" \
-  bash -c 'HOME="$1/home" LUMEN_PROFILE_DIR="$2" "$1/bin/lumen-browser" --seed-only && grep -qF "$3" "$2/user.js"' _ "$TMP" "$PROF2" "$EXPECTED_URL"
+mkdir -p "$TMP/bin"; ln -s "$ROOT/bin/djs-browser" "$TMP/bin/djs-browser"
+check "DJS_PROFILE_DIR + invocación vía symlink resuelven la raíz" \
+  bash -c 'HOME="$1/home" DJS_PROFILE_DIR="$2" "$1/bin/djs-browser" --seed-only && grep -qF "$3" "$2/user.js"' _ "$TMP" "$PROF2" "$EXPECTED_URL"
+
+# Perfiles con nombre: carpeta propia, misma interfaz e ids sin salidas de ruta.
+check "--perfil siembra ~/.config/djs-browser/perfiles/<id>" \
+  bash -c 'env -u XDG_CONFIG_HOME -u DJS_PROFILE_DIR HOME="$1/home" bin/djs-browser --perfil vale --seed-only && test -f "$1/home/.config/djs-browser/perfiles/vale/user.js" && cmp -s chrome/userChrome.css "$1/home/.config/djs-browser/perfiles/vale/chrome/userChrome.css"' _ "$TMP"
+check "--perfil rechaza ids con rutas (../x)" bash -c '! HOME="$1/home" bin/djs-browser --perfil ../x --seed-only' _ "$TMP"
 
 # ───────────────────────── 6. Runtime Gecko ─────────────────────────
 section "6. Runtime Gecko independiente"
 if [ -x runtime/gecko/firefox ]; then
   ver="$(runtime/gecko/firefox --version 2>/dev/null | head -n1)"
   if [ -n "$ver" ]; then ok "runtime/gecko/firefox --version → $ver"; else bad "runtime/gecko/firefox --version no devolvió nada"; fi
+  check "el runtime lleva la marca DJS (python3 scripts/marca.py)" test -s runtime/gecko/djs-marca.txt
 else
   bad "runtime/gecko/firefox no existe o no es ejecutable"
 fi

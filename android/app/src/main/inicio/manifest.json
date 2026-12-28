@@ -1,0 +1,8 @@
+{
+  "manifest_version": 2,
+  "name": "Inicio DJS",
+  "version": "@VERSION@",
+  "browser_specific_settings": { "gecko": { "id": "inicio@djs.studio" } },
+  "permissions": ["nativeMessaging", "geckoViewAddons", "unlimitedStorage"],
+  "content_security_policy": "script-src 'self'; object-src 'none'"
+}

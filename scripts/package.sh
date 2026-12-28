@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Lumen Browser — empaquetado.
+# DJS Browser — empaquetado.
 # Genera:
-#   dist/lumen-browser-<ver>-linux-x86_64.tar.gz   (portable, incluye install.sh)
-#   dist/lumen-browser_<ver>_amd64.deb             (/opt/lumen-browser + /usr/bin/lumen-browser)
+#   dist/djs-browser-<ver>-linux-x86_64.tar.gz   (portable, incluye install.sh)
+#   dist/djs-browser_<ver>_amd64.deb             (/opt/djs-browser + /usr/bin/djs-browser)
 set -euo pipefail
 
 ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${LUMEN_VERSION:-0.1.0}"
+VERSION="${DJS_VERSION:-0.1.0}"
 DIST="$ROOT/dist"
-NAME="lumen-browser-$VERSION-linux-x86_64"
+NAME="djs-browser-$VERSION-linux-x86_64"
 TARBALL="$DIST/$NAME.tar.gz"
-DEB="$DIST/lumen-browser_${VERSION}_amd64.deb"
+DEB="$DIST/djs-browser_${VERSION}_amd64.deb"
 
 say() { printf '\033[38;5;141m==>\033[0m %s\n' "$*"; }
 die() { printf 'package.sh: %s\n' "$*" >&2; exit 1; }
@@ -31,8 +31,8 @@ stage_app() {
   mkdir -p "$dst/runtime/gecko/distribution" "$dst/runtime/gecko/defaults/pref"
   cp -f "$ROOT/config/policies.json" "$dst/runtime/gecko/distribution/policies.json"
   cp -f "$ROOT/config/autoconfig.js" "$dst/runtime/gecko/defaults/pref/autoconfig.js"
-  cp -f "$ROOT/config/lumen.cfg"     "$dst/runtime/gecko/lumen.cfg"
-  chmod 755 "$dst/bin/lumen-browser"
+  cp -f "$ROOT/config/djs.cfg"     "$dst/runtime/gecko/djs.cfg"
+  chmod 755 "$dst/bin/djs-browser"
 }
 
 mkdir -p "$DIST"
@@ -48,26 +48,26 @@ tar -C "$WORK/tar" --owner=0 --group=0 --numeric-owner -czf "$TARBALL" "$NAME"
 # ── Paquete .deb ──
 say "Construyendo $(basename "$DEB")"
 PKG="$WORK/deb"
-stage_app "$PKG/opt/lumen-browser"
+stage_app "$PKG/opt/djs-browser"
 mkdir -p "$PKG/usr/bin" "$PKG/usr/share/applications" \
          "$PKG/usr/share/icons/hicolor/scalable/apps" "$PKG/DEBIAN"
-ln -s /opt/lumen-browser/bin/lumen-browser "$PKG/usr/bin/lumen-browser"
-install -m 644 "$ROOT/assets/lumen-browser.desktop" "$PKG/usr/share/applications/lumen-browser.desktop"
-install -m 644 "$ROOT/assets/lumen-browser.svg" "$PKG/usr/share/icons/hicolor/scalable/apps/lumen-browser.svg"
+ln -s /opt/djs-browser/bin/djs-browser "$PKG/usr/bin/djs-browser"
+install -m 644 "$ROOT/assets/djs-browser.desktop" "$PKG/usr/share/applications/djs-browser.desktop"
+install -m 644 "$ROOT/assets/djs-browser.svg" "$PKG/usr/share/icons/hicolor/scalable/apps/djs-browser.svg"
 
 INSTALLED_KB="$(du -sk "$PKG" | cut -f1)"
 cat > "$PKG/DEBIAN/control" <<EOF
-Package: lumen-browser
+Package: djs-browser
 Version: $VERSION
 Section: web
 Priority: optional
 Architecture: amd64
-Maintainer: Lumen <lumen@localhost>
+Maintainer: DJS Studios <djs@localhost>
 Installed-Size: $INSTALLED_KB
 Depends: libc6, libgtk-3-0, libasound2 | libasound2t64, libx11-xcb1
 Recommends: ffmpeg | libavcodec-extra
 Provides: www-browser
-Description: Lumen — navegador web ultraligero para Linux (Gecko)
+Description: DJS Browser — navegador web ultraligero para Linux (Gecko)
  Navegador independiente basado en un runtime Gecko empaquetado, con interfaz
  oscura de cristal esmerilado, ajustes agresivos de RAM/CPU, bloqueo estricto
  de rastreadores y DRM Widevine listo para usar.

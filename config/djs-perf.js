@@ -1,6 +1,6 @@
-// Lumen Browser — preferencias de rendimiento, privacidad y UI.
-// El lanzador (bin/lumen-browser) copia este archivo como user.js en el
-// perfil y sustituye __LUMEN_NEWTAB_URL__ por la URL file:// real de
+// DJS Browser — preferencias de rendimiento, privacidad y UI.
+// El lanzador (bin/djs-browser) copia este archivo como user.js en el
+// perfil y sustituye __DJS_NEWTAB_URL__ por la URL file:// real de
 // newtab/index.html. Se reaplica en cada arranque.
 
 // ───────── UI personalizada, tema oscuro y primer arranque limpio ─────────
@@ -16,7 +16,7 @@ user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 user_pref("browser.theme.content-theme", 0);
 user_pref("browser.theme.toolbar-theme", 0);
 user_pref("browser.startup.page", 1);
-user_pref("browser.startup.homepage", "__LUMEN_NEWTAB_URL__");
+user_pref("browser.startup.homepage", "__DJS_NEWTAB_URL__");
 user_pref("browser.startup.firstrunSkipsHomepage", false);
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("trailhead.firstrun.didSeeAboutWelcome", true);
@@ -35,8 +35,8 @@ user_pref("browser.compactmode.show", true);
 user_pref("browser.tabs.firefox-view", false);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
 user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
-user_pref("lumen.newtab.url", "__LUMEN_NEWTAB_URL__");
-user_pref("lumen.sidebar.alwaysShowRail", true);
+user_pref("djs.newtab.url", "__DJS_NEWTAB_URL__");
+user_pref("djs.sidebar.alwaysShowRail", true);
 user_pref("browser.toolbars.bookmarks.visibility", "never");
 user_pref("browser.ml.chat.enabled", false);
 user_pref("browser.ml.enable", false);
@@ -108,3 +108,6 @@ user_pref("privacy.trackingprotection.fingerprinting.enabled", true);
 // Eliminate idle prelaunched Web Content processes to cut idle RAM dramatically
 user_pref("dom.ipc.processPrelaunch.enabled", false);
 user_pref("dom.ipc.processPrelaunch.fission.number", 0);
+
+// Los perfiles son los de DJS (config/djs.cfg), no los de Firefox: así heredan la interfaz
+user_pref("browser.profiles.enabled", false);

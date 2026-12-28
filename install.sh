@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Lumen Browser — instalador para el usuario actual (sin root).
+# DJS Browser — instalador para el usuario actual (sin root).
 #
-#   ~/.local/share/lumen-browser/          aplicación + runtime Gecko
-#   ~/.local/bin/lumen-browser             symlink al lanzador
-#   ~/.local/share/icons/hicolor/scalable/apps/lumen-browser.svg
-#   ~/.local/share/applications/lumen-browser.desktop
+#   ~/.local/share/djs-browser/          aplicación + runtime Gecko
+#   ~/.local/bin/djs-browser             symlink al lanzador
+#   ~/.local/share/icons/hicolor/scalable/apps/djs-browser.svg
+#   ~/.local/share/applications/djs-browser.desktop
 #
 # Uso: ./install.sh [--uninstall]
-# El perfil del usuario (~/.config/lumen-browser) nunca se toca.
+# El perfil del usuario (~/.config/djs-browser) nunca se toca.
 set -euo pipefail
 
 SRC="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-APP_DIR="${LUMEN_INSTALL_DIR:-$DATA_HOME/lumen-browser}"
-BIN_DIR="${LUMEN_BIN_DIR:-$HOME/.local/bin}"
+APP_DIR="${DJS_INSTALL_DIR:-$DATA_HOME/djs-browser}"
+BIN_DIR="${DJS_BIN_DIR:-$HOME/.local/bin}"
 ICON_DIR="$DATA_HOME/icons/hicolor/scalable/apps"
 DESKTOP_DIR="$DATA_HOME/applications"
 
@@ -26,19 +26,19 @@ refresh_caches() {
 }
 
 if [ "${1:-}" = "--uninstall" ]; then
-  say "Desinstalando Lumen…"
-  [ -L "$BIN_DIR/lumen-browser" ] && rm -f "$BIN_DIR/lumen-browser"
-  rm -f "$ICON_DIR/lumen-browser.svg" "$DESKTOP_DIR/lumen-browser.desktop"
+  say "Desinstalando DJS Browser…"
+  [ -L "$BIN_DIR/djs-browser" ] && rm -f "$BIN_DIR/djs-browser"
+  rm -f "$ICON_DIR/djs-browser.svg" "$DESKTOP_DIR/djs-browser.desktop"
   [ -d "$APP_DIR" ] && rm -rf "$APP_DIR"
   refresh_caches
-  say "Listo. Tu perfil en ~/.config/lumen-browser se conservó."
+  say "Listo. Tu perfil en ~/.config/djs-browser se conservó."
   exit 0
 fi
 
 # ── Comprobaciones ──
-for f in bin/lumen-browser chrome/userChrome.css chrome/userContent.css \
-         config/lumen-perf.js config/policies.json config/autoconfig.js config/lumen.cfg \
-         newtab/index.html assets/lumen-browser.svg assets/lumen-browser.desktop; do
+for f in bin/djs-browser chrome/userChrome.css chrome/userContent.css \
+         config/djs-perf.js config/policies.json config/autoconfig.js config/djs.cfg \
+         newtab/index.html assets/djs-browser.svg assets/djs-browser.desktop; do
   [ -f "$SRC/$f" ] || die "falta $f en $SRC"
 done
 [ -x "$SRC/runtime/gecko/firefox" ] || die "no se encontró el runtime Gecko en $SRC/runtime/gecko"
@@ -55,8 +55,8 @@ done
 mkdir -p "$STAGE/runtime/gecko/distribution" "$STAGE/runtime/gecko/defaults/pref"
 cp -f "$SRC/config/policies.json" "$STAGE/runtime/gecko/distribution/policies.json"
 cp -f "$SRC/config/autoconfig.js" "$STAGE/runtime/gecko/defaults/pref/autoconfig.js"
-cp -f "$SRC/config/lumen.cfg"     "$STAGE/runtime/gecko/lumen.cfg"
-chmod 755 "$STAGE/bin/lumen-browser"
+cp -f "$SRC/config/djs.cfg"     "$STAGE/runtime/gecko/djs.cfg"
+chmod 755 "$STAGE/bin/djs-browser"
 
 if [ -e "$APP_DIR" ]; then
   OLD="$APP_DIR.old.$$"
@@ -70,18 +70,18 @@ trap - EXIT
 
 # ── Lanzador, icono y entrada de escritorio ──
 mkdir -p "$BIN_DIR" "$ICON_DIR" "$DESKTOP_DIR"
-ln -sfn "$APP_DIR/bin/lumen-browser" "$BIN_DIR/lumen-browser"
-install -m 644 "$SRC/assets/lumen-browser.svg" "$ICON_DIR/lumen-browser.svg"
+ln -sfn "$APP_DIR/bin/djs-browser" "$BIN_DIR/djs-browser"
+install -m 644 "$SRC/assets/djs-browser.svg" "$ICON_DIR/djs-browser.svg"
 # Exec con ruta absoluta: funciona aunque ~/.local/bin no esté en el PATH de la sesión gráfica.
-sed "s|^Exec=lumen-browser|Exec=$BIN_DIR/lumen-browser|" \
-  "$SRC/assets/lumen-browser.desktop" > "$DESKTOP_DIR/lumen-browser.desktop"
-chmod 644 "$DESKTOP_DIR/lumen-browser.desktop"
+sed "s|^Exec=djs-browser|Exec=$BIN_DIR/djs-browser|" \
+  "$SRC/assets/djs-browser.desktop" > "$DESKTOP_DIR/djs-browser.desktop"
+chmod 644 "$DESKTOP_DIR/djs-browser.desktop"
 refresh_caches
 
-say "Lumen instalado."
-echo "    Lanzador: $BIN_DIR/lumen-browser"
+say "DJS Browser instalado."
+echo "    Lanzador: $BIN_DIR/djs-browser"
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
-  *) echo "    Aviso: $BIN_DIR no está en tu PATH; añádelo a ~/.profile para usar 'lumen-browser'." ;;
+  *) echo "    Aviso: $BIN_DIR no está en tu PATH; añádelo a ~/.profile para usar 'djs-browser'." ;;
 esac
-echo "    Para hacerlo navegador predeterminado: xdg-settings set default-web-browser lumen-browser.desktop"
+echo "    Para hacerlo navegador predeterminado: xdg-settings set default-web-browser djs-browser.desktop"

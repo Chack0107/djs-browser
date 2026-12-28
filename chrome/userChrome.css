@@ -1,123 +1,128 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Lumen Browser — userChrome.css
-   Medianoche + violeta. Barra de pestañas superior, barra de navegación
+   DJS Browser — userChrome.css
+   Identidad DJS: noche, obsidiana y lámpara. Barra de pestañas superior, barra de navegación
    única con URL en píldora y riel lateral fino (sidebar revamp, 52px).
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --lumen-frame: #0E1019;
-  --lumen-toolbar: #121521;
-  --lumen-field: #181C2B;
-  --lumen-field-hover: #1C2133;
-  --lumen-pill: #292344;
-  --lumen-pill-strong: #4C3D8F;
-  --lumen-accent: #A78BFA;
-  --lumen-accent-2: #8B7BFF;
-  --lumen-line: rgba(255, 255, 255, 0.07);
-  --lumen-line-soft: rgba(255, 255, 255, 0.06);
-  --lumen-text: #ECEFF7;
-  --lumen-muted: #8E96B0;
-  --lumen-hover: rgba(255, 255, 255, 0.05);
-  --lumen-press: rgba(255, 255, 255, 0.09);
-  --lumen-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C4B5FD'/%3E%3Cstop offset='1' stop-color='%238B7BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 1.5c.75 5.7 3.75 8.7 9.5 10.5-5.75 1.8-8.75 4.8-9.5 10.5-.75-5.7-3.75-8.7-9.5-10.5 5.75-1.8 8.75-4.8 9.5-10.5z'/%3E%3C/svg%3E");
+  --djs-frame: #080A14;
+  --djs-toolbar: #0D101D;
+  --djs-field: #1A1E2E;
+  --djs-field-hover: #232840;
+  --djs-pop: #141826;
+  --djs-pill-hover: #3A3F85;
+  --djs-accent-hover: #FFDA77;
+  --djs-accent-press: #E9B127;
+  --djs-on-accent: #2B1C05;
+  --djs-pill: #1F2350;
+  --djs-pill-strong: #282C68;
+  --djs-accent: #FFC93D;
+  --djs-accent-2: #FFC93D;
+  --djs-line: rgba(255, 255, 255, 0.07);
+  --djs-line-soft: rgba(255, 255, 255, 0.06);
+  --djs-text: #F4F9FC;
+  --djs-muted: #8E96B0;
+  --djs-hover: rgba(255, 255, 255, 0.05);
+  --djs-press: rgba(255, 255, 255, 0.09);
+  --djs-llama: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-20%200%20190%20190%27%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20fill-rule%3D%27evenodd%27%20d%3D%27M80%204C92%2048%20140%2072%20140%20122C140%20162%20112%20186%2075%20186C38%20186%2010%20160%2010%20122C10%2094%2026%2076%2036%2058C40%2074%2046%2082%2056%2084C52%2054%2060%2024%2080%204ZM78%20100C84%20124%20108%20130%20108%20154C108%20174%2094%20186%2075%20186C56%20186%2042%20174%2042%20156C42%20134%2066%20128%2078%20100Z%27/%3E%3C/svg%3E");
 
   /* Marco y barras */
-  --lwt-accent-color: var(--lumen-frame) !important;
-  --lwt-accent-color-inactive: var(--lumen-frame) !important;
-  --lwt-text-color: var(--lumen-text) !important;
-  --toolbox-bgcolor: var(--lumen-frame) !important;
-  --toolbox-bgcolor-inactive: var(--lumen-frame) !important;
-  --toolbox-textcolor: var(--lumen-text) !important;
-  --toolbox-textcolor-inactive: var(--lumen-muted) !important;
-  --toolbar-bgcolor: var(--lumen-toolbar) !important;
-  --toolbar-color: var(--lumen-text) !important;
+  --lwt-accent-color: var(--djs-frame) !important;
+  --lwt-accent-color-inactive: var(--djs-frame) !important;
+  --lwt-text-color: var(--djs-text) !important;
+  --toolbox-bgcolor: var(--djs-frame) !important;
+  --toolbox-bgcolor-inactive: var(--djs-frame) !important;
+  --toolbox-textcolor: var(--djs-text) !important;
+  --toolbox-textcolor-inactive: var(--djs-muted) !important;
+  --toolbar-bgcolor: var(--djs-toolbar) !important;
+  --toolbar-color: var(--djs-text) !important;
   --toolbarbutton-icon-fill: #C9CEDD !important;
-  --toolbarbutton-hover-background: var(--lumen-hover) !important;
-  --toolbarbutton-active-background: var(--lumen-press) !important;
+  --toolbarbutton-hover-background: var(--djs-hover) !important;
+  --toolbarbutton-active-background: var(--djs-press) !important;
   --toolbarbutton-border-radius: 9px !important;
-  --chrome-content-separator-color: var(--lumen-line) !important;
-  --toolbarseparator-color: var(--lumen-line) !important;
+  --chrome-content-separator-color: var(--djs-line) !important;
+  --toolbarseparator-color: var(--djs-line) !important;
 
   /* Pestañas */
-  --tab-selected-bgcolor: rgba(76, 61, 143, 0.45) !important;
-  --tab-selected-textcolor: var(--lumen-text) !important;
-  --tab-hover-background-color: var(--lumen-hover) !important;
+  --tab-selected-bgcolor: var(--djs-field) !important;
+  --tab-selected-textcolor: var(--djs-text) !important;
+  --tab-hover-background-color: var(--djs-hover) !important;
   --tab-border-radius: 10px !important;
-  --tab-selected-outline-color: rgba(167, 139, 250, 0.35) !important;
-  --tab-loading-fill: var(--lumen-accent-2) !important;
-  --tab-attention-icon-color: var(--lumen-accent) !important;
+  --tab-selected-outline-color: rgb(from var(--djs-accent) r g b / 0.35) !important;
+  --tab-loading-fill: var(--djs-accent-2) !important;
+  --tab-attention-icon-color: var(--djs-accent) !important;
 
   /* Campo de URL */
-  --toolbar-field-background-color: var(--lumen-field) !important;
-  --toolbar-field-focus-background-color: var(--lumen-field) !important;
-  --toolbar-field-background-color-focus: var(--lumen-field) !important;
-  --toolbar-field-color: var(--lumen-text) !important;
-  --toolbar-field-focus-color: var(--lumen-text) !important;
+  --toolbar-field-background-color: var(--djs-field) !important;
+  --toolbar-field-focus-background-color: var(--djs-field) !important;
+  --toolbar-field-background-color-focus: var(--djs-field) !important;
+  --toolbar-field-color: var(--djs-text) !important;
+  --toolbar-field-focus-color: var(--djs-text) !important;
   --toolbar-field-border-color: rgba(255, 255, 255, 0.10) !important;
-  --toolbar-field-focus-border-color: var(--lumen-accent-2) !important;
-  --toolbar-field-border-color-focus: var(--lumen-accent-2) !important;
+  --toolbar-field-focus-border-color: var(--djs-accent-2) !important;
+  --toolbar-field-border-color-focus: var(--djs-accent-2) !important;
   --urlbar-box-background-color: transparent !important;
-  --urlbar-box-hover-bgcolor: var(--lumen-hover) !important;
-  --urlbar-box-background-color-hover: var(--lumen-hover) !important;
-  --urlbarView-highlight-background: var(--lumen-pill-strong) !important;
-  --urlbarView-highlight-color: var(--lumen-text) !important;
-  --urlbarView-hover-background: var(--lumen-hover) !important;
-  --urlbarview-background-color-selected: var(--lumen-pill-strong) !important;
-  --urlbarView-separator-color: var(--lumen-line) !important;
-  --urlbarView-action-color: var(--lumen-accent) !important;
+  --urlbar-box-hover-bgcolor: var(--djs-hover) !important;
+  --urlbar-box-background-color-hover: var(--djs-hover) !important;
+  --urlbarView-highlight-background: var(--djs-pill-strong) !important;
+  --urlbarView-highlight-color: var(--djs-text) !important;
+  --urlbarView-hover-background: var(--djs-hover) !important;
+  --urlbarview-background-color-selected: var(--djs-pill-strong) !important;
+  --urlbarView-separator-color: var(--djs-line) !important;
+  --urlbarView-action-color: var(--djs-accent) !important;
 
   /* Paneles, menús y popups */
-  --arrowpanel-background: #141826 !important;
-  --arrowpanel-color: var(--lumen-text) !important;
-  --arrowpanel-border-color: var(--lumen-line) !important;
+  --arrowpanel-background: var(--djs-pop) !important;
+  --arrowpanel-color: var(--djs-text) !important;
+  --arrowpanel-border-color: var(--djs-line) !important;
   --arrowpanel-border-radius: 12px !important;
-  --arrowpanel-dimmed: var(--lumen-hover) !important;
-  --arrowpanel-dimmed-further: var(--lumen-press) !important;
-  --panel-separator-color: var(--lumen-line) !important;
-  --panel-item-hover-bgcolor: var(--lumen-hover) !important;
-  --panel-item-active-bgcolor: var(--lumen-press) !important;
-  --menu-background-color: #141826 !important;
-  --menu-color: var(--lumen-text) !important;
-  --menu-border-color: var(--lumen-line) !important;
-  --menuitem-hover-background-color: rgba(139, 123, 255, 0.16) !important;
+  --arrowpanel-dimmed: var(--djs-hover) !important;
+  --arrowpanel-dimmed-further: var(--djs-press) !important;
+  --panel-separator-color: var(--djs-line) !important;
+  --panel-item-hover-bgcolor: var(--djs-hover) !important;
+  --panel-item-active-bgcolor: var(--djs-press) !important;
+  --menu-background-color: var(--djs-pop) !important;
+  --menu-color: var(--djs-text) !important;
+  --menu-border-color: var(--djs-line) !important;
+  --menuitem-hover-background-color: rgb(from var(--djs-pill-hover) r g b / 0.35) !important;
   --menuitem-disabled-hover-background-color: transparent !important;
   --menu-disabled-color: #5C6380 !important;
-  --button-primary-bgcolor: var(--lumen-pill-strong) !important;
-  --button-primary-hover-bgcolor: #5A49A6 !important;
-  --button-primary-active-bgcolor: #6655B8 !important;
-  --button-primary-color: var(--lumen-text) !important;
-  --color-accent-primary: var(--lumen-accent-2) !important;
-  --color-accent-primary-hover: var(--lumen-accent) !important;
-  --focus-outline-color: var(--lumen-accent-2) !important;
-  --link-color: var(--lumen-accent) !important;
+  --button-primary-bgcolor: var(--djs-accent) !important;
+  --button-primary-hover-bgcolor: var(--djs-accent-hover) !important;
+  --button-primary-active-bgcolor: var(--djs-accent-press) !important;
+  --button-primary-color: var(--djs-on-accent) !important;
+  --color-accent-primary: var(--djs-accent-2) !important;
+  --color-accent-primary-hover: var(--djs-accent) !important;
+  --focus-outline-color: var(--djs-accent-2) !important;
+  --link-color: var(--djs-accent) !important;
 
   /* Barra lateral */
-  --sidebar-background-color: var(--lumen-frame) !important;
-  --sidebar-text-color: var(--lumen-text) !important;
-  --sidebar-border-color: var(--lumen-line) !important;
-  --sidebar-box-background: var(--lumen-frame) !important;
-  --sidebar-box-color: var(--lumen-text) !important;
-  --sidebar-box-border-color: var(--lumen-line) !important;
+  --sidebar-background-color: var(--djs-frame) !important;
+  --sidebar-text-color: var(--djs-text) !important;
+  --sidebar-border-color: var(--djs-line) !important;
+  --sidebar-box-background: var(--djs-frame) !important;
+  --sidebar-box-color: var(--djs-text) !important;
+  --sidebar-box-border-color: var(--djs-line) !important;
   --sidebar-launcher-button-size: 36px !important;
 
-  accent-color: var(--lumen-accent-2) !important;
-  background-color: var(--lumen-frame) !important;
-  color: var(--lumen-text) !important;
+  accent-color: var(--djs-accent-2) !important;
+  background-color: var(--djs-frame) !important;
+  color: var(--djs-text) !important;
 }
 
 /* ─────────────────────────── Caja de herramientas ─────────────────────── */
 #navigator-toolbox {
-  background: var(--lumen-frame) !important;
-  border-bottom: 1px solid var(--lumen-line-soft) !important;
+  background: var(--djs-frame) !important;
+  border-bottom: 1px solid var(--djs-line-soft) !important;
 }
 
 #navigator-toolbox,
 #titlebar,
 #TabsToolbar,
 #toolbar-menubar {
-  background-color: var(--lumen-frame) !important;
+  background-color: var(--djs-frame) !important;
   background-image: none !important;
-  color: var(--lumen-text) !important;
+  color: var(--djs-text) !important;
 }
 
 /* ─────────────────────────── Ocultar clutter de Firefox ───────────────── */
@@ -146,9 +151,9 @@
   display: none !important;
 }
 
-/* ─────────────────────────── Marca Lumen ──────────────────────────────── */
+/* ─────────────────────────── Marca DJS Browser ──────────────────────────────── */
 #TabsToolbar-customization-target::before {
-  content: "Lumen";
+  content: "DJS Browser";
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -156,12 +161,11 @@
   height: 28px;
   margin-inline: 14px 10px;
   padding-inline-start: 22px;
-  background: var(--lumen-star) left center / 15px 15px no-repeat;
-  color: var(--lumen-text);
+  background: var(--djs-llama) left center / 17px 17px no-repeat;
+  color: var(--djs-text);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.02em;
-  filter: drop-shadow(0 0 6px rgba(139, 123, 255, 0.35));
   pointer-events: none;
 }
 
@@ -178,7 +182,7 @@
 }
 
 .tabbrowser-tab {
-  color: var(--lumen-muted) !important;
+  color: var(--djs-muted) !important;
   padding-inline: 2px !important;
   min-height: 34px !important;
 }
@@ -195,7 +199,7 @@
 
 .tabbrowser-tab:not([selected], [multiselected]):hover .tab-background {
   background: rgba(255, 255, 255, 0.045) !important;
-  border-color: var(--lumen-line) !important;
+  border-color: var(--djs-line) !important;
 }
 
 .tabbrowser-tab:not([selected]):hover {
@@ -203,15 +207,15 @@
 }
 
 .tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) {
-  color: var(--lumen-text) !important;
+  color: var(--djs-text) !important;
 }
 
 .tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
-  background: rgba(76, 61, 143, 0.45) !important;
-  border: 1px solid rgba(167, 139, 250, 0.35) !important;
+  background: var(--djs-pill-strong) !important;
+  border: 1px solid rgb(from var(--djs-accent) r g b / 0.35) !important;
   box-shadow:
-    0 0 0 1px rgba(139, 123, 255, 0.06),
-    0 4px 16px -4px rgba(139, 123, 255, 0.35) !important;
+    0 0 0 1px rgb(from var(--djs-accent) r g b / 0.06),
+    0 4px 16px -4px rgb(from var(--djs-accent) r g b / 0.35) !important;
 }
 
 .tab-label {
@@ -235,7 +239,7 @@
 
 .tab-throbber,
 .tab-icon-pending {
-  fill: var(--lumen-accent-2) !important;
+  fill: var(--djs-accent-2) !important;
 }
 
 .tab-content[selected] .tab-icon-stack::after {
@@ -251,13 +255,13 @@
 #tabs-newtab-button > .toolbarbutton-icon,
 #new-tab-button > .toolbarbutton-icon {
   border-radius: 9px !important;
-  fill: var(--lumen-muted) !important;
+  fill: var(--djs-muted) !important;
 }
 
 #tabs-newtab-button:hover > .toolbarbutton-icon,
 #new-tab-button:hover > .toolbarbutton-icon {
-  background-color: rgba(139, 123, 255, 0.16) !important;
-  fill: var(--lumen-text) !important;
+  background-color: rgb(from var(--djs-pill-hover) r g b / 0.35) !important;
+  fill: var(--djs-text) !important;
 }
 
 /* Controles de ventana minimalistas */
@@ -287,8 +291,8 @@
 
 /* ─────────────────────────── Barra de navegación ──────────────────────── */
 #nav-bar {
-  background: var(--lumen-toolbar) !important;
-  border-top: 1px solid var(--lumen-line-soft) !important;
+  background: var(--djs-toolbar) !important;
+  border-top: 1px solid var(--djs-line-soft) !important;
   border-bottom: none !important;
   box-shadow: none !important;
   padding-block: 4px !important;
@@ -303,7 +307,7 @@
 
 #nav-bar .toolbarbutton-1:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack),
 #nav-bar .toolbarbutton-1:not([disabled]):hover > .toolbarbutton-text {
-  background-color: var(--lumen-hover) !important;
+  background-color: var(--djs-hover) !important;
 }
 
 #nav-bar .toolbarbutton-1[disabled] {
@@ -335,13 +339,13 @@
   --urlbar-background-border-radius: 18px !important;
   --urlbarview-border-radius: 16px !important;
   --urlbar-border-radius: 18px !important;
-  color: var(--lumen-text) !important;
+  color: var(--djs-text) !important;
   font-size: 13px !important;
 }
 
 #urlbar-background,
 #urlbar > .urlbar-background {
-  background-color: #181C2B !important;
+  background-color: var(--djs-field) !important;
   border: 1px solid rgba(255, 255, 255, 0.10) !important;
   box-shadow: none !important;
   transition: border-color 140ms ease, box-shadow 160ms ease;
@@ -353,31 +357,31 @@
 }
 
 #urlbar:not([focused]):hover > :is(#urlbar-background, .urlbar-background) {
-  background-color: var(--lumen-field-hover) !important;
+  background-color: var(--djs-field-hover) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 #urlbar[focused] > :is(#urlbar-background, .urlbar-background) {
-  border-color: #8B7BFF !important;
+  border-color: var(--djs-accent) !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.20) !important;
+  box-shadow: 0 0 0 3px rgb(from var(--djs-accent) r g b / 0.2) !important;
 }
 
 #urlbar:is([popover-open], [open]) > :is(#urlbar-background, .urlbar-background) {
-  background-color: #141826 !important;
+  background-color: var(--djs-pop) !important;
   box-shadow:
-    0 0 0 1px rgba(139, 123, 255, 0.45),
+    0 0 0 1px rgb(from var(--djs-accent) r g b / 0.45),
     0 18px 48px -12px rgba(0, 0, 0, 0.7) !important;
 }
 
 #urlbar :is(.urlbar-input, #urlbar-input)::placeholder {
-  color: var(--lumen-muted) !important;
+  color: var(--djs-muted) !important;
   opacity: 1 !important;
 }
 
 #urlbar ::selection {
-  background-color: rgba(139, 123, 255, 0.45) !important;
-  color: var(--lumen-text) !important;
+  background-color: rgb(from var(--djs-pill-hover) r g b / 0.99) !important;
+  color: var(--djs-text) !important;
 }
 
 /* Icono de búsqueda a la izquierda dentro de la píldora */
@@ -388,7 +392,7 @@
 }
 
 #urlbar-searchmode-switcher:hover {
-  background-color: var(--lumen-hover) !important;
+  background-color: var(--djs-hover) !important;
 }
 
 /* Escudo de protección y estrella */
@@ -399,7 +403,7 @@
 }
 
 #tracking-protection-icon {
-  fill: var(--lumen-accent) !important;
+  fill: var(--djs-accent) !important;
 }
 
 #star-button-box {
@@ -407,14 +411,14 @@
 }
 
 #star-button[starred] {
-  fill: var(--lumen-accent) !important;
+  fill: var(--djs-accent) !important;
 }
 
 /* Resultados de la barra de direcciones */
 .urlbarView-row[selected] > .urlbarView-row-inner,
 .urlbarView-row:is([selected], [aria-selected="true"]) {
   background-color: rgba(76, 61, 143, 0.55) !important;
-  color: var(--lumen-text) !important;
+  color: var(--djs-text) !important;
 }
 
 .urlbarView-row-inner {
@@ -423,30 +427,30 @@
 
 .urlbarView-url,
 .urlbarView-action {
-  color: var(--lumen-accent) !important;
+  color: var(--djs-accent) !important;
 }
 
 /* ─────────────────────────── Barra de marcadores ──────────────────────── */
 #PersonalToolbar {
-  background: var(--lumen-toolbar) !important;
-  border-top: 1px solid var(--lumen-line-soft) !important;
+  background: var(--djs-toolbar) !important;
+  border-top: 1px solid var(--djs-line-soft) !important;
   padding-block: 2px !important;
 }
 
 #PersonalToolbar toolbarbutton.bookmark-item {
   border-radius: 8px !important;
-  color: var(--lumen-muted) !important;
+  color: var(--djs-muted) !important;
 }
 
 #PersonalToolbar toolbarbutton.bookmark-item:hover {
-  background-color: var(--lumen-hover) !important;
-  color: var(--lumen-text) !important;
+  background-color: var(--djs-hover) !important;
+  color: var(--djs-text) !important;
 }
 
 /* ─────────────────────────── Riel lateral fino (52px) ─────────────────── */
 #sidebar-main {
-  background-color: var(--lumen-frame) !important;
-  border-inline-end: 1px solid var(--lumen-line) !important;
+  background-color: var(--djs-frame) !important;
+  border-inline-end: 1px solid var(--djs-line) !important;
   border-inline-start: none !important;
   min-width: 52px !important;
   box-shadow: none !important;
@@ -458,8 +462,8 @@
 }
 
 sidebar-main {
-  background-color: var(--lumen-frame) !important;
-  color: var(--lumen-text) !important;
+  background-color: var(--djs-frame) !important;
+  color: var(--djs-text) !important;
   --sidebar-launcher-button-padding-inline: 8px;
   --button-size-icon: 36px !important;
   --button-min-height: 36px !important;
@@ -469,33 +473,33 @@ sidebar-main {
   --button-background-color-ghost: transparent !important;
   --button-text-color-ghost: #AEB4C8 !important;
   --button-background-color-ghost-hover: rgba(255, 255, 255, 0.06) !important;
-  --button-text-color-ghost-hover: var(--lumen-text) !important;
-  --button-background-color-ghost-active: rgba(139, 123, 255, 0.22) !important;
-  --button-text-color-ghost-active: var(--lumen-text) !important;
-  --button-background-color-ghost-selected: #4C3D8F !important;
-  --button-border-color-ghost-selected: rgba(167, 139, 250, 0.55) !important;
+  --button-text-color-ghost-hover: var(--djs-text) !important;
+  --button-background-color-ghost-active: rgb(from var(--djs-pill-hover) r g b / 0.48) !important;
+  --button-text-color-ghost-active: var(--djs-text) !important;
+  --button-background-color-ghost-selected: var(--djs-pill-strong) !important;
+  --button-border-color-ghost-selected: rgb(from var(--djs-accent) r g b / 0.55) !important;
   --button-text-color-ghost-selected: #FFFFFF !important;
-  --button-background-color-selected: #4C3D8F !important;
-  --button-border-color-selected: rgba(167, 139, 250, 0.55) !important;
+  --button-background-color-selected: var(--djs-pill-strong) !important;
+  --button-border-color-selected: rgb(from var(--djs-accent) r g b / 0.55) !important;
   --button-text-color-selected: #FFFFFF !important;
   --button-background-color-hover: rgba(255, 255, 255, 0.06) !important;
-  --button-background-color-active: rgba(139, 123, 255, 0.22) !important;
+  --button-background-color-active: rgb(from var(--djs-pill-hover) r g b / 0.48) !important;
   --sidebar-divider-image: none;
 }
 
 sidebar-main::part(overflow-button) {
-  border-top: 1px solid var(--lumen-line);
+  border-top: 1px solid var(--djs-line);
 }
 
 #sidebar-box {
-  background-color: var(--lumen-toolbar) !important;
-  border-inline-end: 1px solid var(--lumen-line) !important;
-  color: var(--lumen-text) !important;
+  background-color: var(--djs-toolbar) !important;
+  border-inline-end: 1px solid var(--djs-line) !important;
+  color: var(--djs-text) !important;
 }
 
 #sidebar-box > #sidebar-header,
 .sidebar-panel {
-  background-color: var(--lumen-toolbar) !important;
+  background-color: var(--djs-toolbar) !important;
 }
 
 #sidebar-splitter,
@@ -507,21 +511,21 @@ sidebar-main::part(overflow-button) {
 
 #sidebar-splitter:hover,
 #sidebar-launcher-splitter:hover {
-  background-color: rgba(139, 123, 255, 0.4) !important;
+  background-color: rgb(from var(--djs-pill-hover) r g b / 0.88) !important;
 }
 
 /* Contenido: borde fino y esquina suave junto al riel */
 #tabbrowser-tabbox,
 #tabbrowser-tabpanels {
-  background-color: var(--lumen-frame) !important;
+  background-color: var(--djs-frame) !important;
 }
 
 /* ─────────────────────────── Menús contextuales y popups ──────────────── */
 menupopup,
 panel {
-  --panel-background: #141826 !important;
-  --panel-color: var(--lumen-text) !important;
-  --panel-border-color: var(--lumen-line) !important;
+  --panel-background: var(--djs-pop) !important;
+  --panel-color: var(--djs-text) !important;
+  --panel-border-color: var(--djs-line) !important;
   --panel-border-radius: 12px !important;
   --panel-padding: 5px !important;
   --panel-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65) !important;
@@ -531,30 +535,30 @@ menupopup menuitem,
 menupopup menu {
   border-radius: 8px !important;
   padding-block: 5px !important;
-  color: var(--lumen-text) !important;
+  color: var(--djs-text) !important;
 }
 
 menupopup :is(menuitem, menu):where([_moz-menuactive]:not([disabled="true"])) {
-  background-color: rgba(139, 123, 255, 0.16) !important;
+  background-color: rgb(from var(--djs-pill-hover) r g b / 0.35) !important;
   color: #FFFFFF !important;
 }
 
 menupopup menuseparator {
-  border-top-color: var(--lumen-line) !important;
+  border-top-color: var(--djs-line) !important;
   margin-inline: 8px !important;
 }
 
 .panel-subview-body toolbarbutton:hover,
 .subviewbutton:hover {
-  background-color: rgba(139, 123, 255, 0.14) !important;
+  background-color: rgb(from var(--djs-pill-hover) r g b / 0.31) !important;
 }
 
 #tabbrowser-tab-tooltip,
 tooltip {
   appearance: none !important;
-  background-color: #1A1E2E !important;
-  color: var(--lumen-text) !important;
-  border: 1px solid var(--lumen-line) !important;
+  background-color: var(--djs-field) !important;
+  color: var(--djs-text) !important;
+  border: 1px solid var(--djs-line) !important;
   border-radius: 8px !important;
   padding: 5px 9px !important;
 }
@@ -562,16 +566,16 @@ tooltip {
 /* ─────────────────────────── Barra de búsqueda en página ──────────────── */
 findbar,
 .findbar-container {
-  background-color: var(--lumen-toolbar) !important;
-  border-top: 1px solid var(--lumen-line) !important;
-  color: var(--lumen-text) !important;
+  background-color: var(--djs-toolbar) !important;
+  border-top: 1px solid var(--djs-line) !important;
+  color: var(--djs-text) !important;
 }
 
 findbar .findbar-textbox,
 findbar input[type="search"] {
   appearance: none !important;
-  background-color: var(--lumen-field) !important;
-  color: var(--lumen-text) !important;
+  background-color: var(--djs-field) !important;
+  color: var(--djs-text) !important;
   border: 1px solid rgba(255, 255, 255, 0.10) !important;
   border-radius: 999px !important;
   padding-inline: 12px !important;
@@ -580,8 +584,8 @@ findbar input[type="search"] {
 
 findbar .findbar-textbox:focus,
 findbar input[type="search"]:focus {
-  border-color: #8B7BFF !important;
-  box-shadow: 0 0 0 3px rgba(139, 123, 255, 0.2) !important;
+  border-color: var(--djs-accent) !important;
+  box-shadow: 0 0 0 3px rgb(from var(--djs-accent) r g b / 0.2) !important;
 }
 
 findbar .findbar-textbox[status="notfound"] {
@@ -591,7 +595,7 @@ findbar .findbar-textbox[status="notfound"] {
 findbar checkbox,
 findbar description,
 findbar label {
-  color: var(--lumen-muted) !important;
+  color: var(--djs-muted) !important;
 }
 
 findbar toolbarbutton {
@@ -601,8 +605,8 @@ findbar toolbarbutton {
 /* ─────────────────────────── Notificaciones ───────────────────────────── */
 notification-message,
 .notificationbox-stack notification-message {
-  --message-bar-background-color: #1A1E2E !important;
-  --message-bar-text-color: var(--lumen-text) !important;
+  --message-bar-background-color: var(--djs-field) !important;
+  --message-bar-text-color: var(--djs-text) !important;
   border-radius: 10px !important;
 }
 
@@ -610,6 +614,16 @@ notification-message,
 :root,
 scrollbox,
 arrowscrollbox {
-  scrollbar-color: rgba(167, 139, 250, 0.28) transparent;
+  scrollbar-color: rgb(from var(--djs-accent) r g b / 0.28) transparent;
   scrollbar-width: thin;
 }
+
+/* ─────────── Ventana privada: la máscara de Gecko, sin su morado ─────────── */
+.tab-icon-image[src*="privatebrowsing/favicon.svg"],
+.private-browsing-indicator-icon,
+.private-browsing-indicator-button > .toolbarbutton-icon {
+  filter: grayscale(1) brightness(0.9) !important;
+}
+
+/* ─────────── Botón de perfiles ─────────── */
+#djs-perfiles-button > .toolbarbutton-icon { width: 20px !important; height: 20px !important; padding: 0 !important; border-radius: 50% !important; }

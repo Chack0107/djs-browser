@@ -3,3 +3,4 @@ dist/
 *.log
 screenshot*.png
 PROMPT_CLAUDE_CODE.md
+.motor-original/
