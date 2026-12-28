@@ -50,7 +50,7 @@ rm firefox-$V.tar.xz
 python3 scripts/marca.py
 ```
 
-Sigue solo si la suma de verificación dice que coincide. El repositorio es privado: para clonarlo hace falta una cuenta con acceso.
+Sigue solo si la suma de verificación dice que coincide.
 
 ### 2. Instalar para tu usuario (sin root)
 

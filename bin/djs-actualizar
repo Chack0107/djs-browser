@@ -21,7 +21,7 @@ exec 9>"$CONFIG_DIR/actualizar.lock"
 flock -n 9 || exit 1
 
 export GIT_TERMINAL_PROMPT=0
-# El repositorio es privado: si está gh, presta sus credenciales a git.
+# El repositorio es público; si está gh, presta sus credenciales a git (sirve para copias privadas).
 GH="$(command -v gh || true)"
 [ -n "$GH" ] || { [ -x "$HOME/.local/bin/gh" ] && GH="$HOME/.local/bin/gh"; }
 git_src() {
