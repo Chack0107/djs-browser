@@ -81,7 +81,7 @@ sync_file() {
   cp "$src" "$dst.djs-tmp" && mv -f "$dst.djs-tmp" "$dst"
 }
 
-# Instala policies/autoconfig en el runtime si faltan y es escribible.
+# Instala o actualiza policies/autoconfig en el runtime si cambiaron y es escribible.
 install_runtime_config() {
   [ -d "$GECKO_DIR" ] || return 0
   local pairs=(
@@ -93,10 +93,9 @@ install_runtime_config() {
   for p in "${pairs[@]}"; do
     src="$DJS_ROOT/${p%%:*}"; dst="$GECKO_DIR/${p#*:}"
     [ -f "$src" ] || continue
-    [ -f "$dst" ] && continue
     mkdir -p "$(dirname "$dst")" 2>/dev/null || continue
     [ -w "$(dirname "$dst")" ] || continue
-    cp "$src" "$dst" 2>/dev/null || true
+    sync_file "$src" "$dst" 2>/dev/null || true
   done
 }
 

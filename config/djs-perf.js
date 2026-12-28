@@ -59,7 +59,7 @@ user_pref("browser.ping-centre.telemetry", false);
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
 user_pref("breakpad.reportURL", "");
 user_pref("browser.tabs.crashReporting.sendReport", false);
-user_pref("accessibility.force_disabled", 1);
+// La accesibilidad no va aquí: la maneja config/djs.cfg según el interruptor de Personalizar.
 user_pref("network.http.speculative-parallel-limit", 0);
 user_pref("network.prefetch-next", false);
 user_pref("network.dns.disablePrefetch", true);

@@ -56,7 +56,6 @@ browser.ping-centre.telemetry|false
 browser.urlbar.suggest.quicksuggest.sponsored|false
 breakpad.reportURL|""
 browser.tabs.crashReporting.sendReport|false
-accessibility.force_disabled|1
 network.http.speculative-parallel-limit|0
 network.prefetch-next|false
 network.dns.disablePrefetch|true
@@ -150,6 +149,14 @@ fi
 
 # ───────────────────── 3. Config instalada en runtime ─────────────────────
 section "3. AutoConfig y políticas instaladas en runtime/gecko"
+# El lanzador es quien las copia: se ejecuta antes de revisarlas, así la primera corrida no falla.
+seed_runtime() { HOME="$TMP/pre" bin/djs-browser --seed-only --profile "$TMP/pre/perfil" >/dev/null 2>&1; }
+if [ -d runtime/gecko ]; then
+  echo "// copia vieja" > runtime/gecko/djs.cfg
+  seed_runtime
+  check "el lanzador actualiza un djs.cfg desactualizado" cmp -s config/djs.cfg runtime/gecko/djs.cfg
+fi
+seed_runtime
 check "config/autoconfig.js carga djs.cfg" grep -q 'pref("general.config.filename", "djs.cfg");' config/autoconfig.js
 check "config/autoconfig.js desactiva obscure_value" grep -q 'pref("general.config.obscure_value", 0);' config/autoconfig.js
 check "la primera línea de djs.cfg es un comentario" bash -c 'head -n1 config/djs.cfg | grep -q "^//"'

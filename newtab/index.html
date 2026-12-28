@@ -611,6 +611,7 @@
   .panel .scroll { flex: 1; overflow-y: auto; scrollbar-width: thin; padding: 0 20px 24px; }
   .panel h3 { margin: 22px 0 8px; font-size: 14px; font-weight: 700; } .panel h3:first-child { margin-top: 4px; }
   .opt { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; border-bottom: 1px solid rgb(from var(--papel) r g b / 0.07); background: none; font-size: 15px; text-align: left; }
+  .opt[hidden] { display: none; }
   .opt > span:first-child { flex: 1; }
   .opt .switch { flex: none; }
   .opt[aria-checked="true"] .switch { background: var(--lampara); border-color: var(--lampara); }
@@ -870,6 +871,7 @@
     <footer>
       <p class="fine">Lados: estirar. Esquinas: agrandar. Círculo: girar. Ctrl + lado: inclinar. Doble clic: forma normal.</p>
       <button type="button" class="opt o-guides" role="switch"><span>Guías al mover</span><span class="switch"></span></button>
+      <button type="button" class="opt" id="o-a11y" role="switch" aria-checked="false" hidden><span>Accesibilidad (lectores de pantalla)</span><span class="switch"></span></button>
       <div class="duo"><button type="button" class="btn" id="o-move">Mover widgets</button><button type="button" class="btn" id="o-empty">Vaciar</button></div>
       <div class="duo"><button type="button" class="quiet o-undo" id="o-undo" hidden>Deshacer</button><button type="button" class="quiet" id="o-reset">Diseño original</button></div>
     </footer>
@@ -1054,6 +1056,16 @@
     $("p-total-l").textContent = ev.detail.total === 1 ? "Rastreador bloqueado" : "Rastreadores bloqueados";
     $("p-semana").textContent = n(ev.detail.semana);
     $("p-semana-l").textContent = "En los últimos 7 días";
+    // Solo el escritorio manda este dato: en Android el interruptor sigue oculto.
+    if (typeof ev.detail.accesibilidad === "boolean") {
+      $("o-a11y").hidden = false;
+      $("o-a11y").setAttribute("aria-checked", String(ev.detail.accesibilidad));
+    }
+  });
+  $("o-a11y").addEventListener("click", () => {
+    const on = $("o-a11y").getAttribute("aria-checked") !== "true";
+    $("o-a11y").setAttribute("aria-checked", String(on));
+    dispatchEvent(new CustomEvent("DJSInicio:Accesibilidad", { detail: on }));
   });
   const askData = () => dispatchEvent(new CustomEvent("DJSInicio:Pedir"));
   askData();

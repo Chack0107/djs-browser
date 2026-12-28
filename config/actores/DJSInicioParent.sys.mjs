@@ -11,7 +11,7 @@ export class DJSInicioParent extends JSWindowActorParent {
         db.sumAllEvents(),
         db.getEventsByDateRange(now - 6 * 86400000, now),
       ]);
-      return { total: Number(total) || 0, semana: days.reduce((n, d) => n + d.getResultByName("count"), 0) };
+      return { total: Number(total) || 0, semana: days.reduce((n, d) => n + d.getResultByName("count"), 0), accesibilidad: Services.prefs.getBoolPref("djs.accesibilidad", false) };
     }
 
     if (name === "Paleta") {
@@ -22,6 +22,11 @@ export class DJSInicioParent extends JSWindowActorParent {
       const text = ok.length ? JSON.stringify(Object.fromEntries(ok)) : "";
       Services.prefs.setBoolPref("djs.paleta.soloInicio", p?.solo === true);
       if (Services.prefs.getStringPref("djs.paleta", "") !== text) { Services.prefs.setStringPref("djs.paleta", text); }
+      return null;
+    }
+
+    if (name === "Accesibilidad") {
+      Services.prefs.setBoolPref("djs.accesibilidad", data.valor === true);
       return null;
     }
 

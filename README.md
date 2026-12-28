@@ -188,6 +188,8 @@ se copia como `user.js` en el perfil. Lo más relevante:
 - **Restauración bajo demanda:** al reabrir la sesión solo se carga la pestaña
   visible.
 - **Sin precarga especulativa:** sin prefetch de DNS ni de enlaces.
+- **Accesibilidad apagada por defecto:** para usar lectores de pantalla u otras herramientas, se enciende en
+  **Personalizar → Accesibilidad** y se reinicia el navegador.
 - **Sin procesos de reserva:** Gecko no prearranca procesos de contenido.
 - **Aceleración por hardware:** WebRender y decodificación de vídeo por VA-API.
 - **Cero telemetría:** telemetría, estudios, Pocket, informes de fallos y

@@ -13,6 +13,8 @@ export class DJSInicioChild extends JSWindowActorChild {
       }
     } else if (event.type === "DJSInicio:Paleta") {
       this.sendAsyncMessage("Paleta", { paleta: String(event.detail).slice(0, 2000) });
+    } else if (event.type === "DJSInicio:Accesibilidad") {
+      this.sendAsyncMessage("Accesibilidad", { valor: event.detail === true });
     } else if (event.type === "DJSInicio:Abrir") {
       let urls;
       try { urls = JSON.parse(String(event.detail)); } catch (e) { return; }
