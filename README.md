@@ -18,9 +18,40 @@ Widevine listo para Netflix, Spotify Web, Disney+ y Prime Video.
 
 ![DJS Browser — Navegación web](docs/screenshots/browsing.png)
 
+## Contenido
+
+- [Instalación](#instalación)
+- [La página de inicio](#la-página-de-inicio)
+- [Uso del lanzador y perfiles](#uso-del-lanzador-y-perfiles)
+- [Versión para Android](#versión-para-android)
+- [Atajos de teclado](#atajos-de-teclado)
+- [RAM y CPU](#optimización-de-ram-y-cpu)
+- [Privacidad](#privacidad-y-bloqueo-de-anuncios)
+- [Desarrollo](#desarrollo)
+
 ## Instalación
 
-### Desde el repositorio o el tarball (usuario actual, sin root)
+Requisitos: Linux x86_64, `git`, `curl`, `tar`, `xz`, `python3` y las bibliotecas de GTK 3.
+
+### 1. Descargar el código y el motor
+
+El motor Gecko no está en el repositorio. Hay que descargarlo de Mozilla y ponerlo en `runtime/gecko/`:
+
+```bash
+git clone https://github.com/Chack0107/djs-browser.git
+cd djs-browser
+V=162.0.2
+curl -fLO https://archive.mozilla.org/pub/firefox/releases/$V/linux-x86_64/es-MX/firefox-$V.tar.xz
+curl -fsSL https://archive.mozilla.org/pub/firefox/releases/$V/SHA256SUMS \
+  | grep " linux-x86_64/es-MX/firefox-$V.tar.xz$" | sed 's|linux-x86_64/es-MX/||' | sha256sum -c -
+mkdir -p runtime && tar -xJf firefox-$V.tar.xz -C runtime && mv runtime/firefox runtime/gecko
+rm firefox-$V.tar.xz
+python3 scripts/marca.py
+```
+
+Sigue solo si la suma de verificación dice que coincide. El repositorio es privado: para clonarlo hace falta una cuenta con acceso.
+
+### 2. Instalar para tu usuario (sin root)
 
 ```bash
 ./install.sh
@@ -35,7 +66,7 @@ Instala en:
 | `~/.local/share/icons/hicolor/scalable/apps/djs-browser.svg` | Icono |
 | `~/.local/share/applications/djs-browser.desktop` | Entrada del menú de aplicaciones |
 
-Para desinstalar: `./install.sh --uninstall` (tu perfil se conserva).
+Para desinstalar: `./install.sh --uninstall` (tus perfiles se conservan).
 
 Para hacer de DJS Browser el navegador predeterminado:
 
@@ -43,19 +74,16 @@ Para hacer de DJS Browser el navegador predeterminado:
 xdg-settings set default-web-browser djs-browser.desktop
 ```
 
-### Paquete .rpm (Fedora)
+### Paquetes para otras distribuciones
 
-```sh
-sudo dnf install ./dist/djs-browser-0.2.0-1.x86_64.rpm
-```
-
-### Paquete .deb (Debian / Ubuntu)
+Con el motor ya puesto, `bash scripts/package.sh` genera los paquetes en `dist/` (el de `.deb` necesita `dpkg-deb` y el de `.rpm`, `rpmbuild`):
 
 ```bash
-sudo apt install ./dist/djs-browser_0.2.0_amd64.deb
+sudo dnf install ./dist/djs-browser-0.2.0-1.x86_64.rpm   # Fedora
+sudo apt install ./dist/djs-browser_0.2.0_amd64.deb      # Debian / Ubuntu
 ```
 
-Instala en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
+Instalan en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
 
 ### Sin instalar
 
@@ -63,7 +91,27 @@ Instala en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
 bin/djs-browser
 ```
 
-## Uso del lanzador
+## La página de inicio
+
+Todo se configura con el botón **Personalizar** y se guarda solo en el perfil.
+
+| Widget | Qué hace | Al empezar |
+|---|---|---|
+| Logo, frase y reloj | La frase se puede cambiar | Visibles |
+| Buscador | DuckDuckGo, Google, Brave o Kagi; también abre direcciones | Visible |
+| Preguntar a la IA | Resumir, traducir, explicar o generar código con Claude, ChatGPT o Perplexity | Visible |
+| Accesos directos | En fila, en órbita o sueltos | Visible |
+| Protección | Resumen del bloqueo y del ahorro de memoria | Visible |
+| Fondo | Cambia entre fondos | Visible |
+| Flujos | Abren varias páginas de un clic | Oculto |
+| Notas | Un bloc rápido | Oculto |
+| Clima | Ciudad que elijas, con datos de Open-Meteo | Oculto |
+
+- **Modo edición:** los widgets se mueven libremente. Lados para estirar, esquinas para agrandar, círculo para girar, `Ctrl` + lado para inclinar y doble clic para volver a la forma normal. Hay guías, deshacer y «Diseño original».
+- **Fondos:** «Noche DJS», «Planeta», «Mar de nubes», «Volcán» y «Noche estrellada», más tus fotos, GIF o videos. La animación se puede apagar.
+- **Colores:** paleta DJS, automática (sale del fondo) o propia, aplicada a todo el navegador o solo al inicio.
+
+## Uso del lanzador y perfiles
 
 ```
 djs-browser [--perfil <id> | --profile <dir>] [--seed-only] [opciones de Gecko] [URL...]
@@ -72,9 +120,11 @@ djs-browser [--perfil <id> | --profile <dir>] [--seed-only] [opciones de Gecko] 
 - **Perfil:** por defecto `~/.config/djs-browser/profile`. Se puede cambiar
   con `--profile <dir>` o la variable `DJS_PROFILE_DIR`.
 - **Varios perfiles:** el botón redondo de la barra abre el selector (`newtab/perfiles.html`) para
-  crear, abrir, editar y eliminar perfiles; ahí mismo se puede pedir que salga al abrir. Cada uno vive en `~/.config/djs-browser/perfiles/<id>` con
-  sus propias sesiones, historial, marcadores y contraseñas, y se abre también con
-  `djs-browser --perfil <id>`. El de siempre es `principal`.
+  crear, abrir, editar y eliminar perfiles, cada uno con nombre, descripción, color, ícono o foto.
+  Ahí mismo se puede pedir que el selector salga al abrir. Cada perfil vive en
+  `~/.config/djs-browser/perfiles/<id>` con sus propias sesiones, historial, marcadores y
+  contraseñas, y también se abre con `djs-browser --perfil <id>`. El de siempre es `principal`.
+- El perfil principal y el que estás usando no se pueden eliminar desde el selector, ni tampoco uno abierto.
 - En cada arranque el lanzador actualiza **solo** `chrome/userChrome.css`,
   `chrome/userContent.css` y `user.js` del perfil. Nunca toca tus datos
   (`places.sqlite`, `cookies.sqlite`, `logins.json`, etc.).
@@ -85,6 +135,9 @@ djs-browser [--perfil <id> | --profile <dir>] [--seed-only] [opciones de Gecko] 
 ## Versión para Android
 
 Está en `android/`: Java y vistas nativas sobre GeckoView 162, el mismo motor que en escritorio. Android 8 o superior.
+
+Incluye pestañas normales y privadas, historial, favoritos, descargas, búsqueda en la página,
+borrado de datos, protección estricta contra rastreo y uBlock Origin (se instala la primera vez que hay red).
 
 La página de inicio es la misma del escritorio: al compilar, la tarea `armarInicio` empaqueta `newtab/` como extensión interna y le suma `movil.css` y `movil.js` (`android/app/src/main/inicio/`). Un cambio en `newtab/index.html` llega a los dos; lo propio del teléfono va tras `PHONE`.
 
@@ -99,15 +152,16 @@ La firma se lee de `~/.config/djs-browser-android/firma.properties` (fuera de gi
 
 ## Atajos de teclado
 
-En la página de nueva pestaña:
+En la página de inicio:
 
 | Atajo | Acción |
 |---|---|
 | `Ctrl + K` o `/` | Enfocar el buscador |
 | `Enter` | Buscar, o abrir directamente si escribiste una URL |
+| `Esc` | Borrar el buscador, o salir de Personalizar |
 
-El motor de búsqueda (DuckDuckGo, Google, Brave o Kagi), los accesos directos,
-el fondo de pantalla y el interruptor de protección se guardan localmente.
+En modo edición, con un widget seleccionado: flechas para moverlo (con `Shift`, de 10 en 10),
+`+` y `-` para el tamaño, `R` para girar (`Shift+R` al revés) y `Supr` para quitarlo.
 
 Los atajos habituales de Gecko siguen funcionando: `Ctrl+T` nueva pestaña,
 `Ctrl+W` cerrar pestaña, `Ctrl+L` barra de direcciones, `Ctrl+Shift+T`
@@ -134,6 +188,7 @@ se copia como `user.js` en el perfil. Lo más relevante:
 - **Restauración bajo demanda:** al reabrir la sesión solo se carga la pestaña
   visible.
 - **Sin precarga especulativa:** sin prefetch de DNS ni de enlaces.
+- **Sin procesos de reserva:** Gecko no prearranca procesos de contenido.
 - **Aceleración por hardware:** WebRender y decodificación de vídeo por VA-API.
 - **Cero telemetría:** telemetría, estudios, Pocket, informes de fallos y
   contenido patrocinado desactivados, también mediante
@@ -158,12 +213,22 @@ configuración.
 - **uBlock Origin** se instala automáticamente desde addons.mozilla.org en el
   primer arranque (política `ExtensionSettings`).
 
+### Qué sale de tu equipo
+
+- **Clima:** si lo activas, Open-Meteo recibe la ciudad y sus coordenadas.
+- **Preguntar a la IA:** el texto del buscador se envía al servicio elegido.
+- **Extensiones y Widevine:** se descargan de Mozilla y de Google.
+- **Búsquedas:** van al motor que elijas.
+
 ## Estructura
 
 ```
 bin/djs-browser        Lanzador
 chrome/                  userChrome.css y userContent.css (interfaz DJS Browser)
 config/                  Preferencias, políticas y AutoConfig
+config/actores/          Puente entre la página de inicio, los perfiles y el motor
+android/                 App para Android (GeckoView)
+docs/screenshots/        Capturas de este README
 newtab/                  Página de nueva pestaña y fondos incluidos
 assets/                  Icono y entrada .desktop
 install.sh               Instalador para el usuario
@@ -173,6 +238,8 @@ runtime/gecko/           Runtime Gecko (no versionado)
 ```
 
 ## Desarrollo
+
+Las pruebas necesitan el motor en `runtime/gecko/`.
 
 ```bash
 bash tests/verify.sh       # verificación completa
@@ -184,3 +251,7 @@ Gecko 162 extraído. Después de ponerlo, `python3 scripts/marca.py` le aplica e
 nombre, los logos y los textos de DJS (repítelo al actualizar el motor). El lanzador, `install.sh` y `scripts/package.sh` copian
 `config/policies.json`, `config/autoconfig.js` y `config/djs.cfg` dentro del
 runtime.
+
+## Licencia
+
+El código propio está bajo licencia MIT ([LICENSE](LICENSE)). El motor Gecko es de Mozilla y conserva sus licencias (MPL 2.0).
