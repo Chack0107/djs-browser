@@ -154,7 +154,7 @@ final class Avisos implements GeckoSession.PromptDelegate {
         boolean[] yo = {false};
         Runnable pinta = () -> {
             yo[0] = true;
-            muestra.setBackground(Ui.caja(a, Color.HSVToColor(c), 8, Ui.LINEA));
+            muestra.setBackground(Ui.caja(a, Color.HSVToColor(c), 6, Ui.LINEA));
             if (!cod.hasFocus()) cod.setText(String.format(Locale.ROOT, "#%06X", Color.HSVToColor(c) & 0xFFFFFF));
             for (int i = 0; i < 3; i++) bs[i].setProgress(Math.round(c[i] * (i == 0 ? 1 : 100)));
             int[] tonos = {0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000};

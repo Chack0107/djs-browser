@@ -17,11 +17,11 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Colores, letras y piezas del manual de identidad DJS. */
+/** Colores, letras y piezas del manual de identidad DJS, parte de Tools. */
 final class Ui {
-    static final int NOCHE = 0xFF080A14, OBSIDIANA = 0xFF1A1E2E, LAMPARA = 0xFFFFC93D, SOBRE_LAMPARA = 0xFF2B1C05,
-        PAPEL = 0xFFF4F9FC, INDIGO = 0xFF282C68, GRIS = 0xFFB4BCD0, LINEA = 0x1FF4F9FC;
-    private static Typeface texto, fuerte, titulo;
+    static final int NOCHE = 0xFF0B0D15, OBSIDIANA = 0xFF11141F, LAMPARA = 0xFFFFC93D, SOBRE_LAMPARA = 0xFF2B1C05,
+        PAPEL = 0xFFF4F9FC, ACTIVO = 0xFF20253A, GRIS = 0xFFB4BCD0, LINEA = 0xFF2A3046;
+    private static Typeface texto, fuerte;
 
     private Ui() {}
 
@@ -34,10 +34,6 @@ final class Ui {
     static Typeface fuerte(Context c) {
         if (fuerte == null) fuerte = letra(c, "hanken.ttf", "'wght' 700");
         return fuerte;
-    }
-    static Typeface titulo(Context c) {
-        if (titulo == null) titulo = letra(c, "anybody.ttf", "'wght' 800, 'wdth' 118");
-        return titulo;
     }
     private static Typeface letra(Context c, String archivo, String ejes) {
         Typeface t = new Typeface.Builder(c.getAssets(), archivo).setFontVariationSettings(ejes).build();
@@ -79,7 +75,7 @@ final class Ui {
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(c, 44));
         b.setPadding(dp(c, 18), 0, dp(c, 18), 0);
-        b.setBackground(tocable(c, principal ? LAMPARA : INDIGO, 6, 0));
+        b.setBackground(tocable(c, principal ? LAMPARA : ACTIVO, 6, 0));
         b.setOnClickListener(al);
         return b;
     }
@@ -135,7 +131,7 @@ final class Ui {
             LinearLayout f = pila(c, false);
             f.setMinimumHeight(dp(c, 50));
             f.setPadding(dp(c, 14), 0, dp(c, 14), 0);
-            f.setBackground(tocable(c, Color.TRANSPARENT, 8, 0));
+            f.setBackground(tocable(c, Color.TRANSPARENT, 6, 0));
             if (icono != 0) {
                 ImageView i = new ImageView(c);
                 i.setImageResource(icono);

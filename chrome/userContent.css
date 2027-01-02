@@ -28,9 +28,9 @@
   url-prefix("about:license"), url-prefix("about:rights") {
   :root {
     color-scheme: dark !important;
-    --djs-bg: #080A14;
-    --djs-surface: #0D101D;
-    --djs-field: #1A1E2E;
+    --djs-bg: #0B0D15;
+    --djs-surface: #11141F;
+    --djs-field: #20253A;
     --djs-line: rgba(255, 255, 255, 0.07);
     --djs-text: #F4F9FC;
     --djs-muted: #8E96B0;
@@ -56,11 +56,11 @@
     --button-background-color-primary-hover: #FFDA77 !important;
     --button-background-color-primary-active: #E9B127 !important;
     --button-text-color-primary: #2B1C05 !important;
-    --button-border-radius: 9px !important;
+    --button-border-radius: 6px !important;
     --focus-outline-color: var(--djs-accent-2) !important;
     --link-color: var(--djs-accent) !important;
     --link-color-hover: #FFDA77 !important;
-    --card-border-radius: 14px;
+    --card-border-radius: 6px;
 
     /* Tokens heredados in-content */
     --in-content-page-background: var(--djs-bg) !important;
@@ -68,12 +68,12 @@
     --in-content-text-color: var(--djs-text) !important;
     --in-content-deemphasized-text: var(--djs-muted) !important;
     --in-content-box-background: var(--djs-surface) !important;
-    --in-content-box-background-odd: #141826 !important;
+    --in-content-box-background-odd: #11141F !important;
     --in-content-box-border-color: var(--djs-line) !important;
     --in-content-box-info-background: var(--djs-field) !important;
     --in-content-border-color: var(--djs-line) !important;
     --in-content-item-hover: rgba(58, 63, 133, 0.26) !important;
-    --in-content-item-selected: #282C68 !important;
+    --in-content-item-selected: #20253A !important;
     --in-content-item-selected-text: #FFFFFF !important;
     --in-content-primary-button-background: #FFC93D !important;
     --in-content-primary-button-background-hover: #FFDA77 !important;
@@ -87,7 +87,7 @@
     --in-content-accent-color: var(--djs-accent-2) !important;
     --in-content-focus-outline-color: var(--djs-accent-2) !important;
     --in-content-table-background: var(--djs-surface) !important;
-    --in-content-table-header-background: #282C68 !important;
+    --in-content-table-header-background: #20253A !important;
     --in-content-table-header-color: #FFFFFF !important;
 
     accent-color: var(--djs-accent-2) !important;
@@ -111,7 +111,7 @@
     background-color: var(--djs-field) !important;
     color: var(--djs-text) !important;
     border-color: rgba(255, 255, 255, 0.10) !important;
-    border-radius: 9px !important;
+    border-radius: 6px !important;
   }
 
   input:focus-visible,
@@ -125,12 +125,12 @@
   .category,
   .category[selected],
   #categories > .category {
-    border-radius: 10px !important;
+    border-radius: 6px !important;
   }
 
   #categories > .category[selected],
   .category[selected] {
-    background-color: #282C68 !important;
+    background-color: #20253A !important;
     color: #FFFFFF !important;
   }
 
@@ -140,7 +140,7 @@
   .info-box-container {
     background-color: var(--djs-surface) !important;
     border: 1px solid var(--djs-line) !important;
-    border-radius: 14px !important;
+    border-radius: 6px !important;
     box-shadow: none !important;
   }
 
@@ -151,10 +151,10 @@
 
   dialog,
   .dialogBox {
-    background-color: #141826 !important;
+    background-color: #11141F !important;
     color: var(--djs-text) !important;
     border: 1px solid var(--djs-line) !important;
-    border-radius: 14px !important;
+    border-radius: 6px !important;
   }
 }
 
@@ -173,7 +173,7 @@
 @-moz-document url-prefix("about:reader") {
   :root,
   body.dark {
-    --main-background: #080A14 !important;
+    --main-background: #0B0D15 !important;
     --main-foreground: #F4F9FC !important;
     --link-foreground: #FFC93D !important;
     --link-visited-foreground: #FFDA77 !important;
@@ -189,8 +189,8 @@
 
 @-moz-document url-prefix("about:privatebrowsing") {
   html.private {
-    --background-color-canvas: #080A14 !important;
-    background: #080A14 !important;
+    --background-color-canvas: #0B0D15 !important;
+    background: #0B0D15 !important;
   }
   html.private body {
     box-sizing: border-box !important;
@@ -203,14 +203,7 @@
     justify-content: center !important;
     font-family: "DJS Texto", system-ui, sans-serif !important;
     color: #F4F9FC !important;
-    background:
-      radial-gradient(ellipse 60% 46% at 50% 30%, rgba(58, 63, 133, 0.26), transparent 70%),
-      radial-gradient(1.5px 1.5px at 12% 18%, rgba(244, 249, 252, .5), transparent 100%),
-      radial-gradient(1px 1px at 34% 9%, rgba(244, 249, 252, .4), transparent 100%),
-      radial-gradient(1.5px 1.5px at 68% 14%, rgba(244, 249, 252, .45), transparent 100%),
-      radial-gradient(1px 1px at 81% 46%, rgba(244, 249, 252, .3), transparent 100%),
-      radial-gradient(1px 1px at 7% 82%, rgba(244, 249, 252, .3), transparent 100%),
-      linear-gradient(180deg, #080A14 0%, #0A0D1A 100%) !important;
+    background: #0B0D15 !important;
   }
 
   /* Promociones de Mozilla */
@@ -287,8 +280,8 @@
     height: 58px !important;
     min-height: 0 !important;
     border: 1px solid rgba(244, 249, 252, 0.12) !important;
-    border-radius: 10px !important;
-    background-color: #1A1E2E !important;
+    border-radius: 6px !important;
+    background-color: #20253A !important;
     box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.8) !important;
     color: #F4F9FC !important;
     font-family: "DJS Texto", system-ui, sans-serif !important;
@@ -307,7 +300,7 @@
     margin: 28px 0 0 !important;
     padding: 16px 20px !important;
     border: 1px solid rgba(244, 249, 252, 0.10) !important;
-    border-radius: 10px !important;
+    border-radius: 6px !important;
     background: rgba(26, 30, 46, 0.55) !important;
   }
   html.private .info { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
@@ -342,12 +335,12 @@
     font-family: "DJS Interfaz", system-ui, sans-serif !important;
     --button-border-radius: 6px !important;
     --border-radius-circle: 6px !important;
-    --card-border-radius: 10px !important;
+    --card-border-radius: 6px !important;
   }
   /* Índigo solo en los botones de verdad; las filas de lista quedan discretas */
   moz-button {
-    --button-background-color: #282C68 !important;
-    --button-background-color-hover: #3A3F85 !important;
+    --button-background-color: #20253A !important;
+    --button-background-color-hover: #2A3046 !important;
     --button-background-color-active: #222558 !important;
     --button-border-color: transparent !important;
   }
@@ -364,13 +357,13 @@
     box-sizing: border-box !important;
     width: 272px !important;
     padding: 0 14px 0 18px !important;
-    background: #0D101D !important;
+    background: #11141F !important;
   }
   moz-page-nav-button {
     --page-nav-button-background-color: transparent !important;
     --page-nav-button-background-color-hover: rgba(244, 249, 252, 0.05) !important;
     --page-nav-button-background-color-active: rgba(244, 249, 252, 0.09) !important;
-    --page-nav-button-background-color-selected: #1A1E2E !important;
+    --page-nav-button-background-color-selected: #20253A !important;
     --page-nav-button-text-color: #B4BCD0 !important;
     --page-nav-button-text-color-hover: #F4F9FC !important;
     --page-nav-button-text-color-selected: #F4F9FC !important;

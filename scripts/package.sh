@@ -8,7 +8,7 @@
 set -euo pipefail
 
 ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${DJS_VERSION:-0.2.0}"
+VERSION="${DJS_VERSION:-0.2.1}"
 WANT=" ${*:-tar deb rpm} "
 DIST="$ROOT/dist"
 NAME="djs-browser-$VERSION-linux-x86_64"
@@ -86,7 +86,7 @@ Recommends: ffmpeg | libavcodec-extra
 Provides: www-browser
 Description: DJS Browser — navegador web ultraligero para Linux (Gecko)
  Navegador independiente basado en un runtime Gecko empaquetado, con interfaz
- oscura de cristal esmerilado, ajustes agresivos de RAM/CPU, bloqueo estricto
+ oscura, lisa y de líneas finas, ajustes agresivos de RAM/CPU, bloqueo estricto
  de rastreadores y DRM Widevine listo para usar.
 EOF
 

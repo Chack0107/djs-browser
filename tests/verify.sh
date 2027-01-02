@@ -186,7 +186,7 @@ done
 check "newtab/index.html sin dependencias de red externas (src/href http)" \
   bash -c '! grep -Eiq "(src|href)=\"https?://|@import +url\\(\"?https?:|url\\(\"?https?://" newtab/index.html'
 check "newtab/perfiles.html sin red (CSP default-src none)" grep -q "default-src .none." newtab/perfiles.html
-check "userChrome.css usa la paleta DJS (#080A14 / #FFC93D)" bash -c 'grep -qi "#080A14" chrome/userChrome.css && grep -qi "#FFC93D" chrome/userChrome.css'
+check "userChrome.css usa la paleta DJS (#0B0D15 / #FFC93D)" bash -c 'grep -qi "#0B0D15" chrome/userChrome.css && grep -qi "#FFC93D" chrome/userChrome.css'
 check "userContent.css viste la ventana privada" grep -q 'url-prefix("about:privatebrowsing") {' chrome/userContent.css
 check "userChrome.css estiliza el riel lateral (#sidebar-main)" grep -q 'sidebar-main' chrome/userChrome.css
 if command -v python3 >/dev/null 2>&1; then

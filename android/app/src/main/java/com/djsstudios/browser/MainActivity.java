@@ -357,7 +357,7 @@ public final class MainActivity extends Activity {
         int texto = color("text", Ui.PAPEL), fondoB = color("toolbar", Ui.NOCHE);
         barra.setBackgroundColor(fondoB);
         raiz.setBackgroundColor(fondoB);
-        pildora.setBackground(Ui.tocable(this, color("field", Ui.OBSIDIANA), 22, Ui.LINEA));
+        pildora.setBackground(Ui.tocable(this, color("field", Ui.ACTIVO), 6, Ui.LINEA));
         direccion.setTextColor(actual.inicio() ? color("muted", Ui.GRIS) : texto);
         for (ImageView i : iconos) i.setColorFilter(texto);
         cuenta.setTextColor(texto);
@@ -369,7 +369,7 @@ public final class MainActivity extends Activity {
             boolean listo = i == 3;
             TextView b = (TextView) edicion.getChildAt(i);
             b.setTextColor(listo ? color("on-accent", Ui.SOBRE_LAMPARA) : texto);
-            b.setBackground(Ui.tocable(this, listo ? color("accent", Ui.LAMPARA) : color("pill-strong", Ui.INDIGO), 6, i == 1 && casaInclina ? color("accent", Ui.LAMPARA) : 0));
+            b.setBackground(Ui.tocable(this, listo ? color("accent", Ui.LAMPARA) : color("pill-strong", Ui.ACTIVO), 6, i == 1 && casaInclina ? color("accent", Ui.LAMPARA) : 0));
         }
     }
     private void leerPaleta(String s) {
@@ -823,7 +823,7 @@ public final class MainActivity extends Activity {
             i.setImageResource(R.drawable.i_privada);
             l.addView(i, Ui.lp(dp(56), dp(56), 0));
             TextView t = Ui.texto(this, "Pestaña privada", 24, Ui.PAPEL, false);
-            t.setTypeface(Ui.titulo(this));
+            t.setTypeface(Ui.fuerte(this));
             t.setPadding(0, dp(16), 0, dp(8));
             l.addView(t, Ui.lp(-2, -2, 0));
             TextView m = Ui.texto(this, "Al cerrarla no quedan historial ni cookies. Tu proveedor de internet y los sitios sí pueden ver tu visita.", 15, Ui.GRIS, false);
@@ -965,7 +965,7 @@ public final class MainActivity extends Activity {
         s.addView(l, -1, -1);
         col.addView(s, Ui.lp(-1, 0, 1));
         LinearLayout p = Ui.pila(this, false);
-        p.setBackground(Ui.caja(this, Ui.OBSIDIANA, 24, Ui.LAMPARA));
+        p.setBackground(Ui.caja(this, Ui.OBSIDIANA, 6, Ui.LAMPARA));
         EditText e = entrada("Busca o escribe una dirección");
         e.setText(antes);
         e.setSelectAllOnFocus(true);
@@ -1006,7 +1006,7 @@ public final class MainActivity extends Activity {
             TextView b = Ui.texto(this, x ? "Privadas" : "Pestañas", 15, x == priv ? Ui.PAPEL : Ui.GRIS, true);
             b.setGravity(Gravity.CENTER);
             b.setPadding(dp(16), 0, dp(16), 0);
-            b.setBackground(Ui.tocable(this, x == priv ? Ui.INDIGO : Color.TRANSPARENT, 20, 0));
+            b.setBackground(Ui.tocable(this, x == priv ? Ui.ACTIVO : Color.TRANSPARENT, 6, 0));
             b.setSelected(x == priv);
             b.setOnClickListener(v -> pintarTabs(x));
             top.addView(b, Ui.lp(-2, dp(40), 0));
@@ -1051,7 +1051,7 @@ public final class MainActivity extends Activity {
     }
     private View tarjeta(Tab t) {
         LinearLayout c = Ui.pila(this, true);
-        c.setBackground(Ui.caja(this, Ui.OBSIDIANA, 12, t == actual ? Ui.LAMPARA : Ui.LINEA));
+        c.setBackground(Ui.caja(this, Ui.OBSIDIANA, 6, t == actual ? Ui.LAMPARA : Ui.LINEA));
         c.setPadding(dp(1.5f), dp(1.5f), dp(1.5f), dp(1.5f));
         c.setOutlineProvider(new ViewOutlineProvider() { @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(12)); } });
         c.setClipToOutline(true);
@@ -1079,7 +1079,7 @@ public final class MainActivity extends Activity {
             c.addView(i, Ui.lp(-1, 0, 1));
         } else {
             TextView i = Ui.texto(this, t.inicio() ? "DJS" : Web.host(t.url).substring(0, 1).toUpperCase(), 34, 0x80F4F9FC, false);
-            i.setTypeface(Ui.titulo(this));
+            i.setTypeface(Ui.fuerte(this));
             i.setGravity(Gravity.CENTER);
             i.setBackgroundColor(Ui.NOCHE);
             c.addView(i, Ui.lp(-1, 0, 1));
@@ -1255,7 +1255,7 @@ public final class MainActivity extends Activity {
         if (isDestroyed()) return;
         if (avisoV != null) marco.removeView(avisoV);
         LinearLayout l = Ui.pila(this, false);
-        l.setBackground(Ui.caja(this, Ui.INDIGO, 10, 0));
+        l.setBackground(Ui.caja(this, Ui.ACTIVO, 6, 0));
         l.setPadding(dp(16), dp(4), dp(8), dp(4));
         l.setMinimumHeight(dp(48));
         TextView t = Ui.texto(this, s, 14.5f, Ui.PAPEL, false);

@@ -134,7 +134,7 @@ def images(files):
             elif base == "firefox-wordmark.svg":
                 files[name] = (MARCA / "about-wordmark.svg").read_bytes()
             elif base == "aboutDialog.css":
-                files[name] = files[name].replace(b"#20123a", b"#080A14").replace(b"hsla(235, 43%, 10%, 0.5)", b"#1A1E2E")
+                files[name] = files[name].replace(b"#20123a", b"#0B0D15").replace(b"hsla(235, 43%, 10%, 0.5)", b"#11141F")
         elif name.endswith("skin/classic/browser/sidebar/firefox.svg"):
             files[name] = ICON % flame
         elif "/illustrations/shield-" in name:

@@ -1,25 +1,25 @@
 /* ═══════════════════════════════════════════════════════════════════════
    DJS Browser — userChrome.css
-   Identidad DJS: noche, obsidiana y lámpara. Barra de pestañas superior, barra de navegación
-   única con URL en píldora y riel lateral fino (sidebar revamp, 52px).
+   Identidad DJS Tools: mesa, panel, activo, línea y lámpara. Barra de pestañas superior, barra de navegación
+   única con dirección en una caja y riel lateral fino (sidebar revamp, 52px).
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --djs-frame: #080A14;
-  --djs-toolbar: #0D101D;
-  --djs-field: #1A1E2E;
-  --djs-field-hover: #232840;
-  --djs-pop: #141826;
-  --djs-pill-hover: #3A3F85;
+  --djs-frame: #0B0D15;
+  --djs-toolbar: #11141F;
+  --djs-field: #20253A;
+  --djs-field-hover: #2A3046;
+  --djs-pop: #11141F;
+  --djs-pill-hover: #2A3046;
   --djs-accent-hover: #FFDA77;
   --djs-accent-press: #E9B127;
   --djs-on-accent: #2B1C05;
-  --djs-pill: #1F2350;
-  --djs-pill-strong: #282C68;
+  --djs-pill: #20253A;
+  --djs-pill-strong: #20253A;
   --djs-accent: #FFC93D;
   --djs-accent-2: #FFC93D;
-  --djs-line: rgba(255, 255, 255, 0.07);
-  --djs-line-soft: rgba(255, 255, 255, 0.06);
+  --djs-line: #2A3046;
+  --djs-line-soft: #2A3046;
   --djs-text: #F4F9FC;
   --djs-muted: #8E96B0;
   --djs-hover: rgba(255, 255, 255, 0.05);
@@ -39,7 +39,7 @@
   --toolbarbutton-icon-fill: #C9CEDD !important;
   --toolbarbutton-hover-background: var(--djs-hover) !important;
   --toolbarbutton-active-background: var(--djs-press) !important;
-  --toolbarbutton-border-radius: 9px !important;
+  --toolbarbutton-border-radius: 6px !important;
   --chrome-content-separator-color: var(--djs-line) !important;
   --toolbarseparator-color: var(--djs-line) !important;
 
@@ -47,7 +47,7 @@
   --tab-selected-bgcolor: var(--djs-field) !important;
   --tab-selected-textcolor: var(--djs-text) !important;
   --tab-hover-background-color: var(--djs-hover) !important;
-  --tab-border-radius: 10px !important;
+  --tab-border-radius: 6px !important;
   --tab-selected-outline-color: rgb(from var(--djs-accent) r g b / 0.35) !important;
   --tab-loading-fill: var(--djs-accent-2) !important;
   --tab-attention-icon-color: var(--djs-accent) !important;
@@ -75,7 +75,7 @@
   --arrowpanel-background: var(--djs-pop) !important;
   --arrowpanel-color: var(--djs-text) !important;
   --arrowpanel-border-color: var(--djs-line) !important;
-  --arrowpanel-border-radius: 12px !important;
+  --arrowpanel-border-radius: 6px !important;
   --arrowpanel-dimmed: var(--djs-hover) !important;
   --arrowpanel-dimmed-further: var(--djs-press) !important;
   --panel-separator-color: var(--djs-line) !important;
@@ -188,7 +188,7 @@
 }
 
 .tabbrowser-tab .tab-background {
-  border-radius: 10px !important;
+  border-radius: 6px !important;
   margin-block: 3px !important;
   background: transparent !important;
   border: 1px solid transparent !important;
@@ -212,10 +212,9 @@
 
 .tabbrowser-tab:is([selected], [visuallyselected], [multiselected]) .tab-background {
   background: var(--djs-pill-strong) !important;
-  border: 1px solid rgb(from var(--djs-accent) r g b / 0.35) !important;
-  box-shadow:
-    0 0 0 1px rgb(from var(--djs-accent) r g b / 0.06),
-    0 4px 16px -4px rgb(from var(--djs-accent) r g b / 0.35) !important;
+  /* la lámpara dice dónde estás */
+  border: 1px solid transparent !important;
+  box-shadow: inset 0 2px 0 var(--djs-accent) !important;
 }
 
 .tab-label {
@@ -254,7 +253,7 @@
 
 #tabs-newtab-button > .toolbarbutton-icon,
 #new-tab-button > .toolbarbutton-icon {
-  border-radius: 9px !important;
+  border-radius: 6px !important;
   fill: var(--djs-muted) !important;
 }
 
@@ -275,7 +274,7 @@
 }
 
 .titlebar-button {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   opacity: 0.72;
   transition: opacity 120ms ease, background-color 120ms ease;
 }
@@ -336,9 +335,9 @@
 }
 
 #urlbar {
-  --urlbar-background-border-radius: 18px !important;
-  --urlbarview-border-radius: 16px !important;
-  --urlbar-border-radius: 18px !important;
+  --urlbar-background-border-radius: 6px !important;
+  --urlbarview-border-radius: 6px !important;
+  --urlbar-border-radius: 6px !important;
   color: var(--djs-text) !important;
   font-size: 13px !important;
 }
@@ -353,7 +352,7 @@
 
 #urlbar:not([popover-open], [open]) > :is(#urlbar-background, .urlbar-background),
 #urlbar:not([popover-open], [open]) > .urlbar-input-container {
-  border-radius: 999px !important;
+  border-radius: 6px !important;
 }
 
 #urlbar:not([focused]):hover > :is(#urlbar-background, .urlbar-background) {
@@ -387,7 +386,7 @@
 /* Icono de búsqueda a la izquierda dentro de la píldora */
 #urlbar-searchmode-switcher,
 .searchmode-switcher {
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   background-color: transparent !important;
 }
 
@@ -399,7 +398,7 @@
 #tracking-protection-icon-container,
 #identity-box > *,
 #trust-icon-container {
-  border-radius: 999px !important;
+  border-radius: 6px !important;
 }
 
 #tracking-protection-icon {
@@ -407,7 +406,7 @@
 }
 
 #star-button-box {
-  border-radius: 999px !important;
+  border-radius: 6px !important;
 }
 
 #star-button[starred] {
@@ -417,12 +416,12 @@
 /* Resultados de la barra de direcciones */
 .urlbarView-row[selected] > .urlbarView-row-inner,
 .urlbarView-row:is([selected], [aria-selected="true"]) {
-  background-color: rgba(76, 61, 143, 0.55) !important;
+  background-color: var(--djs-pill-strong) !important;
   color: var(--djs-text) !important;
 }
 
 .urlbarView-row-inner {
-  border-radius: 10px !important;
+  border-radius: 6px !important;
 }
 
 .urlbarView-url,
@@ -438,7 +437,7 @@
 }
 
 #PersonalToolbar toolbarbutton.bookmark-item {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   color: var(--djs-muted) !important;
 }
 
@@ -467,7 +466,7 @@ sidebar-main {
   --sidebar-launcher-button-padding-inline: 8px;
   --button-size-icon: 36px !important;
   --button-min-height: 36px !important;
-  --button-border-radius: 11px !important;
+  --button-border-radius: 6px !important;
   --button-icon-fill: #AEB4C8 !important;
   --toolbarbutton-icon-fill: #AEB4C8 !important;
   --button-background-color-ghost: transparent !important;
@@ -526,14 +525,14 @@ panel {
   --panel-background: var(--djs-pop) !important;
   --panel-color: var(--djs-text) !important;
   --panel-border-color: var(--djs-line) !important;
-  --panel-border-radius: 12px !important;
+  --panel-border-radius: 6px !important;
   --panel-padding: 5px !important;
   --panel-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65) !important;
 }
 
 menupopup menuitem,
 menupopup menu {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   padding-block: 5px !important;
   color: var(--djs-text) !important;
 }
@@ -559,7 +558,7 @@ tooltip {
   background-color: var(--djs-field) !important;
   color: var(--djs-text) !important;
   border: 1px solid var(--djs-line) !important;
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   padding: 5px 9px !important;
 }
 
@@ -577,7 +576,7 @@ findbar input[type="search"] {
   background-color: var(--djs-field) !important;
   color: var(--djs-text) !important;
   border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   padding-inline: 12px !important;
   outline: none !important;
 }
@@ -599,7 +598,7 @@ findbar label {
 }
 
 findbar toolbarbutton {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
 }
 
 /* ─────────────────────────── Notificaciones ───────────────────────────── */
@@ -607,7 +606,7 @@ notification-message,
 .notificationbox-stack notification-message {
   --message-bar-background-color: var(--djs-field) !important;
   --message-bar-text-color: var(--djs-text) !important;
-  border-radius: 10px !important;
+  border-radius: 6px !important;
 }
 
 /* ─────────────────────────── Scrollbars del chrome ────────────────────── */

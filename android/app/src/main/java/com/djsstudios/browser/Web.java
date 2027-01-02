@@ -42,7 +42,7 @@ final class Web {
                 else if (e.category == WebRequestError.ERROR_CATEGORY_SAFEBROWSING) { t = "Este sitio es peligroso"; m = "Está en la lista de sitios que roban datos o instalan programas dañinos."; }
                 else { t = "No se pudo abrir la página"; m = "Prueba de nuevo. Si sigue igual, el problema puede ser del sitio."; }
         }
-        String h = "<!DOCTYPE html><html lang=es><meta charset=utf-8><meta name=viewport content='width=device-width'><title>" + t + "</title><style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 28px;box-sizing:border-box;background:#080A14;color:#F4F9FC;font:17px/1.5 sans-serif}h1{font-size:26px;margin:0 0 10px}p{margin:0 0 8px;color:#B4BCD0;overflow-wrap:anywhere}</style><h1>"
+        String h = "<!DOCTYPE html><html lang=es><meta charset=utf-8><meta name=viewport content='width=device-width'><title>" + t + "</title><style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 28px;box-sizing:border-box;background:#0B0D15;color:#F4F9FC;font:17px/1.5 sans-serif}h1{font-size:26px;margin:0 0 10px}p{margin:0 0 8px;color:#B4BCD0;overflow-wrap:anywhere}</style><h1>"
             + t + "</h1><p>" + m + "</p><p>" + TextUtils.htmlEncode(host(url == null ? "" : url)) + "</p></html>";
         return "data:text/html;charset=utf-8;base64," + Base64.encodeToString(h.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
     }

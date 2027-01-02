@@ -11,12 +11,12 @@ main { padding: 0 14px 40px; }
 .tile:hover { transform: none; }
 .ask { padding: 0 8px; }
 .left, .info { bottom: 14px; } .left { left: 14px; } .info { right: 14px; }
-.custom { width: 44px; height: 44px; border-radius: 10px; color: var(--papel); } .custom svg { width: 17px; height: 17px; }
+.custom { width: 44px; height: 44px; border-radius: 6px; color: var(--papel); } .custom svg { width: 17px; height: 17px; }
 .tiles.orbit { width: calc(100vw - 20px); height: 330px; } .tiles.orbit .tile { width: 74px; height: 72px; margin: -36px 0 0 -37px; } .orb { width: 118px; height: 118px; } .orb svg { width: 52px; height: 52px; }
 #desk .card { width: min(300px, calc(100vw - 28px)); }
 
 /* Personalizar: hoja que sube desde abajo y deja ver el inicio */
-.panel { top: auto; right: 0; width: auto; max-width: none; height: min(66%, 580px); border-right: 0; border-top: 1px solid var(--glass-line); border-radius: 16px 16px 0 0; box-shadow: 0 -30px 60px -30px #000; transform: translateY(102%); }
+.panel { top: auto; right: 0; width: auto; max-width: none; height: min(66%, 580px); border-right: 0; border-top: 1px solid var(--glass-line); border-radius: 6px 6px 0 0; box-shadow: 0 -30px 60px -30px #000; transform: translateY(102%); }
 .panel.open { transform: none; }
 .dragging .panel { transform: translateY(102%); }
 .panel .scroll { padding: 14px 16px; overscroll-behavior: contain; }

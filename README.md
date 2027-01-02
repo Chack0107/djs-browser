@@ -4,13 +4,13 @@
 
 DJS Browser es un navegador web independiente y ultraligero para Linux, construido
 sobre un runtime Gecko 162 empaquetado. No necesita ningún otro navegador
-instalado: trae su propio motor, una interfaz oscura de cristal esmerilado
+instalado: trae su propio motor, una interfaz oscura, lisa y de líneas finas
 propia, ajustes agresivos de RAM y CPU, bloqueo estricto de rastreadores y DRM
 Widevine listo para Netflix, Spotify Web, Disney+ y Prime Video.
 
 ## Capturas de pantalla
 
-### Nueva pestaña (vidrio esmerilado y fondos locales)
+### Nueva pestaña (fondo liso; también admite fotos, GIF y videos)
 
 ![DJS Browser — Nueva pestaña](docs/screenshots/newtab.png)
 
@@ -80,8 +80,8 @@ xdg-settings set default-web-browser djs-browser.desktop
 Con el motor ya puesto, `bash scripts/package.sh` genera los paquetes en `dist/` (el de `.deb` necesita `dpkg-deb` y el de `.rpm`, `rpmbuild`):
 
 ```bash
-sudo dnf install ./dist/djs-browser-0.2.0-1.x86_64.rpm   # Fedora
-sudo apt install ./dist/djs-browser_0.2.0_amd64.deb      # Debian / Ubuntu
+sudo dnf install ./dist/djs-browser-0.2.1-1.x86_64.rpm   # Fedora
+sudo apt install ./dist/djs-browser_0.2.1_amd64.deb      # Debian / Ubuntu
 ```
 
 Instalan en `/opt/djs-browser` con el comando `/usr/bin/djs-browser`.
@@ -129,7 +129,7 @@ Todo se configura con el botón **Personalizar** y se guarda solo en el perfil.
 - **Ajustes por widget:** el engranaje cambia tamaño, opacidad, color del texto y si lleva tarjeta.
 - **Estilo:** transparencia, desenfoque, esquinas y borde de las tarjetas, letra, forma de los accesos y ajustes del fondo.
 - **Modo edición:** los widgets se mueven libremente. Lados para estirar, esquinas para agrandar, círculo para girar, `Ctrl` + lado para inclinar y doble clic para volver a la forma normal. Hay guías, deshacer y «Diseño original».
-- **Fondos:** «Noche DJS», «Planeta», «Mar de nubes», «Volcán» y «Noche estrellada», más tus fotos, GIF o videos. La animación se puede apagar.
+- **Fondos:** «Liso», que es el de fábrica, «Noche DJS», «Planeta», «Mar de nubes», «Volcán» y «Noche estrellada», más tus fotos, GIF o videos. La animación se puede apagar.
 - **Colores:** paleta DJS, automática (sale del fondo) o propia, aplicada a todo el navegador o solo al inicio.
 
 ## Uso del lanzador y perfiles

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="noche">#080A14</color>
-    <color name="obsidiana">#1A1E2E</color>
+    <color name="noche">#0B0D15</color>
+    <color name="obsidiana">#11141F</color>
     <color name="lampara">#FFC93D</color>
     <color name="papel">#F4F9FC</color>
     <style name="DJS" parent="@android:style/Theme.Material.NoActionBar">

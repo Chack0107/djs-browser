@@ -7,22 +7,20 @@
 <title>Perfiles</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-20%200%20190%20190%27%3E%3Cpath%20fill%3D%27%23FFFFFF%27%20fill-rule%3D%27evenodd%27%20d%3D%27M80%204C92%2048%20140%2072%20140%20122C140%20162%20112%20186%2075%20186C38%20186%2010%20160%2010%20122C10%2094%2026%2076%2036%2058C40%2074%2046%2082%2056%2084C52%2054%2060%2024%2080%204ZM78%20100C84%20124%20108%20130%20108%20154C108%20174%2094%20186%2075%20186C56%20186%2042%20174%2042%20156C42%20134%2066%20128%2078%20100Z%27/%3E%3C/svg%3E">
 <style>
-  @font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("fonts/anybody-latin-ext-standard-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
-  @font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("fonts/anybody-latin-standard-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122; }
   @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("fonts/hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1EFF; }
   @font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122; }
-  :root { --noche: #080A14; --obsidiana: #1A1E2E; --papel: #F4F9FC; --lampara: #FFC93D; --lampara-hover: #FFDA77; --sobre-lampara: #2B1C05; --secondary: #282C68; --secondary-hover: #3A3F85; --muted: #B4BCD0; --line: rgb(244 249 252 / 0.12); color-scheme: dark; }
+  :root { --noche: #0B0D15; --obsidiana: #11141F; --papel: #F4F9FC; --lampara: #FFC93D; --lampara-hover: #FFDA77; --sobre-lampara: #2B1C05; --secondary: #20253A; --secondary-hover: #2A3046; --muted: #B4BCD0; --line: rgb(244 249 252 / 0.12); color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 32px 32px; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(from var(--secondary) r g b / 0.34), transparent 75%) var(--noche); color: var(--papel); font: 400 15px/1.45 "Hanken Grotesk", system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 32px 32px; background: var(--noche); color: var(--papel); font: 400 15px/1.45 "Hanken Grotesk", system-ui, sans-serif; }
   button, input { font: inherit; color: inherit; } button { cursor: pointer; }
   [hidden] { display: none !important; }
   :focus-visible { outline: 3px solid var(--lampara); outline-offset: 2px; }
-  h1 { margin: 0; font-family: "Anybody", sans-serif; font-stretch: 118%; font-weight: 800; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; text-align: center; text-wrap: balance; }
+  h1 { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.1; text-align: center; text-wrap: balance; }
   .sub { margin: 14px 0 44px; color: var(--muted); font-size: 16px; text-align: center; }
   #grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1180px; }
   .cell { position: relative; }
-  .card { width: 212px; height: 268px; padding: 34px 16px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, rgb(from var(--c) r g b / 0.16), transparent 58%) var(--obsidiana); transition: border-color 150ms ease, transform 150ms ease; }
-  .card:hover { border-color: rgb(from var(--c) r g b / 0.8); transform: translateY(-3px); }
+  .card { width: 212px; height: 268px; padding: 34px 16px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--line); border-radius: 6px; background: var(--obsidiana); transition: border-color 150ms ease, transform 150ms ease; }
+  .card:hover { border-color: rgb(from var(--c) r g b / 0.8);  }
   .cell.here .card { border: 2px solid var(--lampara); }
   .ava { width: 92px; height: 92px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); font-size: 38px; font-weight: 800; overflow: hidden; }
   .ava svg { width: 42px; height: 42px; } .ava img { width: 100%; height: 100%; object-fit: cover; }
@@ -32,13 +30,13 @@
   .edit { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--muted); opacity: 0; } .edit svg { width: 15px; height: 15px; }
   .cell:hover .edit, .edit:focus-visible { opacity: 1; } .edit:hover { background: var(--secondary); color: var(--papel); }
   @media (hover: none) { .edit { opacity: 1; } }
-  .new { width: 212px; height: 268px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1.5px dashed rgb(244 249 252 / 0.26); border-radius: 14px; background: none; font-weight: 700; } .new:hover { border-color: var(--lampara); }
+  .new { width: 212px; height: 268px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1.5px dashed rgb(244 249 252 / 0.26); border-radius: 6px; background: none; font-weight: 700; } .new:hover { border-color: var(--lampara); }
   .new svg { width: 28px; height: 28px; }
   .ask { margin-top: 44px; min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 8px; border: 0; background: none; font-size: 14.5px; color: var(--muted); border-radius: 6px; } .ask:hover { color: var(--papel); }
   .switch { position: relative; width: 38px; height: 22px; border-radius: 11px; background: rgb(244 249 252 / 0.18); transition: background-color 150ms ease; } .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--papel); transition: transform 150ms ease; }
   [aria-checked="true"] .switch { background: var(--lampara); } [aria-checked="true"] .switch::after { transform: translateX(16px); background: var(--sobre-lampara); }
   .err { min-height: 20px; margin: 10px 0 0; color: #FF9C9C; font-size: 14px; }
-  dialog { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--obsidiana); color: var(--papel); } dialog::backdrop { background: rgb(4 5 10 / 0.7); }
+  dialog { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--obsidiana); color: var(--papel); } dialog::backdrop { background: rgb(4 5 10 / 0.7); }
   dialog h2 { margin: 0 0 18px; font-size: 20px; font-weight: 800; }
   .top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; } .top .ava { width: 72px; height: 72px; font-size: 30px; } .top .ava svg { width: 34px; height: 34px; }
   #crop { width: 168px; height: 168px; flex: none; border-radius: 50%; cursor: grab; touch-action: none; } #crop.drag { cursor: grabbing; }
@@ -163,7 +161,7 @@
   function frame(c) {
     const s = span(), h = s / 2, { img } = crop, g = c.getContext("2d");
     crop.x = Math.max(h, Math.min(img.naturalWidth - h, crop.x)); crop.y = Math.max(h, Math.min(img.naturalHeight - h, crop.y));
-    g.fillStyle = "#1A1E2E"; g.fillRect(0, 0, c.width, c.height); // detrás de los PNG transparentes
+    g.fillStyle = "#11141F"; g.fillRect(0, 0, c.width, c.height); // detrás de los PNG transparentes
     g.imageSmoothingQuality = "high";
     g.drawImage(img, crop.x - h, crop.y - h, s, s, 0, 0, c.width, c.height);
   }
